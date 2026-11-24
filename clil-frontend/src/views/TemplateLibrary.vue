@@ -1,7 +1,7 @@
 <template>
   <div>
-    <h2>Vorlagenbibliothek</h2>
-    <p>Hier werden die Materialvorlagen angezeigt.</p>
+    <h2>{{ $t('views.templates.title') }}</h2>
+    <p>{{ $t('views.templates.description') }}</p>
   </div>
 </template>
-<script setup></script> 
+<script setup></script>

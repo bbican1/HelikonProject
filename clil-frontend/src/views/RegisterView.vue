@@ -8,7 +8,7 @@
               <img src="/helikonlogo.png" alt="Helikon" style="height: 36px; width: 36px; margin-right: 8px;" />
               <span class="text-h5 font-weight-bold text-primary">Helikon</span>
             </div>
-            <div class="text-subtitle-1 text-medium-emphasis mt-1">Konto erstellen</div>
+            <div class="text-subtitle-1 text-medium-emphasis mt-1">{{ $t('views.register.title') }}</div>
           </v-card-title>
 
           <v-card-text class="px-6 pb-2">
@@ -37,7 +37,7 @@
             <v-form v-if="!successMessage" ref="formRef" @submit.prevent="handleRegister" lazy-validation>
               <v-text-field
                 v-model="username"
-                label="Benutzername"
+                :label="$t('views.register.username')"
                 prepend-inner-icon="mdi-account"
                 :rules="[rules.required, rules.minLength(3), rules.maxLength(50)]"
                 variant="outlined"
@@ -48,7 +48,7 @@
 
               <v-text-field
                 v-model="email"
-                label="E-Mail"
+                :label="$t('views.register.email')"
                 prepend-inner-icon="mdi-email"
                 :rules="[rules.required, rules.email]"
                 variant="outlined"
@@ -59,7 +59,7 @@
 
               <v-text-field
                 v-model="password"
-                label="Passwort"
+                :label="$t('views.register.password')"
                 prepend-inner-icon="mdi-lock"
                 :type="showPassword ? 'text' : 'password'"
                 :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
@@ -73,7 +73,7 @@
 
               <v-text-field
                 v-model="confirmPassword"
-                label="Passwort bestätigen"
+                :label="$t('views.register.confirm')"
                 prepend-inner-icon="mdi-lock-check"
                 :type="showConfirmPassword ? 'text' : 'password'"
                 :append-inner-icon="showConfirmPassword ? 'mdi-eye-off' : 'mdi-eye'"
@@ -93,14 +93,14 @@
                 :loading="authStore.loading"
                 class="mt-2"
               >
-                Registrieren
+                {{ $t('views.register.register') }}
               </v-btn>
             </v-form>
           </v-card-text>
 
           <v-card-actions class="justify-center pb-6">
             <span class="text-body-2 text-medium-emphasis">
-              Bereits ein Konto?
+              {{ $t('views.register.hasAccount') }}
             </span>
             <v-btn
               variant="text"
@@ -108,7 +108,7 @@
               size="small"
               :to="{ name: 'login' }"
             >
-              Anmelden
+              {{ $t('views.register.signIn') }}
             </v-btn>
           </v-card-actions>
         </v-card>

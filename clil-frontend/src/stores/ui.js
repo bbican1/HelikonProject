@@ -1,6 +1,20 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
+const supportedLanguages = ['de', 'en', 'es', 'fr', 'tr', 'ar', 'ru', 'fa'];
+
+function applyDocumentLanguage(language) {
+  document.documentElement.lang = language;
+  document.documentElement.dir = ['ar', 'fa'].includes(language) ? 'rtl' : 'ltr';
+}
+
+function _loadLanguage() {
+  try {
+    const saved = localStorage.getItem('language');
+    return supportedLanguages.includes(saved) ? saved : 'de';
+  } catch { return 'de'; }
+}
+
 const _defaultCitation = {
   style: 'numbered',       // 'numbered' | 'apa' | 'simple' | 'none'
   showRelevanceScore: true,
@@ -20,6 +34,8 @@ export const useUIStore = defineStore('ui', () => {
   const lastCreatedMaterial = ref(null);
   const lastEditedMaterial = ref(null);
   const currentTheme = ref('light');
+  const language = ref(_loadLanguage());
+  applyDocumentLanguage(language.value);
   const sidebarExpanded = ref(true);
   const citationFormat = ref(_loadCitation());
 
@@ -40,6 +56,12 @@ export const useUIStore = defineStore('ui', () => {
     sidebarExpanded.value = !sidebarExpanded.value;
   }
 
+  function setLanguage(value) {
+    language.value = supportedLanguages.includes(value) ? value : 'de';
+    applyDocumentLanguage(language.value);
+    try { localStorage.setItem('language', language.value); } catch { /* Keep the in-memory selection. */ }
+  }
+
   function setCitationFormat(updates) {
     citationFormat.value = { ...citationFormat.value, ...updates };
     localStorage.setItem('citationFormat', JSON.stringify(citationFormat.value));
@@ -50,6 +72,7 @@ export const useUIStore = defineStore('ui', () => {
     lastCreatedMaterial,
     lastEditedMaterial,
     currentTheme,
+    language,
     sidebarExpanded,
     citationFormat,
 
@@ -58,6 +81,7 @@ export const useUIStore = defineStore('ui', () => {
     setLastEditedMaterial,
     toggleTheme,
     toggleSidebar,
+    setLanguage,
     setCitationFormat,
   };
 });

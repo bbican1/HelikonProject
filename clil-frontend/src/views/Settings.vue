@@ -5,7 +5,7 @@
         <v-card elevation="2" class="pa-0">
           <v-card-title class="settings-title">
             <v-icon start color="primary" size="large">mdi-cog</v-icon>
-            Einstellungen
+            {{ $t('common.labels.settings') }}
           </v-card-title>
           <v-divider></v-divider>
           <v-card-text>
@@ -25,7 +25,7 @@
                 </div>
                 <v-btn variant="text" color="primary" size="small" disabled>
                   <v-icon start size="small">mdi-lock</v-icon>
-                  Passwort ändern
+                  {{ $t('views.settings.changePassword') }}
                 </v-btn>
               </v-col>
             </v-row>
@@ -34,7 +34,7 @@
             <v-card class="mb-5" variant="outlined">
               <v-card-title class="settings-section-title">
                 <v-icon start color="primary">mdi-monitor-dashboard</v-icon>
-                UI-Einstellungen
+                {{ $t('common.ui.settings') }}
               </v-card-title>
               <v-card-text>
                 <v-row>
@@ -44,7 +44,7 @@
                       :items="themes"
                       item-title="title"
                       item-value="value"
-                      label="Theme"
+                      :label="$t('common.labels.theme')"
                       prepend-inner-icon="mdi-theme-light-dark"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -60,7 +60,7 @@
                       :items="languages"
                       item-title="title"
                       item-value="value"
-                      label="Sprache"
+                      :label="$t('common.labels.language')"
                       prepend-inner-icon="mdi-translate"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -73,7 +73,7 @@
                   <v-col cols="12" md="4" class="d-flex align-center">
                     <v-switch
                       v-model="ui.sidebarExpanded"
-                      label="Sidebar ausgeklappt"
+                      :label="$t('common.labels.sidebarExpanded')"
                       color="primary"
                       inset
                     />
@@ -86,7 +86,7 @@
             <v-card class="mb-5" variant="outlined">
               <v-card-title class="settings-section-title">
                 <v-icon start color="primary">mdi-book-open-variant</v-icon>
-                Meine Fächer
+                {{ $t('common.labels.subjects') }}
               </v-card-title>
               <v-card-text>
                 <v-progress-linear v-if="subjectStore.loading" indeterminate color="primary" class="mb-4" />
@@ -104,14 +104,14 @@
                   </v-chip>
                 </div>
                 <div v-else-if="!subjectStore.loading" class="text-medium-emphasis mb-4">
-                  Noch keine Fächer vorhanden.
+                  {{ $t('common.labels.noSubjects') }}
                 </div>
 
                 <v-row align="center">
                   <v-col cols="12" md="8">
                     <v-text-field
                       v-model="newSubjectName"
-                      label="Neues Fach hinzufügen"
+                      :label="$t('views.settings.newSubject')"
                       prepend-inner-icon="mdi-plus"
                       variant="solo"
                       color="primary"
@@ -130,7 +130,7 @@
                       @click="handleAddSubject"
                     >
                       <v-icon start>mdi-plus</v-icon>
-                      Hinzufügen
+                      {{ $t('common.labels.add') }}
                     </v-btn>
                   </v-col>
                 </v-row>
@@ -144,19 +144,19 @@
             <v-card class="mb-5" variant="outlined">
               <v-card-title class="settings-section-title">
                 <v-icon start color="primary">mdi-robot</v-icon>
-                KI-/API-Einstellungen
+                {{ $t('common.labels.aiSettings') }}
               </v-card-title>
               <v-card-text>
                 <v-row>
                   <v-col cols="12" md="7">
                     <v-text-field
                       v-model="api.geminiKey"
-                      label="Gemini API-Key"
+                      :label="$t('common.labels.geminiKey')"
                       prepend-inner-icon="mdi-key"
                       :type="showApiKey ? 'text' : 'password'"
                       :append-inner-icon="showApiKey ? 'mdi-eye-off' : 'mdi-eye'"
                       @click:append-inner="showApiKey = !showApiKey"
-                      hint="Optional: Eigener API-Key für KI-Generierung"
+                      :hint="$t('views.settings.ownApiKey')"
                       persistent-hint
                       variant="solo"
                       color="primary"
@@ -171,7 +171,7 @@
                       :items="languageLevels"
                       item-title="title"
                       item-value="value"
-                      label="Standard-Sprachniveau"
+                      :label="$t('common.labels.defaultLevel')"
                       prepend-inner-icon="mdi-translate"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -189,7 +189,7 @@
             <v-card class="mb-5" variant="outlined">
               <v-card-title class="settings-section-title">
                 <v-icon start color="primary">mdi-format-quote-close</v-icon>
-                Zitierformat
+                {{ $t('common.labels.citationFormat') }}
               </v-card-title>
               <v-card-text>
                 <v-row>
@@ -199,7 +199,7 @@
                       :items="citationStyles"
                       item-title="title"
                       item-value="value"
-                      label="Zitierstil"
+                      :label="$t('common.labels.citationStyle')"
                       prepend-inner-icon="mdi-format-quote-close"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -214,7 +214,7 @@
                   <v-col cols="12" md="4">
                     <v-switch
                       v-model="citation.inlineCitations"
-                      label="Inline-Zitationen"
+                      :label="$t('common.labels.inlineCitations')"
                       color="primary"
                       inset
                       hide-details
@@ -224,7 +224,7 @@
                   <v-col cols="12" md="4">
                     <v-switch
                       v-model="citation.showRelevanceScore"
-                      label="Relevanz anzeigen"
+                      :label="$t('common.labels.showRelevance')"
                       color="primary"
                       inset
                       hide-details
@@ -234,7 +234,7 @@
                   <v-col cols="12" md="4">
                     <v-switch
                       v-model="citation.showSnippets"
-                      label="Textauszuege anzeigen"
+                      :label="$t('views.settings.showSnippets')"
                       color="primary"
                       inset
                       hide-details
@@ -243,7 +243,7 @@
                   </v-col>
                 </v-row>
                 <v-alert type="info" variant="tonal" density="compact" class="mt-4">
-                  Der Zitierstil beeinflusst, wie Quellen in generierten Materialien mit Dokumentkontext referenziert werden.
+                  {{ $t('views.settings.citationInfo') }}
                 </v-alert>
               </v-card-text>
             </v-card>
@@ -252,7 +252,7 @@
             <v-card class="mb-5" variant="outlined">
               <v-card-title class="settings-section-title">
                 <v-icon start color="primary">mdi-file-export-outline</v-icon>
-                Export-Voreinstellungen
+                {{ $t('common.labels.exportDefaults') }}
               </v-card-title>
               <v-card-text>
                 <v-row>
@@ -262,7 +262,7 @@
                       :items="exportFormats"
                       item-title="title"
                       item-value="value"
-                      label="Standard-Exportformat"
+                      :label="$t('common.labels.exportFormat')"
                       prepend-inner-icon="mdi-file-export"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -278,7 +278,7 @@
                       :items="exportLayouts"
                       item-title="title"
                       item-value="value"
-                      label="Layout-Vorlage"
+                      :label="$t('common.labels.layout')"
                       prepend-inner-icon="mdi-file-document-outline"
                       append-inner-icon="mdi-chevron-down"
                       variant="solo"
@@ -296,7 +296,7 @@
           <v-card-actions class="justify-end">
             <v-btn color="primary" size="large" @click="saveSettings" :disabled="!settingsChanged">
               <v-icon start>mdi-content-save</v-icon>
-              Änderungen speichern
+              {{ $t('views.settings.save') }}
             </v-btn>
           </v-card-actions>
         </v-card>
@@ -313,6 +313,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useUIStore } from '@/stores/ui'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subjects'
+import { translate } from '@/locales'
 
 const uiStore = useUIStore()
 const authStore = useAuthStore()
@@ -358,17 +359,23 @@ onMounted(() => {
 })
 
 // UI-Einstellungen
-const themes = [
-  { title: 'Hell', value: 'light' },
-  { title: 'Dunkel', value: 'dark' }
-]
-const languages = [
-  { title: 'Deutsch', value: 'de' },
-  { title: 'Englisch', value: 'en' }
-]
+const themes = computed(() => [
+  { title: translate('common.theme.light'), value: 'light' },
+  { title: translate('common.theme.dark'), value: 'dark' }
+])
+const languages = computed(() => [
+  { title: translate('common.languageNames.de'), value: 'de' },
+  { title: translate('common.languageNames.en'), value: 'en' },
+  { title: translate('common.languageNames.es'), value: 'es' },
+  { title: translate('common.languageNames.fr'), value: 'fr' },
+  { title: translate('common.languageNames.tr'), value: 'tr' },
+  { title: translate('common.languageNames.ar'), value: 'ar' },
+  { title: translate('common.languageNames.ru'), value: 'ru' },
+  { title: translate('common.languageNames.fa'), value: 'fa' },
+])
 const ui = reactive({
   theme: uiStore.currentTheme,
-  language: 'de',
+  language: uiStore.language,
   sidebarExpanded: uiStore.sidebarExpanded
 })
 
@@ -383,12 +390,12 @@ const api = reactive({
 const showApiKey = ref(false)
 
 // Zitierformat
-const citationStyles = [
-  { title: 'Nummeriert — [1], [2], [3]', value: 'numbered' },
-  { title: 'APA — (Dateiname, Seite)', value: 'apa' },
-  { title: 'Einfach — (Dateiname)', value: 'simple' },
-  { title: 'Keine Inline-Zitationen', value: 'none' },
-]
+const citationStyles = computed(() => [
+  { title: translate('views.settings.citationNumbered'), value: 'numbered' },
+  { title: translate('views.settings.citationApa'), value: 'apa' },
+  { title: translate('views.settings.citationSimple'), value: 'simple' },
+  { title: translate('views.settings.citationNone'), value: 'none' },
+])
 const citation = reactive({ ...uiStore.citationFormat })
 
 // Export-Voreinstellungen
@@ -397,11 +404,11 @@ const exportFormats = [
   { title: 'DOCX', value: 'docx' },
   { title: 'HTML', value: 'html' }
 ]
-const exportLayouts = [
-  { title: 'Standard', value: 'standard' },
-  { title: 'Kompakt', value: 'compact' },
-  { title: 'Präsentation', value: 'presentation' }
-]
+const exportLayouts = computed(() => [
+  { title: translate('views.settings.layoutStandard'), value: 'standard' },
+  { title: translate('views.settings.layoutCompact'), value: 'compact' },
+  { title: translate('views.settings.layoutPresentation'), value: 'presentation' }
+])
 const exportSettings = reactive({
   format: 'pdf',
   layout: 'standard'
@@ -442,6 +449,7 @@ const settingsChanged = computed(() =>
 
 function saveSettings() {
   uiStore.currentTheme = ui.theme
+  uiStore.setLanguage(ui.language)
   uiStore.sidebarExpanded = ui.sidebarExpanded
   uiStore.setCitationFormat({
     style: citation.style,
@@ -449,7 +457,7 @@ function saveSettings() {
     showSnippets: citation.showSnippets,
     inlineCitations: citation.inlineCitations,
   })
-  snackbar.text = 'Einstellungen gespeichert!'
+  snackbar.text = translate('common.labels.saved')
   snackbar.color = 'success'
   snackbar.show = true
 }

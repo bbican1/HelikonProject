@@ -1,19 +1,19 @@
 <template>
   <div>
-    <h1 class="text-h4 font-weight-bold mb-6">RAG-Abfrage</h1>
+    <h1 class="text-h4 font-weight-bold mb-6">{{ $t('views.query.title') }}</h1>
 
     <!-- Abfrage-Bereich -->
     <v-card class="mb-6" variant="outlined">
       <v-card-title class="text-h6">
         <v-icon class="mr-2">mdi-chat-question</v-icon>
-        Frage stellen
+        {{ $t('views.query.ask') }}
       </v-card-title>
       <v-card-text>
         <v-combobox
           v-model="selectedSubject"
           :items="subjects"
-          label="Fach filtern (optional)"
-          placeholder="Alle Dokumente durchsuchen"
+          :label="$t('views.query.filter')"
+          :placeholder="$t('views.query.allDocs')"
           prepend-inner-icon="mdi-book-open-variant"
           variant="outlined"
           density="compact"
@@ -23,7 +23,7 @@
         />
         <v-textarea
           v-model="query"
-          label="Stellen Sie eine Frage zu Ihren hochgeladenen Dokumenten..."
+          :label="$t('views.query.question')"
           variant="outlined"
           rows="3"
           auto-grow
@@ -37,7 +37,7 @@
           class="mt-2"
         >
           <v-icon left class="mr-2">mdi-send</v-icon>
-          Abfrage senden
+          {{ $t('views.query.send') }}
         </v-btn>
       </v-card-text>
     </v-card>
@@ -46,7 +46,7 @@
     <v-card v-if="answer || loading || error" variant="outlined">
       <v-card-title class="text-h6">
         <v-icon class="mr-2">mdi-message-reply-text</v-icon>
-        Antwort
+        {{ $t('views.query.answer') }}
       </v-card-title>
       <v-card-text>
         <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" />
@@ -62,7 +62,7 @@
           <v-divider class="mb-4" />
           <div class="text-subtitle-2 font-weight-bold mb-3">
             <v-icon size="small" class="mr-1">mdi-link-variant</v-icon>
-            Quellen ({{ sources.length }})
+            {{ $t('views.shared.sourceCount', { count: sources.length }) }}
           </div>
           <v-list density="compact" variant="tonal" rounded>
             <v-list-item v-for="(source, i) in sources" :key="i" class="mb-1">
@@ -73,10 +73,10 @@
                 {{ source.filename }}
               </v-list-item-title>
               <v-list-item-subtitle class="text-caption">
-                <span v-if="source.page_number">Seite {{ source.page_number }}</span>
-                <span v-else>Abschnitt {{ (source.chunk_index || 0) + 1 }}</span>
+                <span v-if="source.page_number">{{ $t('views.shared.pageNumber', { number: source.page_number }) }}</span>
+                <span v-else>{{ $t('views.shared.sectionNumber', { number: (source.chunk_index || 0) + 1 }) }}</span>
                 <span v-if="source.subject"> · {{ source.subject }}</span>
-                <span v-if="source.score"> · Relevanz: {{ (source.score * 100).toFixed(0) }}%</span>
+                <span v-if="source.score"> ? {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
               </v-list-item-subtitle>
               <div
                 v-if="source.snippet"
@@ -90,7 +90,7 @@
 
         <!-- Leerer Zustand nach erfolgreicher Abfrage ohne Antwort -->
         <div v-if="!loading && !error && !answer && querySubmitted" class="text-center py-4 text-medium-emphasis">
-          <p>Keine Antwort erhalten. Haben Sie bereits Dokumente hochgeladen?</p>
+          <p>{{ $t('views.query.noAnswer') }}</p>
         </div>
       </v-card-text>
     </v-card>
@@ -99,8 +99,8 @@
     <v-card v-if="!answer && !loading && !error && !querySubmitted" variant="outlined">
       <v-card-text class="text-center py-8 text-medium-emphasis">
         <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-database-search</v-icon>
-        <p class="text-body-1">Stellen Sie eine Frage zu Ihren hochgeladenen Dokumenten.</p>
-        <p class="text-body-2">Die RAG-Abfrage durchsucht Ihre Dokumente und generiert eine kontextbasierte Antwort.</p>
+        <p class="text-body-1">{{ $t('views.query.intro') }}</p>
+        <p class="text-body-2">{{ $t('views.query.description') }}</p>
       </v-card-text>
     </v-card>
   </div>

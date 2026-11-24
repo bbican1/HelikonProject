@@ -6,7 +6,7 @@
       </v-btn>
       <v-toolbar-title class="text-h6">
         <v-icon start>mdi-history</v-icon>
-        Chatverlauf
+        {{ $t('views.history.title') }}
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <v-chip v-if="material" variant="tonal" color="primary">
@@ -21,7 +21,7 @@
       >
         <v-icon>mdi-download</v-icon>
         <v-tooltip activator="parent" location="bottom">
-          Chatverlauf exportieren
+          {{ $t('views.history.export') }}
         </v-tooltip>
       </v-btn>
     </v-toolbar>
@@ -29,12 +29,12 @@
     <!-- Loading State -->
     <v-container v-if="loading" class="text-center pa-8">
       <v-progress-circular indeterminate color="primary" size="64"></v-progress-circular>
-      <p class="mt-4 text-h6">Lade Konversationsverlauf...</p>
+      <p class="mt-4 text-h6">{{ $t('views.history.loading') }}</p>
     </v-container>
 
     <!-- Error State -->
     <v-alert v-else-if="error" type="error" class="ma-4" prominent>
-      <v-alert-title>Fehler</v-alert-title>
+      <v-alert-title>{{ $t('views.history.error') }}</v-alert-title>
       {{ error }}
     </v-alert>
 
@@ -43,10 +43,10 @@
       <v-card class="mx-auto" max-width="500">
         <v-card-text class="text-center pa-8">
           <v-icon size="64" color="grey">mdi-chat-outline</v-icon>
-          <div class="text-h6 mt-4">Kein Verlauf</div>
-          <p class="text-body-2 text-grey mt-2">Keine Konversationshistorie verfügbar.</p>
+          <div class="text-h6 mt-4">{{ $t('views.history.empty') }}</div>
+          <p class="text-body-2 text-grey mt-2">{{ $t('views.history.emptyHint') }}</p>
           <v-btn color="primary" class="mt-4" @click="goBack">
-            Zurück zum Material
+            {{ $t('views.history.back') }}
           </v-btn>
         </v-card-text>
       </v-card>
@@ -93,7 +93,7 @@
                   >
                     <v-icon size="small">mdi-content-copy</v-icon>
                     <v-tooltip activator="parent" location="top">
-                      Text kopieren
+                      {{ $t('views.history.copy') }}
                     </v-tooltip>
                   </v-btn>
 
@@ -115,7 +115,7 @@
                   <div v-if="message.modelUsed" class="mt-3 pt-3" style="border-top: 1px solid rgba(0,0,0,0.1);">
                     <div class="text-caption text-grey d-flex align-center gap-2">
                       <v-icon size="x-small">mdi-chip</v-icon>
-                      <span>Modell: <strong>{{ message.modelUsed }}</strong></span>
+                      <span>{{ $t('views.history.model') }} <strong>{{ message.modelUsed }}</strong></span>
                     </div>
                   </div>
                 </v-card-text>
@@ -133,13 +133,13 @@
           <v-btn icon @click="exportDialog = false">
             <v-icon>mdi-close</v-icon>
           </v-btn>
-          <v-toolbar-title>Chatverlauf exportieren</v-toolbar-title>
+          <v-toolbar-title>{{ $t('views.history.export') }}</v-toolbar-title>
         </v-toolbar>
 
         <v-card-text class="pa-6">
           <v-row>
             <v-col cols="12">
-              <h3 class="text-subtitle-1 mb-3">Format auswählen</h3>
+              <h3 class="text-subtitle-1 mb-3">{{ $t('views.history.format') }}</h3>
               <v-chip-group
                 v-model="exportFormat"
                 column
@@ -152,7 +152,7 @@
                 </v-chip>
                 <v-chip value="docx" filter label>
                   <v-icon start color="blue">mdi-file-word-box</v-icon>
-                  Word (DOCX)
+                  {{ $t('views.history.word') }}
                 </v-chip>
                 <v-chip value="md" filter label>
                   <v-icon start color="grey">mdi-language-markdown</v-icon>
@@ -166,11 +166,11 @@
 
               <v-divider class="my-4"></v-divider>
 
-              <h3 class="text-subtitle-1 mb-3">Optionen</h3>
+              <h3 class="text-subtitle-1 mb-3">{{ $t('views.history.options') }}</h3>
 
               <v-checkbox
                 v-model="includeTimestamps"
-                label="Zeitstempel einschließen"
+                :label="$t('views.history.timestamps')"
                 color="primary"
                 hide-details
                 density="compact"
@@ -179,7 +179,7 @@
 
               <v-checkbox
                 v-model="includeModelInfo"
-                label="Modellinformationen einschließen"
+                :label="$t('views.history.modelInfo')"
                 color="primary"
                 hide-details
                 density="compact"
@@ -188,7 +188,7 @@
 
               <v-checkbox
                 v-model="includeMetadata"
-                label="Material-Metadaten einschließen"
+                :label="$t('views.history.metadata')"
                 color="primary"
                 hide-details
                 density="compact"
@@ -197,7 +197,7 @@
 
               <v-text-field
                 v-model="exportFilename"
-                label="Dateiname"
+                :label="$t('views.history.filename')"
                 variant="outlined"
                 density="comfortable"
                 hide-details
@@ -212,7 +212,7 @@
         <v-card-actions class="pa-4">
           <v-spacer></v-spacer>
           <v-btn variant="text" @click="exportDialog = false">
-            Abbrechen
+            {{ $t('views.history.cancel') }}
           </v-btn>
           <v-btn
             color="primary"
@@ -221,7 +221,7 @@
             :disabled="exporting"
           >
             <v-icon start>mdi-download</v-icon>
-            Exportieren
+            {{ $t('views.history.exportButton') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -233,10 +233,10 @@
       :timeout="2000"
       color="success"
     >
-      Text in Zwischenablage kopiert!
+      {{ $t('views.history.copied') }}
       <template v-slot:actions>
         <v-btn variant="text" @click="copySnackbar = false">
-          Schließen
+          {{ $t('views.history.close') }}
         </v-btn>
       </template>
     </v-snackbar>
@@ -250,7 +250,7 @@
       {{ exportSnackbar.message }}
       <template v-slot:actions>
         <v-btn variant="text" @click="exportSnackbar.show = false">
-          Schließen
+          {{ $t('views.history.close') }}
         </v-btn>
       </template>
     </v-snackbar>

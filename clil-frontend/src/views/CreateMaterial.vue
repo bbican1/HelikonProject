@@ -3,7 +3,7 @@
     <v-card elevation="1">
       <v-card-title class="text-h5">
         <v-icon start color="primary">mdi-file-plus</v-icon>
-        Neues Material erstellen
+        {{ $t('views.create.title') }}
       </v-card-title>
 
       <v-card-text>
@@ -22,7 +22,7 @@
           <v-container fluid>
             <v-row>
               <v-col cols="12">
-                <h3 class="text-h6 mb-4">Wählen Sie einen Material-Typ</h3>
+                <h3 class="text-h6 mb-4">{{ $t('views.create.chooseType') }}</h3>
               </v-col>
               <v-col
                 v-for="type in materialTypes"
@@ -69,7 +69,7 @@
               class="mt-4"
               density="compact"
             >
-              Bitte wählen Sie einen Material-Typ aus, bevor Sie fortfahren.
+              {{ $t('views.create.chooseTypeHint') }}
             </v-alert>
           </v-container>
         </div>
@@ -78,14 +78,14 @@
           <v-container fluid>
             <v-row>
               <v-col cols="12">
-                <h3 class="text-h6 mb-4">Thema und Fach</h3>
+                <h3 class="text-h6 mb-4">{{ $t('views.create.topicSubject') }}</h3>
               </v-col>
               <v-col cols="12" md="6">
                 <v-combobox
                   v-model="form.subject"
                   :items="subjects"
-                  label="Fach"
-                  placeholder="Wählen oder eingeben"
+                  :label="$t('views.create.subject')"
+                  :placeholder="$t('views.create.chooseSubject')"
                   prepend-inner-icon="mdi-book-open-variant"
                   :error-messages="v$.subject.$errors.map((e) => e.$message)"
                   @blur="v$.subject.$touch()"
@@ -98,8 +98,8 @@
               <v-col cols="12" md="6">
                 <v-text-field
                   v-model="form.topic"
-                  label="Thema"
-                  placeholder="Geben Sie das konkrete Thema an"
+                  :label="$t('views.create.topic')"
+                  :placeholder="$t('views.create.topicHint')"
                   prepend-inner-icon="mdi-tag"
                   :error-messages="v$.topic.$errors.map((e) => e.$message)"
                   @blur="v$.topic.$touch()"
@@ -111,8 +111,8 @@
               <v-col cols="12">
                 <v-textarea
                   v-model="form.description"
-                  label="Detaillierte Beschreibung (optional)"
-                  placeholder="Beschreiben Sie das Thema genauer, um bessere Ergebnisse zu erhalten..."
+                  :label="$t('views.create.description')"
+                  :placeholder="$t('views.create.descriptionHint')"
                   prepend-inner-icon="mdi-text-box-outline"
                   variant="outlined"
                   rows="3"
@@ -131,8 +131,7 @@
               class="mt-4"
               density="compact"
             >
-              Bitte füllen Sie alle erforderlichen Felder in diesem Schritt aus,
-              bevor Sie fortfahren.
+              {{ $t('views.create.requiredFields') }}
             </v-alert>
           </v-container>
         </div>
@@ -141,13 +140,13 @@
           <v-container fluid>
             <v-row>
               <v-col cols="12">
-                <h3 class="text-h6 mb-4">CLIL-Parameter</h3>
+                <h3 class="text-h6 mb-4">{{ $t('views.create.clil') }}</h3>
               </v-col>
               <v-col cols="12" md="6">
                 <v-select
                   v-model="form.languageLevel"
                   :items="languageLevels"
-                  label="Sprachniveau"
+                  :label="$t('views.create.level')"
                   prepend-inner-icon="mdi-translate"
                   variant="outlined"
                   density="compact"
@@ -157,7 +156,7 @@
                 <v-select
                   v-model="form.language"
                   :items="languageOptions"
-                  label="Sprache"
+                  :label="$t('views.create.language')"
                   prepend-inner-icon="mdi-web"
                   variant="outlined"
                   density="compact"
@@ -169,7 +168,7 @@
                   :min="10"
                   :max="50"
                   :step="5"
-                  label="Fachvokabular-Anteil (% der Schlüsselwörter)"
+                  :label="$t('views.create.vocabulary')"
                   color="primary"
                   thumb-label="always"
                   show-ticks="always"
@@ -192,7 +191,7 @@
                 <v-select
                   v-model="form.contentFocus"
                   :items="contentFocusOptions"
-                  label="Inhaltlicher Fokus"
+                  :label="$t('common.labels.contentFocus')"
                   prepend-inner-icon="mdi-target"
                   variant="outlined"
                   density="compact"
@@ -202,7 +201,7 @@
                 <v-switch
                   v-model="form.includeVocabList"
                   color="primary"
-                  label="Vokabelliste am Ende hinzufügen"
+                  :label="$t('views.create.vocabularyList')"
                   hide-details
                   inset
                 ></v-switch>
@@ -215,7 +214,7 @@
           <v-container fluid>
             <v-row>
               <v-col cols="12">
-                <h3 class="text-h6 mb-4">Prompt anpassen (optional)</h3>
+                <h3 class="text-h6 mb-4">{{ $t('views.create.customizePrompt') }}</h3>
                 <v-alert
                   color="info"
                   variant="tonal"
@@ -223,21 +222,20 @@
                   class="mb-4 text-body-2"
                   density="compact"
                 >
-                  Sie können den generierten Prompt anpassen und/oder ein spezifisches Model auswählen. Beide Schritte sind optional.
-                  Wenn Sie keine Änderungen wünschen, klicken Sie einfach auf 'Weiter'.
+                  {{ $t('views.create.customizeInfo') }}
                 </v-alert>
               </v-col>
               <v-col cols="12">
                 <v-select
                   v-model="form.model"
                   :items="availableModels"
-                  label="LLM-Modell"
+                  :label="$t('views.create.model')"
                   prepend-inner-icon="mdi-brain"
                   variant="outlined"
                   density="compact"
                   :loading="loadingModels"
                   :disabled="loadingModels"
-                  hint="Wählen Sie ein Modell für die Generierung"
+                  :hint="$t('views.create.chooseModel')"
                   persistent-hint
                   class="mb-4"
                 ></v-select>
@@ -246,7 +244,7 @@
                 <v-switch
                   v-model="form.useDocumentContext"
                   color="primary"
-                  label="Kontext aus hochgeladenen Dokumenten verwenden"
+                  :label="$t('views.create.documentContext')"
                   hide-details
                   inset
                 ></v-switch>
@@ -258,16 +256,14 @@
                   class="mt-2 text-body-2"
                   density="compact"
                 >
-                  Relevante Abschnitte aus Ihren hochgeladenen Dokumenten
-                  (Fach: <strong>{{ form.subject || '—' }}</strong>) werden als
-                  zusätzlicher Kontext für die Generierung verwendet.
+                  {{ $t('views.create.documentInfo', { subject: form.subject || '?' }) }}
                 </v-alert>
               </v-col>
               <v-col cols="12">
                 <v-switch
                   v-model="form.useTwoPhase"
                   color="primary"
-                  label="Zwei-Phasen-Generierung aktivieren"
+                  :label="$t('views.create.twoPhase')"
                   hide-details
                   inset
                 ></v-switch>
@@ -279,15 +275,14 @@
                   class="mt-2 text-body-2"
                   density="compact"
                 >
-                  Die Generierung erfolgt in zwei Schritten für verbesserte Qualität
-                  und Strukturierung.
+                  {{ $t('views.create.twoPhaseInfo') }}
                 </v-alert>
               </v-col>
 
               <v-col cols="12">
                 <v-textarea
                   v-model="generatedPrompt"
-                  label="Generierter Prompt"
+                  :label="$t('views.create.generatedPrompt')"
                   prepend-inner-icon="mdi-code-braces"
                   variant="outlined"
                   rows="10"
@@ -302,7 +297,7 @@
                   <v-icon start>{{
                     editPrompt ? "mdi-lock-open-outline" : "mdi-pencil-outline"
                   }}</v-icon>
-                  {{ editPrompt ? "Bearbeitung sperren" : "Prompt bearbeiten" }}
+                  {{ editPrompt ? $t('views.create.lockPrompt') : $t('views.create.editPrompt') }}
                 </v-btn>
               </v-col>
             </v-row>
@@ -314,7 +309,7 @@
             <v-row justify="center">
               <v-col cols="12" md="8">
                 <h3 class="text-h6 mb-4 text-center">
-                  Zusammenfassung & Generierung
+                  {{ $t('views.create.summary') }}
                 </h3>
                 <v-card variant="outlined" class="mb-4">
                   <v-list lines="two" density="compact">
@@ -322,7 +317,7 @@
                       <template v-slot:prepend>
                         <v-icon color="primary">mdi-file-outline</v-icon>
                       </template>
-                      <v-list-item-title>Material-Typ</v-list-item-title>
+                      <v-list-item-title>{{ $t('views.create.materialType') }}</v-list-item-title>
                       <v-list-item-subtitle>
                         {{ getMaterialTypeName(form.type) }}
                       </v-list-item-subtitle>
@@ -332,7 +327,7 @@
                       <template v-slot:prepend>
                         <v-icon color="primary">mdi-book-open-variant</v-icon>
                       </template>
-                      <v-list-item-title>Fach & Thema</v-list-item-title>
+                      <v-list-item-title>{{ $t('views.create.subjectTopic') }}</v-list-item-title>
                       <v-list-item-subtitle>
                         {{ form.subject }}: {{ form.topic }}
                       </v-list-item-subtitle>
@@ -342,7 +337,7 @@
                       <template v-slot:prepend>
                         <v-icon color="primary">mdi-translate</v-icon>
                       </template>
-                      <v-list-item-title>CLIL-Parameter</v-list-item-title>
+                      <v-list-item-title>{{ $t('views.create.clil') }}</v-list-item-title>
                       <v-list-item-subtitle>
                         Sprache: {{ form.language }}, Sprachniveau: {{ form.languageLevel }}, Fachvokabular:
                         {{ form.vocabPercentage }}%
@@ -356,7 +351,7 @@
                         </template>
                         <v-list-item-title>Dokumentkontext</v-list-item-title>
                         <v-list-item-subtitle>
-                          Kontext aus hochgeladenen Dokumenten wird verwendet
+                          {{ $t('views.create.contextEnabled') }}
                         </v-list-item-subtitle>
                       </v-list-item>
                     </template>
@@ -368,7 +363,7 @@
                         </template>
                         <v-list-item-title>Zwei-Phasen-Generierung</v-list-item-title>
                         <v-list-item-subtitle>
-                          Aktiviert für verbesserte Qualität
+                          {{ $t('views.create.twoPhaseEnabled') }}
                         </v-list-item-subtitle>
                       </v-list-item>
                     </template>
@@ -384,7 +379,7 @@
                     class="mt-4"
                   >
                     <v-icon start>mdi-creation</v-icon>
-                    Material generieren
+                    {{ $t('views.create.generate') }}
                   </v-btn>
                 </div>
               </v-col>
@@ -397,7 +392,7 @@
       <v-card-actions class="pa-4">
         <v-btn v-if="currentStep > 1" variant="text" @click="prevStep">
           <v-icon start>mdi-arrow-left</v-icon>
-          Zurück
+          {{ $t('views.create.back') }}
         </v-btn>
 
         <v-spacer></v-spacer>
@@ -409,7 +404,7 @@
           @click="nextStep"
           :disabled="!canProceed"
         >
-          Weiter
+          {{ $t('views.create.next') }}
           <v-icon end>mdi-arrow-right</v-icon>
         </v-btn>
       </v-card-actions>
@@ -438,9 +433,7 @@
             v-if="generatedMaterial?.metadata"
             class="text-caption text-grey mb-2"
           >
-            Generierungszeit:
-            {{ generatedMaterial.metadata.generationTime.toFixed(1) }}s |
-            Tokens: {{ generatedMaterial.metadata.tokensUsed }} | Modell:
+            {{ $t('views.shared.generationTime', { time: generatedMaterial.metadata.generationTime.toFixed(1) }) }} | {{ $t('views.shared.tokens', { count: generatedMaterial.metadata.tokensUsed }) }} | {{ $t('views.shared.model', { name: generatedMaterial.metadata.model }) }}
             {{ generatedMaterial.metadata.model }}
           </div>
 
@@ -462,7 +455,7 @@
             <v-divider class="mb-3" />
             <div class="text-subtitle-2 font-weight-bold mb-2">
               <v-icon size="small" class="mr-1">mdi-link-variant</v-icon>
-              Verwendete Quellen ({{ generatedMaterial.sources.length }})
+              {{ $t('views.shared.sourceCount', { count: sources.length }) }}
             </div>
             <v-list density="compact" variant="tonal" rounded>
               <v-list-item v-for="(source, i) in generatedMaterial.sources" :key="i">
@@ -475,9 +468,9 @@
                   {{ source.filename }}
                 </v-list-item-title>
                 <v-list-item-subtitle class="text-caption">
-                  <span v-if="source.page_number">Seite {{ source.page_number }}</span>
-                  <span v-else>Abschnitt {{ (source.chunk_index || 0) + 1 }}</span>
-                  <span v-if="source.score"> · Relevanz: {{ (source.score * 100).toFixed(0) }}%</span>
+                  <span v-if="source.page_number">{{ $t('views.shared.pageNumber', { number: source.page_number }) }}</span>
+                  <span v-else>{{ $t('views.shared.sectionNumber', { number: (source.chunk_index || 0) + 1 }) }}</span>
+                  <span v-if="source.score"> ? {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
                 </v-list-item-subtitle>
               </v-list-item>
             </v-list>
@@ -493,7 +486,7 @@
             :disabled="generating"
           >
             <v-icon start>mdi-refresh</v-icon>
-            Erneut generieren
+            {{ $t('views.create.regenerate') }}
           </v-btn>
           <v-btn
             variant="text"
@@ -504,7 +497,7 @@
             :disabled="generating"
           >
             <v-icon start>mdi-pencil-outline</v-icon>
-            Prompt anpassen
+            {{ $t('views.create.customizePrompt') }}
           </v-btn>
           <v-btn
             variant="text"
@@ -512,11 +505,11 @@
             :disabled="!generatedMaterial"
           >
             <v-icon start>mdi-export</v-icon>
-            Exportieren
+            {{ $t('views.create.export') }}
           </v-btn>
           <v-spacer></v-spacer>
           <v-btn variant="text" @click="previewDialog = false">
-            Abbrechen
+            {{ $t('views.create.cancel') }}
           </v-btn>
           <v-btn
             color="primary"
@@ -525,7 +518,7 @@
             :disabled="generating || saving || !!generationError"
           >
             <v-icon start>mdi-content-save-outline</v-icon>
-            Speichern & Bearbeiten
+            {{ $t('views.create.saveEdit') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -553,7 +546,7 @@
     >
       {{ snackbar.message }}
       <template v-slot:actions>
-        <v-btn variant="text" @click="snackbar.show = false"> Schließen </v-btn>
+        <v-btn variant="text" @click="snackbar.show = false"> {{ $t('views.create.close') }} </v-btn>
       </template>
     </v-snackbar>
   </div>
@@ -588,11 +581,11 @@ const exportDialog = ref(false);
 
 // Stepper steps
 const steps = [
-  { title: "Typ", subtitle: "Material-Typ wählen" },
-  { title: "Thema", subtitle: "Fach und Thema" },
-  { title: "CLIL", subtitle: "Sprachparameter" },
-  { title: "Prompt", subtitle: "Optional anpassen" },
-  { title: "Generieren", subtitle: "Optionen & Generierung" },
+  { title: translate('views.create.steps.type'), subtitle: translate('views.create.steps.typeHint') },
+  { title: translate('views.create.steps.subject'), subtitle: translate('views.create.steps.subjectHint') },
+  { title: translate('views.create.steps.clil'), subtitle: translate('views.create.steps.clilHint') },
+  { title: translate('views.create.steps.prompt'), subtitle: translate('views.create.steps.promptHint') },
+  { title: translate('views.create.steps.generate'), subtitle: translate('views.create.steps.generateHint') },
 ];
 
 // Form data
@@ -616,39 +609,39 @@ const rules = computed(() => {
   return {
     type: {
       required: helpers.withMessage(
-        "Bitte wählen Sie einen Material-Typ.",
+        translate('views.create.validation.type'),
         required
       ),
     },
     subject: {
-      required: helpers.withMessage("Bitte wählen Sie ein Fach.", required),
+      required: helpers.withMessage(translate('views.create.validation.subject'), required),
     },
     topic: {
-      required: helpers.withMessage("Bitte geben Sie ein Thema an.", required),
+      required: helpers.withMessage(translate('views.create.validation.topic'), required),
       minLength: helpers.withMessage(
-        "Das Thema muss mindestens 3 Zeichen lang sein.",
+        translate('views.create.validation.topicLength'),
         minLength(3)
       ),
     },
     languageLevel: {
       required: helpers.withMessage(
-        "Bitte wählen Sie ein Sprachniveau.",
+        translate('views.create.validation.level'),
         required
       ),
     },
     vocabPercentage: {
       required: helpers.withMessage(
-        "Bitte geben Sie einen Vokabular-Anteil an.",
+        translate('views.create.validation.vocabulary'),
         required
       ),
       between: helpers.withMessage(
-        "Der Vokabular-Anteil muss zwischen 10% und 50% liegen.",
+        translate('views.create.validation.vocabularyRange'),
         between(10, 50)
       ),
     },
     contentFocus: {
       required: helpers.withMessage(
-        "Bitte wählen Sie einen inhaltlichen Fokus.",
+        translate('views.create.validation.focus'),
         required
       ),
     },
@@ -661,43 +654,43 @@ const v$ = useVuelidate(rules, form);
 const materialTypes = [
   {
     id: "worksheet",
-    title: "Arbeitsblatt",
-    description: "Übungsblatt mit Aufgaben & Lösungen",
+    title: translate('views.create.types.worksheet.title'),
+    description: translate('views.create.types.worksheet.description'),
     color: "green",
     icon: "mdi-file-document-outline",
   },
   {
     id: "quiz",
-    title: "Quiz",
-    description: "Multiple-Choice oder Lückentext",
+    title: translate('views.create.types.quiz.title'),
+    description: translate('views.create.types.quiz.description'),
     color: "blue",
     icon: "mdi-comment-question-outline",
   },
   {
     id: "glossary",
-    title: "Glossar",
-    description: "Fachwörterbuch mit Definitionen",
+    title: translate('views.create.types.glossary.title'),
+    description: translate('views.create.types.glossary.description'),
     color: "orange",
     icon: "mdi-book-open-page-variant-outline",
   },
   {
     id: "presentation",
-    title: "Präsentation",
-    description: "Folien für den Unterricht",
+    title: translate('views.create.types.presentation.title'),
+    description: translate('views.create.types.presentation.description'),
     color: "purple",
     icon: "mdi-presentation",
   },
   {
     id: "graphic",
-    title: "Grafik",
-    description: "Diagramme und Visualisierungen",
+    title: translate('views.create.types.graphic.title'),
+    description: translate('views.create.types.graphic.description'),
     color: "red",
     icon: "mdi-chart-bar",
   },
   {
     id: "video",
-    title: "Video-Skript",
-    description: "Drehbuch für Lehrvideos",
+    title: translate('views.create.types.video.title'),
+    description: translate('views.create.types.video.description'),
     color: "grey",
     icon: "mdi-video",
   },

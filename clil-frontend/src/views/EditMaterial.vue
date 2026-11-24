@@ -16,11 +16,11 @@
         <!-- Weitere Aktionen wie Export, Teilen könnten hierhin -->
         <v-btn color="primary" @click="forceSave">
             <v-icon start>mdi-content-save</v-icon>
-            Speichern
+            {{ $t('views.edit.save') }}
         </v-btn>
         <v-btn color="secondary" @click="handleExport">
           <v-icon start>mdi-export</v-icon>
-          Exportieren
+          {{ $t('views.edit.export') }}
         </v-btn>
     </v-toolbar>
 
@@ -34,7 +34,7 @@
             language="markdown"
           />
           <v-alert v-else type="error">
-              Material konnte nicht geladen werden.
+              {{ $t('views.edit.loadError') }}
           </v-alert>
       </v-col>
 
@@ -42,12 +42,12 @@
       <!-- Sidebar für Metadaten -->
       <v-col cols="12" md="4">
         <v-card elevation="1" v-if="material">
-           <v-card-title class="text-subtitle-1">Metadaten</v-card-title>
+           <v-card-title class="text-subtitle-1">{{ $t('views.edit.metadata') }}</v-card-title>
            <v-divider></v-divider>
            <v-card-text>
               <v-text-field
                 v-model="editableTitle"
-                label="Titel"
+                :label="$t('views.edit.name')"
                 variant="outlined"
                 density="compact"
                 class="mb-3"
@@ -57,7 +57,7 @@
                 :items="languageOptions"
                 item-title="title"
                 item-value="value"
-                label="Sprache"
+                :label="$t('views.edit.language')"
                 prepend-inner-icon="mdi-web"
                 variant="outlined"
                 density="compact"
@@ -66,19 +66,19 @@
                <v-combobox
                 v-model="editableSubject"
                 :items="subjects"
-                label="Fach"
-                placeholder="Wählen oder eingeben"
+                :label="$t('views.edit.subject')"
+                :placeholder="$t('views.edit.choose')"
                 variant="outlined"
                 density="compact"
                 class="mb-3"
               ></v-combobox>
 
                <v-divider class="my-3"></v-divider>
-                <h4 class="text-subtitle-2 mb-2">CLIL-Parameter</h4>
+                <h4 class="text-subtitle-2 mb-2">{{ $t('views.edit.clil') }}</h4>
                <v-select
                   v-model="editableLanguageLevel"
                   :items="languageLevels"
-                  label="Sprachniveau"
+                  :label="$t('views.edit.level')"
                   variant="outlined"
                   density="compact"
                   class="mb-3"
@@ -88,7 +88,7 @@
                     :min="10"
                     :max="50"
                     :step="5"
-                    label="Fachvokabular (%)"
+                    :label="$t('views.edit.vocabulary')"
                     color="primary"
                     thumb-label
                     class="mb-1"
@@ -100,15 +100,15 @@
 
                <v-divider class="my-3"></v-divider>
                 <div class="text-caption">
-                    Erstellt: {{ formatDate(material.created) }}
+                    {{ $t('views.shared.created', { date: formatDate(material.created) }) }}
                 </div>
                 <div class="text-caption">
-                    Zuletzt geändert: {{ formatDate(material.modified) }}
+                    {{ $t('views.shared.modified', { date: formatDate(material.modified) }) }}
                 </div>
                 <v-divider class="my-3"></v-divider>
                 <v-btn block variant="text" @click="router.push(`/materials/${material.id}/history`)">
                   <v-icon start>mdi-history</v-icon>
-                  Chatverlauf anzeigen
+                  {{ $t('views.edit.history') }}
                 </v-btn>
            </v-card-text>
            <v-divider></v-divider>
@@ -116,7 +116,7 @@
                <v-spacer></v-spacer>
                 <v-btn color="error" variant="text" @click="confirmDeleteDialog = true">
                    <v-icon start>mdi-delete-outline</v-icon>
-                   Löschen
+                   {{ $t('views.edit.delete') }}
                </v-btn>
            </v-card-actions>
         </v-card>
@@ -138,20 +138,20 @@
                                     <v-select
                                                             v-model="selectedModel"
                                                             :items="availableModels"
-                                                            label="LLM-Modell"
+                                                            :label="$t('views.edit.model')"
                                                             prepend-inner-icon="mdi-brain"
                                                             variant="outlined"
                                                             density="compact"
                                                             :loading="loadingModels"
                                                             :disabled="loadingModels || chatLoading"
-                                                            hint="Wählen Sie ein Modell für die Generierung"
+                                                            :hint="$t('views.edit.chooseModel')"
                                                             persistent-hint
                                                             class="mb-3"
                                                           ></v-select>
                   <v-textarea
                     v-model="chatPrompt"
-                    label="Material ändern..."
-                    placeholder="z.B. 'kürzer machen', 'mehr Beispiele hinzufügen', 'ins Deutsche übersetzen'"
+                    :label="$t('views.edit.change')"
+                    :placeholder="$t('views.edit.promptHint')"
                     variant="outlined"
                     rows="3"
                     density="compact"
@@ -161,7 +161,7 @@
                   <v-switch
                                           v-model="useDocumentContext"
                                           color="primary"
-                                          label="Kontext aus hochgeladenen Dokumenten verwenden"
+                                          :label="$t('views.edit.documentContext')"
                                           hide-details
                                           inset
                                           :disabled="chatLoading"
@@ -175,7 +175,7 @@
                     :disabled="!chatPrompt.trim()"
                   >
                     <v-icon start>mdi-magic-staff</v-icon>
-                    Material aktualisieren
+                    {{ $t('views.edit.update') }}
                   </v-btn>
                 </v-card-text>
               </v-card>
@@ -186,14 +186,14 @@
      <!-- Delete Confirmation Dialog -->
     <v-dialog v-model="confirmDeleteDialog" max-width="400">
       <v-card>
-        <v-card-title class="text-h5">Löschen bestätigen</v-card-title>
+        <v-card-title class="text-h5">{{ $t('views.edit.confirmDelete') }}</v-card-title>
         <v-card-text>
-          Sind Sie sicher, dass Sie dieses Material endgültig löschen möchten?
+          {{ $t('views.edit.deletePrompt') }}
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="confirmDeleteDialog = false">Abbrechen</v-btn>
-          <v-btn color="error" @click="deleteMaterial" :loading="deleting">Löschen</v-btn>
+          <v-btn variant="text" @click="confirmDeleteDialog = false">{{ $t('views.edit.cancel') }}</v-btn>
+          <v-btn color="error" @click="deleteMaterial" :loading="deleting">{{ $t('views.edit.delete') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -201,16 +201,16 @@
     <!-- Unsaved Changes Dialog -->
     <v-dialog v-model="confirmLeaveDialog" max-width="500">
       <v-card>
-        <v-card-title class="text-h5">Ungespeicherte Änderungen</v-card-title>
+        <v-card-title class="text-h5">{{ $t('views.edit.unsaved') }}</v-card-title>
         <v-card-text>
-          Sie haben ungespeicherte Änderungen. Möchten Sie diese speichern, bevor Sie die Seite verlassen?
+          {{ $t('views.edit.unsavedPrompt') }}
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="cancelLeave">Abbrechen</v-btn>
-          <v-btn color="warning" variant="text" @click="confirmLeave">Verwerfen</v-btn>
+          <v-btn variant="text" @click="cancelLeave">{{ $t('views.edit.cancel') }}</v-btn>
+          <v-btn color="warning" variant="text" @click="confirmLeave">{{ $t('views.edit.discard') }}</v-btn>
           <v-btn color="primary" @click="saveAndLeave" :loading="saveStatus === 'saving'">
-            Speichern & Verlassen
+            {{ $t('views.edit.saveLeave') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -236,7 +236,7 @@
           </v-btn>
           <v-spacer></v-spacer>
           <v-btn color="primary" @click="showPreview = false">
-            Zurück zum Bearbeiten
+            {{ $t('views.edit.back') }}
           </v-btn>
         </v-toolbar>
         <v-card-text>
@@ -350,7 +350,7 @@ const loadMaterial = async (materialId) => {
     const fetchedMaterial = await materialsStore.fetchMaterialById(materialId);
     material.value = fetchedMaterial;
 
-    
+
     if (material.value) {
       editableContent.value = material.value.content || '';
       editableTitle.value = material.value.title || '';
@@ -365,7 +365,7 @@ const loadMaterial = async (materialId) => {
               initialLoadComplete.value = true;
             }, 100);
 
-      
+
     } else {
       console.error('No material data available after fetch');
       showFeedback('Material konnte nicht gefunden werden', 'error');
@@ -509,7 +509,7 @@ const forceSave = async () => {
             vocabPercentage: editableVocabPercentage.value,
             tags: editableTags.value
         });
-        
+
         // Update local material object
         material.value.language = editableLanguage.value;
         material.value.content = editableContent.value;
@@ -519,7 +519,7 @@ const forceSave = async () => {
         material.value.languageLevel = editableLanguageLevel.value;
         material.value.vocabPercentage = editableVocabPercentage.value;
         material.value.tags = editableTags.value;
-        
+
         saveStatus.value = 'saved';
         showFeedback('Material gespeichert', 'success');
         notificationStore.add({ title: 'Material aktualisiert', message: `"${editableTitle.value}" wurde aktualisiert`, type: 'success', icon: 'mdi-pencil' })
@@ -647,4 +647,4 @@ const saveAndLeave = async () => {
     flex: 0 1 auto; /* Prevent title from shrinking too much */
     min-width: 150px;
 }
-</style> 
+</style>

@@ -8,7 +8,7 @@
               <img src="/helikonlogo.png" alt="Helikon" style="height: 36px; width: 36px; margin-right: 8px;" />
               <span class="text-h5 font-weight-bold text-primary">Helikon</span>
             </div>
-            <div class="text-subtitle-1 text-medium-emphasis mt-1">Anmelden</div>
+            <div class="text-subtitle-1 text-medium-emphasis mt-1">{{ $t('views.login.signIn') }}</div>
           </v-card-title>
 
           <v-card-text class="px-6 pb-2">
@@ -27,7 +27,7 @@
             <v-form ref="formRef" @submit.prevent="handleLogin" lazy-validation>
               <v-text-field
                 v-model="username"
-                label="Benutzername"
+                :label="$t('views.login.username')"
                 prepend-inner-icon="mdi-account"
                 :rules="[rules.required]"
                 variant="outlined"
@@ -38,7 +38,7 @@
 
               <v-text-field
                 v-model="password"
-                label="Passwort"
+                :label="$t('views.login.password')"
                 prepend-inner-icon="mdi-lock"
                 :type="showPassword ? 'text' : 'password'"
                 :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
@@ -58,14 +58,14 @@
                 :loading="authStore.loading"
                 class="mt-2"
               >
-                Anmelden
+                {{ $t('views.login.signIn') }}
               </v-btn>
             </v-form>
           </v-card-text>
 
           <v-card-actions class="justify-center pb-6">
             <span class="text-body-2 text-medium-emphasis">
-              Noch kein Konto?
+              {{ $t('views.login.noAccount') }}
             </span>
             <v-btn
               variant="text"
@@ -73,7 +73,7 @@
               size="small"
               :to="{ name: 'register' }"
             >
-              Registrieren
+              {{ $t('views.login.register') }}
             </v-btn>
           </v-card-actions>
         </v-card>

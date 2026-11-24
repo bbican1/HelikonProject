@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1 class="text-h4 font-weight-bold mb-6">Administration</h1>
+    <h1 class="text-h4 font-weight-bold mb-6">{{ $t('views.admin.userManagement') }}</h1>
 
     <!-- System-Statistiken -->
     <v-row class="mb-6">
@@ -9,7 +9,7 @@
           <v-card-text class="text-center">
             <v-icon size="40" color="primary" class="mb-2">mdi-account-group</v-icon>
             <div class="text-h4 font-weight-bold">{{ stats.totalUsers ?? '—' }}</div>
-            <div class="text-body-2 text-medium-emphasis">Benutzer</div>
+            <div class="text-body-2 text-medium-emphasis">{{ $t('views.admin.users') }}</div>
           </v-card-text>
         </v-card>
       </v-col>
@@ -18,7 +18,7 @@
           <v-card-text class="text-center">
             <v-icon size="40" color="secondary" class="mb-2">mdi-file-document-multiple</v-icon>
             <div class="text-h4 font-weight-bold">{{ stats.totalMaterials ?? '—' }}</div>
-            <div class="text-body-2 text-medium-emphasis">Materialien</div>
+            <div class="text-body-2 text-medium-emphasis">{{ $t('views.admin.materials') }}</div>
           </v-card-text>
         </v-card>
       </v-col>
@@ -27,7 +27,7 @@
           <v-card-text class="text-center">
             <v-icon size="40" color="warning" class="mb-2">mdi-account-clock</v-icon>
             <div class="text-h4 font-weight-bold">{{ stats.pendingApprovals ?? '—' }}</div>
-            <div class="text-body-2 text-medium-emphasis">Ausstehend</div>
+            <div class="text-body-2 text-medium-emphasis">{{ $t('views.admin.pending') }}</div>
           </v-card-text>
         </v-card>
       </v-col>
@@ -37,7 +37,7 @@
     <v-card v-if="pendingUsers.length > 0" variant="outlined" class="mb-6">
       <v-card-title class="text-h6">
         <v-icon class="mr-2" color="warning">mdi-account-clock</v-icon>
-        Ausstehende Registrierungen
+        {{ $t('views.admin.pendingRegistrations') }}
         <v-badge :content="pendingUsers.length" color="warning" inline class="ml-2" />
         <v-spacer />
         <v-btn icon variant="text" size="small" :loading="loadingPending" @click="fetchPendingUsers">
@@ -48,10 +48,10 @@
         <v-table density="comfortable">
           <thead>
             <tr>
-              <th>Benutzername</th>
-              <th>E-Mail</th>
-              <th>Registriert</th>
-              <th class="text-right">Aktion</th>
+              <th>{{ $t('views.admin.username') }}</th>
+              <th>{{ $t('views.admin.email') }}</th>
+              <th>{{ $t('views.admin.registered') }}</th>
+              <th class="text-right">{{ $t('views.admin.action') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -68,7 +68,7 @@
                   @click="handleApprove(user)"
                 >
                   <v-icon start>mdi-check</v-icon>
-                  Freigeben
+                  {{ $t('views.admin.approve') }}
                 </v-btn>
               </td>
             </tr>
@@ -81,7 +81,7 @@
     <v-card variant="outlined">
       <v-card-title class="text-h6">
         <v-icon class="mr-2">mdi-account-cog</v-icon>
-        Benutzerverwaltung
+        {{ $t('views.admin.userManagement') }}
         <v-spacer />
         <v-btn icon variant="text" size="small" :loading="loadingUsers" @click="fetchUsers">
           <v-icon>mdi-refresh</v-icon>
@@ -97,13 +97,13 @@
         <v-table v-if="!loadingUsers && users.length > 0" density="comfortable">
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Benutzername</th>
-              <th>E-Mail</th>
-              <th>Rollen</th>
-              <th>Erstellt</th>
-              <th>Materialien</th>
-              <th class="text-right">Aktionen</th>
+              <th>{{ $t('views.admin.roles') }}</th>
+              <th>{{ $t('views.admin.username') }}</th>
+              <th>{{ $t('views.admin.email') }}</th>
+              <th>{{ $t('views.admin.roles') }}</th>
+              <th>{{ $t('views.admin.created') }}</th>
+              <th>{{ $t('views.admin.materials') }}</th>
+              <th class="text-right">{{ $t('views.admin.actions') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -132,7 +132,7 @@
                   color="warning"
                   :loading="updatingId === user.id"
                   @click="promoteUser(user)"
-                  title="Zum Admin befördern"
+                  :title="$t('views.admin.promote')"
                 >
                   <v-icon>mdi-shield-crown</v-icon>
                 </v-btn>
@@ -143,7 +143,7 @@
                   color="grey"
                   :loading="updatingId === user.id"
                   @click="demoteUser(user)"
-                  title="Admin-Rolle entfernen"
+                  :title="$t('views.admin.demote')"
                 >
                   <v-icon>mdi-shield-off</v-icon>
                 </v-btn>
@@ -155,7 +155,7 @@
                   color="error"
                   :loading="deletingId === user.id"
                   @click="confirmDelete(user)"
-                  title="Benutzer löschen"
+                  :title="$t('views.admin.deleteUser')"
                 >
                   <v-icon>mdi-delete</v-icon>
                 </v-btn>
@@ -166,7 +166,7 @@
 
         <div v-if="!loadingUsers && users.length === 0" class="text-center py-8 text-medium-emphasis">
           <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-account-off</v-icon>
-          <p class="text-body-1">Keine Benutzer gefunden.</p>
+          <p class="text-body-1">{{ $t('views.admin.noUsers') }}</p>
         </div>
       </v-card-text>
     </v-card>
@@ -174,15 +174,15 @@
     <!-- Lösch-Bestätigung -->
     <v-dialog v-model="deleteDialog" max-width="400">
       <v-card>
-        <v-card-title>Benutzer löschen?</v-card-title>
+        <v-card-title>{{ $t('views.admin.deleteQuestion') }}</v-card-title>
         <v-card-text>
-          Möchten Sie <strong>{{ deleteTarget?.username }}</strong> wirklich löschen?
-          Alle zugehörigen Materialien verlieren ihren Besitzer.
+          {{ $t('views.admin.deletePrompt', { username: deleteTarget?.username }) }}
+          {{ $t('views.admin.deleteWarning') }}
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn variant="text" @click="deleteDialog = false">Abbrechen</v-btn>
-          <v-btn color="error" variant="flat" @click="handleDelete">Löschen</v-btn>
+          <v-btn variant="text" @click="deleteDialog = false">{{ $t('views.admin.cancel') }}</v-btn>
+          <v-btn color="error" variant="flat" @click="handleDelete">{{ $t('views.admin.delete') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

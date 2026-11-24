@@ -4,6 +4,7 @@ import App from './App.vue'
 import router from './router' // Importiere den Router
 import { createPinia } from 'pinia' // Importiere Pinia
 import vuetify from './plugins/vuetify' // Importiere die Vuetify-Konfiguration
+import { translate } from './locales'
 // import PrimeVue from 'primevue/config' // Entfernt
 
 // Importiere PrimeVue CSS (optional, je nach Bedarf)
@@ -23,7 +24,7 @@ const pinia = createPinia() // Erstelle Pinia Instanz
 app.config.errorHandler = (err, instance, info) => {
   console.error('Global error:', err)
   console.error('Error info:', info)
-  
+
   // Spezielle Behandlung für Router-Fehler
   if (err.message && err.message.includes('Failed to fetch dynamically imported module')) {
     console.error('Module loading error - attempting recovery')
@@ -43,6 +44,7 @@ window.addEventListener('unhandledrejection', event => {
 
 app.use(router) // Registriere den Router
 app.use(pinia) // Registriere Pinia
+app.config.globalProperties.$t = translate
 app.use(vuetify) // Verwende das Vuetify-Plugin
 // app.use(PrimeVue, { // Entfernt
 //   ripple: true,

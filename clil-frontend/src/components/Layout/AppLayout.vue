@@ -29,7 +29,7 @@
         </template>
         <v-card>
           <v-card-title class="d-flex align-center text-subtitle-1 py-2 px-4">
-            Benachrichtigungen
+            {{ $t('common.labels.notifications') }}
             <v-spacer />
             <v-btn
               v-if="notificationStore.unreadCount > 0"
@@ -38,7 +38,7 @@
               size="small"
               @click="notificationStore.markAllRead()"
             >
-              Alle gelesen
+              {{ $t('common.labels.markAllRead') }}
             </v-btn>
           </v-card-title>
           <v-divider />
@@ -67,7 +67,7 @@
           </v-list>
           <div v-else class="text-center py-8 text-medium-emphasis">
             <v-icon size="32" color="grey-lighten-1" class="mb-2">mdi-bell-off-outline</v-icon>
-            <p class="text-body-2">Keine Benachrichtigungen</p>
+            <p class="text-body-2">{{ $t('common.labels.noNotifications') }}</p>
           </div>
         </v-card>
       </v-menu>
@@ -92,14 +92,14 @@
           </v-list-item>
           <v-divider v-if="authStore.user"></v-divider>
           <v-list-item to="/settings" prepend-icon="mdi-account-cog">
-            <v-list-item-title>Profil</v-list-item-title>
+            <v-list-item-title>{{ $t('common.labels.profileMenu') }}</v-list-item-title>
           </v-list-item>
           <v-list-item to="/settings" prepend-icon="mdi-cog">
-            <v-list-item-title>Einstellungen</v-list-item-title>
+            <v-list-item-title>{{ $t('common.labels.settings') }}</v-list-item-title>
           </v-list-item>
           <v-divider></v-divider>
           <v-list-item prepend-icon="mdi-logout" @click="logout">
-            <v-list-item-title>Abmelden</v-list-item-title>
+            <v-list-item-title>{{ $t('common.labels.logout') }}</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-menu>
@@ -129,7 +129,7 @@
       <template v-slot:append>
         <v-divider></v-divider>
         <v-list nav density="compact">
-          <v-list-item prepend-icon="mdi-help-circle-outline" title="Hilfe & Support">
+          <v-list-item prepend-icon="mdi-help-circle-outline" :title="$t('common.navigation.help')">
             <!-- Link zu Hilfe oder Modal -->
           </v-list-item>
         </v-list>
@@ -189,6 +189,7 @@ import { useTheme } from 'vuetify'
 import { useAuthStore } from '@/stores/auth'
 import { useNotificationStore } from '@/stores/notifications'
 import { useSubjectStore } from '@/stores/subjects'
+import { translate } from '@/locales'
 
 const route = useRoute();
 const router = useRouter();
@@ -216,14 +217,14 @@ router.afterEach(() => {
 });
 
 const navigationItems = computed(() => [
-  { title: 'Dashboard', to: '/', icon: 'mdi-view-dashboard-variant-outline', matchPrefix: false },
-  { title: 'Material erstellen', to: '/create', icon: 'mdi-plus-box-outline', matchPrefix: false },
-  { title: 'Meine Materialien', to: '/materials', icon: 'mdi-folder-text-outline', matchPrefix: true }, // Matcht /materials und /materials/:id
-  { title: 'Dokumente', to: '/documents', icon: 'mdi-file-upload-outline', matchPrefix: false },
-  { title: 'RAG-Abfrage', to: '/query', icon: 'mdi-chat-question-outline', matchPrefix: false },
-  { title: 'Vorlagen', to: '/templates', icon: 'mdi-file-document-multiple-outline', matchPrefix: false },
-  { title: 'Einstellungen', to: '/settings', icon: 'mdi-cog-outline', matchPrefix: false },
-  ...(authStore.isAdmin ? [{ title: 'Administration', to: '/admin', icon: 'mdi-shield-crown-outline', matchPrefix: false }] : [])
+  { title: translate('common.navigation.dashboard'), to: '/', icon: 'mdi-view-dashboard-variant-outline', matchPrefix: false },
+  { title: translate('common.navigation.create'), to: '/create', icon: 'mdi-plus-box-outline', matchPrefix: false },
+  { title: translate('common.navigation.materials'), to: '/materials', icon: 'mdi-folder-text-outline', matchPrefix: true },
+  { title: translate('common.navigation.documents'), to: '/documents', icon: 'mdi-file-upload-outline', matchPrefix: false },
+  { title: translate('common.navigation.query'), to: '/query', icon: 'mdi-chat-question-outline', matchPrefix: false },
+  { title: translate('common.navigation.templates'), to: '/templates', icon: 'mdi-file-document-multiple-outline', matchPrefix: false },
+  { title: translate('common.navigation.settings'), to: '/settings', icon: 'mdi-cog-outline', matchPrefix: false },
+  ...(authStore.isAdmin ? [{ title: translate('common.navigation.admin'), to: '/admin', icon: 'mdi-shield-crown-outline', matchPrefix: false }] : [])
 ]);
 
 // Funktion zum Umschalten des Themes
@@ -236,12 +237,12 @@ function toggleTheme () {
 
 function formatTimeAgo(date) {
   const seconds = Math.floor((new Date() - date) / 1000)
-  if (seconds < 60) return 'Gerade eben'
+  if (seconds < 60) return translate('common.labels.justNow')
   const minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return `vor ${minutes} Min.`
+  if (minutes < 60) return translate('common.labels.minutesAgo', { count: minutes })
   const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `vor ${hours} Std.`
-  return `vor ${Math.floor(hours / 24)} Tag(en)`
+  if (hours < 24) return translate('common.labels.hoursAgo', { count: hours })
+  return translate('common.labels.daysAgo', { count: Math.floor(hours / 24) })
 }
 
 const typeColor = { success: 'success', info: 'info', warning: 'warning', error: 'error' }

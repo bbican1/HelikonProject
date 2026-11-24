@@ -1,17 +1,17 @@
 <template>
   <div>
-    <h1 class="text-h4 font-weight-bold mb-6">Dokumente</h1>
+    <h1 class="text-h4 font-weight-bold mb-6">{{ $t('views.documents.title') }}</h1>
 
     <!-- Upload-Bereich -->
     <v-card class="mb-6" variant="outlined">
       <v-card-title class="text-h6">
         <v-icon class="mr-2">mdi-upload</v-icon>
-        Dokument hochladen
+        {{ $t('views.documents.upload') }}
       </v-card-title>
       <v-card-text>
         <v-file-input
           v-model="selectedFile"
-          label="Datei auswählen (.pdf, .docx, .txt)"
+          :label="$t('views.documents.selectFile')"
           accept=".pdf,.docx,.txt"
           prepend-icon="mdi-paperclip"
           variant="outlined"
@@ -22,8 +22,8 @@
         <v-combobox
           v-model="selectedSubject"
           :items="subjects"
-          label="Fach (optional)"
-          placeholder="Fach wählen oder eingeben"
+          :label="$t('views.documents.subject')"
+          :placeholder="$t('views.documents.chooseSubject')"
           prepend-inner-icon="mdi-book-open-variant"
           variant="outlined"
           density="compact"
@@ -39,7 +39,7 @@
           class="mt-2"
         >
           <v-icon left class="mr-2">mdi-cloud-upload</v-icon>
-          Hochladen
+          {{$t('views.documents.upload')}}
         </v-btn>
 
         <v-alert
@@ -60,7 +60,7 @@
     <v-card variant="outlined">
       <v-card-title class="text-h6">
         <v-icon class="mr-2">mdi-file-document-multiple</v-icon>
-        Hochgeladene Dokumente
+        {{ $t('views.documents.uploaded') }}
         <v-spacer />
         <v-btn
           icon
@@ -77,8 +77,8 @@
 
         <div v-if="!loadingDocs && documents.length === 0" class="text-center py-8 text-medium-emphasis">
           <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-file-question-outline</v-icon>
-          <p class="text-body-1">Noch keine Dokumente hochgeladen.</p>
-          <p class="text-body-2">Laden Sie ein PDF, DOCX oder TXT hoch, um die RAG-Abfrage zu nutzen.</p>
+          <p class="text-body-1">{{ $t('views.documents.empty') }}</p>
+          <p class="text-body-2">{{ $t('views.documents.emptyHint') }}</p>
         </div>
 
         <template v-else>
@@ -105,7 +105,7 @@
             :headers="headers"
             :items="filteredDocuments"
             :items-per-page="10"
-            items-per-page-text="Dokumente pro Seite"
+            :items-per-page-text="$t('views.documents.perPage')"
             density="comfortable"
             item-value="doc_id"
           >
@@ -143,15 +143,15 @@
     <!-- Lösch-Bestätigung -->
     <v-dialog v-model="deleteDialog" max-width="400">
       <v-card>
-        <v-card-title>Dokument löschen?</v-card-title>
+        <v-card-title>{{ $t('views.documents.deleteQuestion') }}</v-card-title>
         <v-card-text>
-          Möchten Sie <strong>{{ deleteTarget?.filename }}</strong> wirklich löschen?
-          Alle zugehörigen Chunks werden entfernt.
+          {{ $t('views.documents.deletePrompt', { name: deleteTarget?.filename }) }}
+          {{ $t('views.documents.deleteWarning') }}
         </v-card-text>
         <v-card-actions>
           <v-spacer />
           <v-btn variant="text" @click="deleteDialog = false">Abbrechen</v-btn>
-          <v-btn color="error" variant="flat" @click="handleDelete">Löschen</v-btn>
+          <v-btn color="error" variant="flat" @click="handleDelete">{{ $t('views.documents.delete') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -163,6 +163,7 @@ import { ref, computed, onMounted } from 'vue'
 import api from '@/services/deepinfra-api'
 import { useSubjectStore } from '@/stores/subjects'
 import { useNotificationStore } from '@/stores/notifications'
+import { translate } from '@/locales'
 
 const subjectStore = useSubjectStore()
 const subjects = computed(() => subjectStore.subjectNames())
@@ -183,13 +184,13 @@ const deleteDialog = ref(false)
 const deleteTarget = ref(null)
 const deletingId = ref(null)
 
-const headers = [
-  { title: 'Dateiname', key: 'filename', sortable: true },
-  { title: 'Fach', key: 'subject', sortable: true },
-  { title: 'Hochgeladen', key: 'uploaded_at', sortable: true },
-  { title: 'Chunks', key: 'chunk_count', sortable: true },
-  { title: 'Aktionen', key: 'actions', sortable: false, align: 'end' },
-]
+const headers = computed(() => [
+  { title: translate('views.documents.filename'), key: 'filename', sortable: true },
+  { title: translate('views.documents.subject'), key: 'subject', sortable: true },
+  { title: translate('views.documents.uploaded'), key: 'uploaded_at', sortable: true },
+  { title: translate('views.documents.chunks'), key: 'chunk_count', sortable: true },
+  { title: translate('views.documents.actions'), key: 'actions', sortable: false, align: 'end' },
+])
 
 const availableSubjects = computed(() => {
   const unique = new Set(documents.value.map(d => d.subject).filter(Boolean))

@@ -3,7 +3,7 @@
     <v-card elevation="1" class="mb-4">
       <v-card-title class="d-flex align-center flex-wrap">
         <v-icon color="primary" class="mr-2">mdi-folder-text-outline</v-icon>
-        Meine Materialien
+        {{ $t('views.materials.title') }}
         <v-spacer></v-spacer>
 
         <v-btn-group variant="outlined" density="compact" class="mr-2 hidden-sm-and-down">
@@ -12,14 +12,14 @@
             @click="viewMode = 'grid'"
           >
             <v-icon>mdi-view-grid-outline</v-icon>
-            <v-tooltip activator="parent" location="top">Kachelansicht</v-tooltip>
+            <v-tooltip activator="parent" location="top">{{ $t('views.materials.grid') }}</v-tooltip>
           </v-btn>
           <v-btn
             :color="viewMode === 'list' ? 'primary' : undefined"
             @click="viewMode = 'list'"
           >
             <v-icon>mdi-view-list-outline</v-icon>
-            <v-tooltip activator="parent" location="top">Listenansicht</v-tooltip>
+            <v-tooltip activator="parent" location="top">{{ $t('views.materials.list') }}</v-tooltip>
           </v-btn>
         </v-btn-group>
 
@@ -29,7 +29,7 @@
           prepend-icon="mdi-plus"
           class="ml-2"
         >
-          Neues Material
+          {{ $t('views.materials.new') }}
         </v-btn>
       </v-card-title>
 
@@ -38,7 +38,7 @@
           <v-col cols="12" md="4">
             <v-text-field
               v-model="search"
-              label="Materialien durchsuchen..."
+              :label="$t('views.materials.search')"
               prepend-inner-icon="mdi-magnify"
               variant="outlined"
               hide-details
@@ -53,7 +53,7 @@
               :items="typeOptions"
               item-title="title"
               item-value="value"
-              label="Typ"
+              :label="$t('views.materials.type')"
               prepend-inner-icon="mdi-filter-variant"
               variant="outlined"
               hide-details
@@ -69,7 +69,7 @@
               :items="subjectOptions"
               item-title="title"
               item-value="value"
-              label="Fach"
+              :label="$t('views.materials.subject')"
               prepend-inner-icon="mdi-book-open-variant"
               variant="outlined"
               hide-details
@@ -85,7 +85,7 @@
               :items="sortOptions"
               item-title="title"
               item-value="value"
-              label="Sortieren"
+              :label="$t('views.materials.sort')"
               prepend-inner-icon="mdi-sort"
               variant="outlined"
               hide-details
@@ -102,23 +102,23 @@
               density="compact"
               class="px-2"
             >
-              {{ showAdvancedFilters ? 'Weniger Filter' : 'Erweiterte Filter' }}
+              {{ showAdvancedFilters ? $t('views.materials.lessFilters') : $t('views.materials.advancedFilters') }}
               <v-icon end>{{ showAdvancedFilters ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
             </v-btn>
-            
+
             <v-spacer></v-spacer>
-            
+
             <v-switch
               v-model="favoritesOnly"
               color="warning"
-              label="Nur Favoriten"
+              :label="$t('views.materials.favoriteOnly')"
               hide-details
               density="compact"
               class="ml-auto"
             ></v-switch>
           </v-col>
         </v-row>
-        
+
         <v-expand-transition>
           <v-card v-if="showAdvancedFilters" class="mt-3" variant="outlined">
             <v-card-text>
@@ -127,7 +127,7 @@
                   <v-combobox
                     v-model="tagFilters"
                     :items="availableTags"
-                    label="Tags"
+                    :label="$t('views.materials.tags')"
                     multiple
                     chips
                     closable-chips
@@ -135,27 +135,27 @@
                     density="compact"
                   ></v-combobox>
                 </v-col>
-                
+
                 <v-col cols="12" md="4">
                   <v-select
                     v-model="languageLevelFilter"
                     :items="languageLevels"
                     item-title="title"
                     item-value="value"
-                    label="Sprachniveau"
+                    :label="$t('views.materials.level')"
                     variant="outlined"
                     density="compact"
                     clearable
                   ></v-select>
                 </v-col>
-                
+
                 <v-col cols="12" md="4">
                   <v-select
                     v-model="dateFilter"
                     :items="dateFilters"
                     item-title="title"
                     item-value="value"
-                    label="Zeitraum"
+                    :label="$t('views.materials.period')"
                     variant="outlined"
                     density="compact"
                     clearable
@@ -176,18 +176,19 @@
         class="d-flex align-center px-4 py-2 rounded-lg elevation-3"
         style="position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 5; max-width: 90%;"
       >
+        <span class="text-white mr-4">{{ $t('views.materials.selectionCount', { count: selected.length }) }}</span>
         <span class="text-white mr-4">{{ selected.length }} Materialien ausgewählt</span>
         <v-btn variant="tonal" color="white" class="mr-2" @click="exportSelected">
           <v-icon start>mdi-export-variant</v-icon>
-          Exportieren
+          {{ $t('views.materials.export') }}
         </v-btn>
         <v-btn variant="tonal" color="white" class="mr-2" @click="tagSelected">
           <v-icon start>mdi-tag-multiple</v-icon>
-          Tags zuweisen
+          {{ $t('views.materials.assignTags') }}
         </v-btn>
         <v-btn variant="tonal" color="error" @click="confirmDeleteSelected">
           <v-icon start>mdi-delete-outline</v-icon>
-          Löschen
+          {{ $t('views.materials.delete') }}
         </v-btn>
         <v-btn icon variant="text" color="white" class="ml-4" @click="selected = []">
           <v-icon>mdi-close</v-icon>
@@ -204,7 +205,7 @@
     <v-card v-else-if="filteredMaterials.length === 0" class="text-center pa-8 rounded-lg" variant="tonal" color="grey-lighten-2">
       <v-card-text>
         <v-icon size="x-large" color="grey">mdi-file-search-outline</v-icon>
-        <div class="text-h6 mt-4">Keine Materialien gefunden</div>
+        <div class="text-h6 mt-4">{{ $t('views.materials.empty') }}</div>
         <div class="text-body-1 mt-2 text-medium-emphasis">
           {{ isFiltered ? 'Versuchen Sie andere Suchkriterien oder Filter.' : 'Erstellen Sie Ihr erstes Material, um loszulegen.' }}
         </div>
@@ -216,14 +217,14 @@
           @click="resetFilters"
           class="mr-2"
         >
-          Filter zurücksetzen
+          {{ $t('views.materials.reset') }}
         </v-btn>
         <v-btn
           color="primary"
           to="/create"
           prepend-icon="mdi-plus"
         >
-          Neues Material erstellen
+          {{ $t('views.materials.create') }}
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -269,11 +270,11 @@
                       </v-btn>
                     </template>
                     <v-list density="compact">
-                      <v-list-item prepend-icon="mdi-pencil-outline" title="Bearbeiten" :to="`/edit/${material.id}`"></v-list-item>
-                      <v-list-item prepend-icon="mdi-content-copy" title="Duplizieren" @click="duplicateMaterialAction(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-export-variant" title="Exportieren" @click="openExportDialogAction(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-file-pdf-box" title="Als PDF" @click="exportToPDF(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-share-variant-outline" title="Teilen"></v-list-item>
+                      <v-list-item prepend-icon="mdi-pencil-outline" :title="$t('views.materials.edit')" :to="`/edit/${material.id}`"></v-list-item>
+                      <v-list-item prepend-icon="mdi-content-copy" :title="$t('views.materials.duplicate')" @click="duplicateMaterialAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-export-variant" :title="$t('views.materials.export')" @click="openExportDialogAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-file-pdf-box" :title="$t('views.materials.pdf')" @click="exportToPDF(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-share-variant-outline" :title="$t('views.materials.share')"></v-list-item>
                       <v-divider></v-divider>
                       <v-list-item :base-color="material.favorite ? 'warning' : 'default'" @click="toggleFavoriteAction(material.id)">
                         <template #prepend>
@@ -282,7 +283,7 @@
                         <v-list-item-title>{{ material.favorite ? 'Favorit entfernen' : 'Als Favorit' }}</v-list-item-title>
                       </v-list-item>
                       <v-divider></v-divider>
-                      <v-list-item prepend-icon="mdi-delete-outline" title="Löschen" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-delete-outline" :title="$t('views.materials.delete')" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
                     </v-list>
                   </v-menu>
                 </template>
@@ -292,12 +293,12 @@
                 <v-chip size="small" color="secondary" label variant="tonal" class="mr-1 mb-1">
                   {{ material.subject }}
                 </v-chip>
-                
+
                 <!-- Language level chip if available -->
                 <v-chip v-if="material.language?.level" size="small" color="info" label variant="tonal" class="mr-1 mb-1">
                   {{ material.language.level }}
                 </v-chip>
-                
+
                 <!-- Tags if available -->
                 <div v-if="material.tags?.length" class="mt-2">
                   <v-chip
@@ -313,18 +314,18 @@
                     +{{ material.tags.length - 3 }}
                   </v-chip>
                 </div>
-                
+
                 <div class="text-caption text-medium-emphasis mt-2">
-                  Erstellt: {{ formatDate(material.created) }}
+                  {{ $t('views.shared.created', { date: formatDate(material.created) }) }}
                 </div>
                 <div class="text-caption text-medium-emphasis">
-                  Geändert: {{ formatDate(material.modified) }}
+                  {{ $t('views.shared.modified', { date: formatDate(material.modified) }) }}
                 </div>
-                
+
                 <!-- Usage stats if available -->
                 <div v-if="material.usageCount !== undefined" class="mt-2">
                   <div class="d-flex align-center justify-space-between">
-                    <span class="text-caption">Nutzung</span>
+                    <span class="text-caption">{{ $t('views.materials.usage') }}</span>
                     <span class="text-caption">{{ material.usageCount }}×</span>
                   </div>
                   <v-progress-linear
@@ -346,13 +347,13 @@
                   :to="`/edit/${material.id}`"
                 >
                   <v-icon start>mdi-pencil-outline</v-icon>
-                  Bearbeiten
+                  {{ $t('views.materials.edit') }}
                 </v-btn>
               </v-card-actions>
             </v-card>
           </template>
         </v-virtual-scroll>
-        
+
         <v-row v-else>
           <v-col
             v-for="material in paginatedMaterials"
@@ -393,11 +394,11 @@
                       </v-btn>
                     </template>
                     <v-list density="compact">
-                      <v-list-item prepend-icon="mdi-pencil-outline" title="Bearbeiten" :to="`/edit/${material.id}`"></v-list-item>
-                      <v-list-item prepend-icon="mdi-content-copy" title="Duplizieren" @click="duplicateMaterialAction(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-export-variant" title="Exportieren" @click="openExportDialogAction(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-file-pdf-box" title="Als PDF" @click="exportToPDF(material)"></v-list-item>
-                      <v-list-item prepend-icon="mdi-share-variant-outline" title="Teilen"></v-list-item>
+                      <v-list-item prepend-icon="mdi-pencil-outline" :title="$t('views.materials.edit')" :to="`/edit/${material.id}`"></v-list-item>
+                      <v-list-item prepend-icon="mdi-content-copy" :title="$t('views.materials.duplicate')" @click="duplicateMaterialAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-export-variant" :title="$t('views.materials.export')" @click="openExportDialogAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-file-pdf-box" :title="$t('views.materials.pdf')" @click="exportToPDF(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-share-variant-outline" :title="$t('views.materials.share')"></v-list-item>
                       <v-divider></v-divider>
                       <v-list-item :base-color="material.favorite ? 'warning' : 'default'" @click="toggleFavoriteAction(material.id)">
                         <template #prepend>
@@ -406,7 +407,7 @@
                         <v-list-item-title>{{ material.favorite ? 'Favorit entfernen' : 'Als Favorit' }}</v-list-item-title>
                       </v-list-item>
                       <v-divider></v-divider>
-                      <v-list-item prepend-icon="mdi-delete-outline" title="Löschen" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
+                      <v-list-item prepend-icon="mdi-delete-outline" :title="$t('views.materials.delete')" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
                     </v-list>
                   </v-menu>
                 </template>
@@ -416,12 +417,12 @@
                 <v-chip size="small" color="secondary" label variant="tonal" class="mr-1 mb-1">
                   {{ material.subject }}
                 </v-chip>
-                
+
                 <!-- Language level chip if available -->
                 <v-chip v-if="material.language?.level" size="small" color="info" label variant="tonal" class="mr-1 mb-1">
                   {{ material.language.level }}
                 </v-chip>
-                
+
                 <!-- Tags if available -->
                 <div v-if="material.tags?.length" class="mt-2">
                   <v-chip
@@ -437,18 +438,18 @@
                     +{{ material.tags.length - 3 }}
                   </v-chip>
                 </div>
-                
+
                 <div class="text-caption text-medium-emphasis mt-2">
-                  Erstellt: {{ formatDate(material.created) }}
+                  {{ $t('views.shared.created', { date: formatDate(material.created) }) }}
                 </div>
                 <div class="text-caption text-medium-emphasis">
-                  Geändert: {{ formatDate(material.modified) }}
+                  {{ $t('views.shared.modified', { date: formatDate(material.modified) }) }}
                 </div>
-                
+
                 <!-- Usage stats if available -->
                 <div v-if="material.usageCount !== undefined" class="mt-2">
                   <div class="d-flex align-center justify-space-between">
-                    <span class="text-caption">Nutzung</span>
+                    <span class="text-caption">{{ $t('views.materials.usage') }}</span>
                     <span class="text-caption">{{ material.usageCount }}×</span>
                   </div>
                   <v-progress-linear
@@ -470,7 +471,7 @@
                   :to="`/edit/${material.id}`"
                 >
                   <v-icon start>mdi-pencil-outline</v-icon>
-                  Bearbeiten
+                  {{ $t('views.materials.edit') }}
                 </v-btn>
               </v-card-actions>
             </v-card>
@@ -493,15 +494,15 @@
       <v-data-table-server
         v-model:items-per-page="listItemsPerPage"
         :headers="headers"
-        :items="filteredMaterials" 
-        :items-length="filteredMaterials.length" 
+        :items="filteredMaterials"
+        :items-length="filteredMaterials.length"
         :loading="loading"
         :search="search"
         v-model:selected="selected"
         show-select
         class="elevation-1"
         @update:options="loadItems"
-        items-per-page-text="Elemente pro Seite"
+        :items-per-page-text="$t('views.materials.perPage')"
       >
          <template v-slot:item.type="{ item }">
           <div class="d-flex align-center">
@@ -583,12 +584,12 @@
                    ></v-btn>
                </template>
                <v-list density="compact">
-                 <v-list-item prepend-icon="mdi-content-copy" title="Duplizieren" @click="duplicateMaterialAction(item)"></v-list-item>
-                 <v-list-item prepend-icon="mdi-export-variant" title="Exportieren" @click="openExportDialogAction(item)"></v-list-item>
-                 <v-list-item prepend-icon="mdi-file-pdf-box" title="Als PDF" @click="exportToPDF(item)"></v-list-item>
-                 <v-list-item prepend-icon="mdi-share-variant-outline" title="Teilen"></v-list-item>
+                 <v-list-item prepend-icon="mdi-content-copy" :title="$t('views.materials.duplicate')" @click="duplicateMaterialAction(item)"></v-list-item>
+                 <v-list-item prepend-icon="mdi-export-variant" :title="$t('views.materials.export')" @click="openExportDialogAction(item)"></v-list-item>
+                 <v-list-item prepend-icon="mdi-file-pdf-box" :title="$t('views.materials.pdf')" @click="exportToPDF(item)"></v-list-item>
+                 <v-list-item prepend-icon="mdi-share-variant-outline" :title="$t('views.materials.share')"></v-list-item>
                  <v-divider></v-divider>
-                 <v-list-item prepend-icon="mdi-delete-outline" title="Löschen" base-color="error" @click="confirmDeleteAction(item)"></v-list-item>
+                 <v-list-item prepend-icon="mdi-delete-outline" :title="$t('views.materials.delete')" base-color="error" @click="confirmDeleteAction(item)"></v-list-item>
               </v-list>
            </v-menu>
         </template>
@@ -598,7 +599,7 @@
         </template>
 
         <template v-slot:no-data>
-            Keine Materialien für Ihre Filterkriterien gefunden.
+            {{ $t('views.materials.noFiltered') }}
         </template>
       </v-data-table-server>
     </template>
@@ -608,53 +609,49 @@
        <v-card class="rounded-lg">
         <v-card-title class="text-h6 d-flex align-center">
           <v-icon color="error" start>mdi-alert-circle-outline</v-icon>
-          Material löschen
+          {{ $t('views.materials.deleteTitle') }}
         </v-card-title>
         <v-card-text>
-          Sind Sie sicher, dass Sie das Material
-          <strong class="mx-1">"{{ selectedMaterial?.title }}"</strong>
-          endgültig löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.
+          {{ $t('views.materials.deletePrompt', { title: selectedMaterial?.title }) }}
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="deleteDialog = false">Abbrechen</v-btn>
+          <v-btn variant="text" @click="deleteDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
           <v-btn color="error" variant="flat" @click="deleteMaterialAction" :loading="deleting">
-            Löschen
+            {{ $t('views.materials.delete') }}
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-    
+
     <!-- Batch Delete Confirmation Dialog -->
     <v-dialog v-model="batchDeleteDialog" max-width="450">
        <v-card class="rounded-lg">
         <v-card-title class="text-h6 d-flex align-center">
           <v-icon color="error" start>mdi-alert-circle-outline</v-icon>
-          Materialien löschen
+          {{ $t('views.materials.deleteMany') }}
         </v-card-title>
         <v-card-text>
-          Sind Sie sicher, dass Sie die ausgewählten {{ selected.length }} Materialien
-          endgültig löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.
-        </v-card-text>
+          {{ $t('views.materials.batchDeletePrompt', { count: selected.length }) }}
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="batchDeleteDialog = false">Abbrechen</v-btn>
+          <v-btn variant="text" @click="batchDeleteDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
           <v-btn color="error" variant="flat" @click="deleteBatchMaterials" :loading="deleting">
-            Alle löschen
+            {{ $t('views.materials.deleteAll') }}
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-    
+
     <!-- Tag Dialog -->
     <v-dialog v-model="tagDialog" max-width="500">
       <v-card class="rounded-lg">
-        <v-card-title class="text-h6">Tags zuweisen</v-card-title>
+        <v-card-title class="text-h6">{{ $t('views.materials.assignTags') }}</v-card-title>
         <v-card-text>
           <v-combobox
             v-model="selectedTags"
             :items="availableTags"
-            label="Tags hinzufügen oder bestehende auswählen"
+            :label="$t('views.materials.assign')"
             multiple
             chips
             closable-chips
@@ -663,9 +660,9 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="tagDialog = false">Abbrechen</v-btn>
+          <v-btn variant="text" @click="tagDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
           <v-btn color="primary" @click="applyTags" :loading="tagging">
-            Tags zuweisen
+            {{ $t('views.materials.assignTags') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -676,35 +673,35 @@
         v-model="exportDialog"
         :material-id="selectedMaterial?.id?.toString()"
     />
-    
+
     <!-- Batch Export Dialog -->
     <v-dialog v-model="batchExportDialog" max-width="500">
       <v-card class="rounded-lg">
         <v-card-title class="text-h6">
           <v-icon start>mdi-export-variant</v-icon>
-          Mehrere Materialien exportieren
+          {{ $t('views.materials.batchExport') }}
         </v-card-title>
         <v-card-text>
-          <p class="mb-4">Wählen Sie ein Format für den Export der {{ selected.length }} ausgewählten Materialien:</p>
-          
+          <p class="mb-4">{{ $t('views.materials.batchExportPrompt', { count: selected.length }) }}</p>
+
           <v-radio-group v-model="batchExportFormat" density="compact">
-            <v-radio value="pdf" label="PDF-Dokumente"></v-radio>
-            <v-radio value="docx" label="Word-Dokumente"></v-radio>
-            <v-radio value="zip" label="Als ZIP-Archiv"></v-radio>
+            <v-radio value="pdf" :label="$t('views.materials.pdfDocs')"></v-radio>
+            <v-radio value="docx" :label="$t('views.materials.wordDocs')"></v-radio>
+            <v-radio value="zip" :label="$t('views.materials.zip')"></v-radio>
           </v-radio-group>
-          
-          <v-checkbox 
-            v-model="batchExportSingleFile" 
-            label="Als ein einziges Dokument exportieren"
+
+          <v-checkbox
+            v-model="batchExportSingleFile"
+            :label="$t('views.materials.single')"
             density="compact"
             class="mt-2"
           ></v-checkbox>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="batchExportDialog = false">Abbrechen</v-btn>
+          <v-btn variant="text" @click="batchExportDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
           <v-btn color="primary" @click="processBatchExport" :loading="exporting">
-            Exportieren
+            {{ $t('views.materials.export') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -723,7 +720,7 @@
           variant="text"
           @click="snackbar.show = false"
         >
-          Schließen
+          {{ $t('views.materials.close') }}
         </v-btn>
       </template>
     </v-snackbar>
@@ -732,6 +729,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch, reactive, onBeforeUnmount } from 'vue';
+import { translate } from '@/locales';
 import { useRouter } from 'vue-router';
 import { useMaterialsStore } from '@/stores/materials';
 import ExportDialog from '@/components/ExportDialog.vue';
@@ -794,54 +792,54 @@ const snackbar = reactive({
 });
 
 // Data table headers
-const headers = [
+const headers = computed(() => [
  { title: '', key: 'select', sortable: false, width: '5%' },
- { title: 'Typ', key: 'type', sortable: true, width: '10%' },
- { title: 'Titel', key: 'title', sortable: true, width: '35%' },
- { title: 'Fach', key: 'subject', sortable: true, width: '15%' },
- { title: 'Bearbeitet', key: 'modified', sortable: true, width: '12%' },
- { title: 'Favorit', key: 'favorite', sortable: true, align: 'center', width: '8%'},
- { title: 'Aktionen', key: 'actions', sortable: false, align: 'end', width: '10%' },
-];
+ { title: translate('views.materials.type'), key: 'type', sortable: true, width: '10%' },
+ { title: translate('views.materials.titleColumn'), key: 'title', sortable: true, width: '35%' },
+ { title: translate('views.materials.subject'), key: 'subject', sortable: true, width: '15%' },
+ { title: translate('views.materials.modifiedColumn'), key: 'modified', sortable: true, width: '12%' },
+ { title: translate('views.materials.favoriteColumn'), key: 'favorite', sortable: true, align: 'center', width: '8%' },
+ { title: translate('views.materials.actionsColumn'), key: 'actions', sortable: false, align: 'end', width: '10%' },
+]);
 
 // Filter/Sort options
-const typeOptions = [
-  { title: 'Alle Typen', value: null },
-  { title: 'Arbeitsblatt', value: 'Arbeitsblatt' },
-  { title: 'Quiz', value: 'Quiz' },
-  { title: 'glossary', value: 'glossary' },
-  { title: 'presentation', value: 'presentation' },
-  { title: 'graphic', value: 'graphic' },
-  { title: 'video', value: 'video' },
-];
+const typeOptions = computed(() => [
+  { title: translate('views.materials.allTypes'), value: null },
+  { title: translate('views.create.types.worksheet.title'), value: 'Arbeitsblatt' },
+  { title: translate('views.create.types.quiz.title'), value: 'Quiz' },
+  { title: translate('views.create.types.glossary.title'), value: 'glossary' },
+  { title: translate('views.create.types.presentation.title'), value: 'presentation' },
+  { title: translate('views.create.types.graphic.title'), value: 'graphic' },
+  { title: translate('views.create.types.video.title'), value: 'video' },
+]);
 
-const languageLevels = [
- { title: 'A1 (Anfänger)', value: 'A1' },
- { title: 'A2 (Grundlagen)', value: 'A2' },
- { title: 'B1 (Mittelstufe)', value: 'B1' },
- { title: 'B2 (Fortgeschritten)', value: 'B2' },
- { title: 'C1 (Experte)', value: 'C1' },
- { title: 'C2 (Muttersprachlich)', value: 'C2' },
-];
+const languageLevels = computed(() => [
+ { title: translate('views.materials.levelA1'), value: 'A1' },
+ { title: translate('views.materials.levelA2'), value: 'A2' },
+ { title: translate('views.materials.levelB1'), value: 'B1' },
+ { title: translate('views.materials.levelB2'), value: 'B2' },
+ { title: translate('views.materials.levelC1'), value: 'C1' },
+ { title: translate('views.materials.levelC2'), value: 'C2' },
+]);
 
-const dateFilters = [
- { title: 'Heute', value: 'today' },
- { title: 'Diese Woche', value: 'week' },
- { title: 'Diesen Monat', value: 'month' },
- { title: 'Dieses Jahr', value: 'year' },
-];
+const dateFilters = computed(() => [
+ { title: translate('views.materials.today'), value: 'today' },
+ { title: translate('views.materials.week'), value: 'week' },
+ { title: translate('views.materials.month'), value: 'month' },
+ { title: translate('views.materials.year'), value: 'year' },
+]);
 
 const subjectOptions = computed(() => {
  const subjects = new Set(materialsStore.materials.map(m => m.subject).filter(Boolean));
- return [{ title: 'Alle Fächer', value: null }, ...Array.from(subjects).sort().map(s => ({ title: s, value: s }))];
+ return [{ title: translate('views.materials.allSubjects'), value: null }, ...Array.from(subjects).sort().map(s => ({ title: s, value: s }))];
 });
 
-const sortOptions = [
- { title: 'Neueste zuerst', value: [{ key: 'modified', order: 'desc' }] },
- { title: 'Älteste zuerst', value: [{ key: 'modified', order: 'asc' }] },
- { title: 'Titel A-Z', value: [{ key: 'title', order: 'asc' }] },
- { title: 'Titel Z-A', value: [{ key: 'title', order: 'desc' }] },
-];
+const sortOptions = computed(() => [
+ { title: translate('views.materials.newest'), value: [{ key: 'modified', order: 'desc' }] },
+ { title: translate('views.materials.oldest'), value: [{ key: 'modified', order: 'asc' }] },
+ { title: translate('views.materials.titleAsc'), value: [{ key: 'title', order: 'asc' }] },
+ { title: translate('views.materials.titleDesc'), value: [{ key: 'title', order: 'desc' }] },
+]);
 
 // Show snackbar feedback
 const showSnackbar = (message, color = 'success') => {
@@ -860,7 +858,7 @@ onMounted(async () => {
    }
  } catch (error) {
    console.error('Error loading materials:', error);
-   showSnackbar('Fehler beim Laden der Materialien.', 'error');
+   showSnackbar(translate('views.materials.feedbackLoadError'), 'error');
  } finally {
    loading.value = false;
  }
@@ -888,36 +886,36 @@ const filteredMaterials = computed(() => {
      m.tags?.some(tag => tag.toLowerCase().includes(searchLower))
    );
  }
- 
+
  // Apply type filter
  if (typeFilter.value) {
    result = result.filter(m => m.type === typeFilter.value);
  }
- 
+
  // Apply subject filter
  if (subjectFilter.value) {
    result = result.filter(m => m.subject === subjectFilter.value);
  }
- 
+
  // Apply favorites filter
  if (favoritesOnly.value) {
    result = result.filter(m => m.favorite);
  }
- 
+
  // Apply tag filters
  if (tagFilters.value.length > 0) {
-   result = result.filter(m => 
+   result = result.filter(m =>
      m.tags && tagFilters.value.every(tag => m.tags.includes(tag))
    );
  }
- 
+
  // Apply language level filter
  if (languageLevelFilter.value) {
-   result = result.filter(m => 
+   result = result.filter(m =>
      m.language?.level === languageLevelFilter.value
    );
  }
- 
+
  // Apply date filter
  if (dateFilter.value) {
    const now = new Date();
@@ -926,7 +924,7 @@ const filteredMaterials = computed(() => {
    startOfWeek.setDate(today.getDate() - today.getDay());
    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
    const startOfYear = new Date(now.getFullYear(), 0, 1);
-   
+
    let dateLimit;
    switch (dateFilter.value) {
      case 'today':
@@ -942,7 +940,7 @@ const filteredMaterials = computed(() => {
        dateLimit = startOfYear;
        break;
    }
-   
+
    result = result.filter(m => {
      const modifiedDate = new Date(m.modified);
      return modifiedDate >= dateLimit;
@@ -997,12 +995,12 @@ const resetFilters = () => {
 
 // Check if filters are active
 const isFiltered = computed(() => {
- return !!search.value || 
-        !!typeFilter.value || 
-        !!subjectFilter.value || 
-        favoritesOnly.value || 
-        tagFilters.value.length > 0 || 
-        !!languageLevelFilter.value || 
+ return !!search.value ||
+        !!typeFilter.value ||
+        !!subjectFilter.value ||
+        favoritesOnly.value ||
+        tagFilters.value.length > 0 ||
+        !!languageLevelFilter.value ||
         !!dateFilter.value;
 });
 
@@ -1051,18 +1049,18 @@ const exportSelected = () => {
 
 const processBatchExport = async () => {
  if (selected.value.length === 0) return;
- 
+
  exporting.value = true;
  try {
    // Mock export operation
    await new Promise(resolve => setTimeout(resolve, 1500));
-   
-   showSnackbar(`${selected.value.length} Materialien wurden erfolgreich exportiert.`);
+
+   showSnackbar(translate('views.materials.feedbackExportSuccess', { count: selected.value.length }));
    selected.value = []; // Clear selection
    batchExportDialog.value = false;
  } catch (error) {
    console.error('Export error:', error);
-   showSnackbar('Fehler beim Exportieren der Materialien.', 'error');
+   showSnackbar(translate('views.materials.feedbackExportError'), 'error');
  } finally {
    exporting.value = false;
  }
@@ -1070,14 +1068,14 @@ const processBatchExport = async () => {
 
 const tagSelected = () => {
  if (selected.value.length === 0) return;
- 
+
  // Prepare common tags if any
  const commonTags = [];
  const firstMaterial = materialsStore.getMaterialById(selected.value[0]);
  if (firstMaterial?.tags) {
    // Start with all tags from first material
    commonTags.push(...firstMaterial.tags);
-   
+
    // Check if they exist in all other selected materials
    for (let i = 1; i < selected.value.length; i++) {
      const material = materialsStore.getMaterialById(selected.value[i]);
@@ -1085,25 +1083,25 @@ const tagSelected = () => {
        commonTags.length = 0; // No tags in this material, so no common tags
        break;
      }
-     
+
      // Keep only tags that exist in this material
      for (let j = commonTags.length - 1; j >= 0; j--) {
        if (!material.tags.includes(commonTags[j])) {
          commonTags.splice(j, 1);
        }
      }
-     
+
      if (commonTags.length === 0) break; // No common tags found
    }
  }
- 
+
  selectedTags.value = [...commonTags];
  tagDialog.value = true;
 };
 
 const applyTags = async () => {
  if (selected.value.length === 0 || selectedTags.value.length === 0) return;
- 
+
  tagging.value = true;
  try {
    // Update all selected materials with the tags
@@ -1112,7 +1110,7 @@ const applyTags = async () => {
      if (material) {
        const currentTags = material.tags || [];
        const newTags = [...new Set([...currentTags, ...selectedTags.value])]; // Remove duplicates
-       
+
        await materialsStore.updateMaterial({
          id,
          tags: newTags,
@@ -1120,12 +1118,12 @@ const applyTags = async () => {
        });
      }
    }
-   
-   showSnackbar(`Tags wurden zu ${selected.value.length} Materialien hinzugefügt.`);
+
+   showSnackbar(translate('views.materials.feedbackTagsSuccess', { count: selected.value.length }));
    tagDialog.value = false;
  } catch (error) {
    console.error('Error applying tags:', error);
-   showSnackbar('Fehler beim Zuweisen der Tags.', 'error');
+   showSnackbar(translate('views.materials.feedbackTagsError'), 'error');
  } finally {
    tagging.value = false;
  }
@@ -1138,22 +1136,22 @@ const confirmDeleteSelected = () => {
 
 const deleteBatchMaterials = async () => {
  if (selected.value.length === 0) return;
- 
+
  deleting.value = true;
  try {
    const count = selected.value.length;
-   
+
    // Delete each selected material
    for (const id of selected.value) {
      await materialsStore.deleteMaterial(id);
    }
-   
-   showSnackbar(`${count} Materialien wurden erfolgreich gelöscht.`);
+
+   showSnackbar(translate('views.materials.feedbackDeleteSuccess', { count }));
    selected.value = []; // Clear selection
    batchDeleteDialog.value = false;
  } catch (error) {
    console.error('Error deleting materials:', error);
-   showSnackbar('Fehler beim Löschen der Materialien.', 'error');
+   showSnackbar(translate('views.materials.feedbackDeleteError'), 'error');
  } finally {
    deleting.value = false;
  }
@@ -1167,7 +1165,7 @@ const toggleFavoriteAction = async (id) => {
        await materialsStore.toggleFavorite(id);
        // Optional: Show feedback
    } catch (error) {
-       showSnackbar('Fehler beim Ändern des Favoritenstatus.', 'error');
+       showSnackbar(translate('views.materials.feedbackFavoriteError'), 'error');
    }
 };
 
@@ -1182,10 +1180,10 @@ const duplicateMaterialAction = async (material) => {
      created: new Date().toISOString(),
      modified: new Date().toISOString(),
    });
-   showSnackbar(`'${material.title}' wurde dupliziert.`);
+   showSnackbar(translate('views.materials.feedbackDuplicateSuccess', { title: material.title }));
    router.push(`/edit/${newMaterial.id}`);
  } catch (error) {
-   showSnackbar('Fehler beim Duplizieren.', 'error');
+   showSnackbar(translate('views.materials.feedbackDuplicateError'), 'error');
  }
 };
 
@@ -1206,19 +1204,19 @@ const deleteMaterialAction = async () => {
  deleting.value = true;
  try {
    await materialsStore.deleteMaterial(selectedMaterial.value.id);
-   showSnackbar(`'${selectedMaterial.value.title}' wurde gelöscht.`);
+   showSnackbar(translate('views.materials.feedbackDeleteOneSuccess', { title: selectedMaterial.value.title }));
    deleteDialog.value = false;
    selectedMaterial.value = null;
  } catch (error) {
-   showSnackbar('Fehler beim Löschen.', 'error');
+   showSnackbar(translate('views.materials.feedbackDeleteOneError'), 'error');
  } finally {
    deleting.value = false;
  }
 };
 
 // Reset page on filter/search changes
-watch([search, typeFilter, subjectFilter, favoritesOnly, tagFilters, languageLevelFilter, dateFilter], () => { 
- page.value = 1; 
+watch([search, typeFilter, subjectFilter, favoritesOnly, tagFilters, languageLevelFilter, dateFilter], () => {
+ page.value = 1;
 });
 
 const exportToPDF = async (material) => {
@@ -1230,24 +1228,24 @@ const exportToPDF = async (material) => {
   previewDiv.style.width = '595px'; // A4 Breite in Pixeln bei 72 DPI
   previewDiv.style.padding = '40px';
   previewDiv.style.backgroundColor = 'white';
-  
+
   // Bestimme den Inhalt - verwende verschiedene mögliche Felder
   const content = material.content || material.preview || material.aiResponse || '';
   const hasContent = content && content.trim() !== '';
-  
+
   previewDiv.innerHTML = `
     <div style="font-family: Arial, sans-serif; font-size: 12px;">
-      <h1 style="font-size: 18px; margin-bottom: 15px; color: #333;">${material.title || 'Unbenanntes Material'}</h1>
-      
+      <h1 style="font-size: 18px; margin-bottom: 15px; color: #333;">${material.title || translate('views.materials.pdfUntitled')}</h1>
+
       <div style="margin-bottom: 15px; color: #666;">
-        <p style="margin: 5px 0;"><strong>Typ:</strong> ${getTypeName(material.type)}</p>
-        <p style="margin: 5px 0;"><strong>Fach:</strong> ${material.subject || 'Nicht angegeben'}</p>
-        ${material.language?.level ? `<p style="margin: 5px 0;"><strong>Sprachniveau:</strong> ${material.language.level}</p>` : ''}
+        <p style="margin: 5px 0;"><strong>${translate('views.materials.pdfType')}</strong> ${getTypeName(material.type)}</p>
+        <p style="margin: 5px 0;"><strong>${translate('views.materials.pdfSubject')}</strong> ${material.subject || translate('views.materials.pdfNoSubject')}</p>
+        ${material.language?.level ? `<p style="margin: 5px 0;"><strong>${translate('views.materials.pdfLevel')}</strong> ${material.language.level}</p>` : ''}
       </div>
-      
+
       ${material.tags?.length ? `
         <div style="margin-bottom: 15px;">
-          <p style="margin: 5px 0; color: #666;"><strong>Tags:</strong></p>
+          <p style="margin: 5px 0; color: #666;"><strong>${translate('views.materials.pdfTags')}</strong></p>
           <div style="display: flex; flex-wrap: wrap; gap: 4px;">
             ${material.tags.map(tag => `
               <span style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-size: 11px;">${tag}</span>
@@ -1255,23 +1253,23 @@ const exportToPDF = async (material) => {
           </div>
         </div>
       ` : ''}
-      
+
       ${hasContent ? `
         <div style="margin-top: 20px;">
-          <h2 style="font-size: 14px; margin-bottom: 10px; color: #333;">Inhalt</h2>
+          <h2 style="font-size: 14px; margin-bottom: 10px; color: #333;">${translate('views.materials.pdfContent')}</h2>
           <div style="line-height: 1.5; color: #333;">${content}</div>
         </div>
       ` : `
         <div style="margin-top: 20px; color: #999; text-align: center; padding: 20px;">
-          <p>Kein Inhalt verfügbar</p>
+          <p>${translate('views.materials.pdfNoContent')}</p>
           <p style="font-size: 10px;">Material-ID: ${material.id}</p>
         </div>
       `}
     </div>
   `;
-  
+
   document.body.appendChild(previewDiv);
-  
+
   try {
     // Konvertiere das div zu einem Canvas
     const canvas = await html2canvas(previewDiv, {
@@ -1282,7 +1280,7 @@ const exportToPDF = async (material) => {
       width: 595, // A4 Breite
       height: 842 // A4 Höhe
     });
-    
+
     // Erstelle PDF
     const imgData = canvas.toDataURL('image/png');
     const pdf = new jsPDF({
@@ -1290,14 +1288,14 @@ const exportToPDF = async (material) => {
       unit: 'pt',
       format: 'a4'
     });
-    
+
     // Berechne das Seitenverhältnis
     const imgWidth = pdf.internal.pageSize.getWidth();
     const imgHeight = (canvas.height * imgWidth) / canvas.width;
-    
+
     // Füge das Bild hinzu
     pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
-    
+
     // PDF im neuen Tab öffnen
     const pdfData = pdf.output('datauristring');
     const printWindow = window.open('', '_blank');
@@ -1342,3 +1340,4 @@ const exportToPDF = async (material) => {
    --v-table-header-height: 48px;
 }
 </style>
+

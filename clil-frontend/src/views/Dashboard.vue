@@ -5,10 +5,10 @@
       <v-col cols="12">
         <v-card elevation="1" color="primary" class="text-white pa-4 rounded-lg">
           <v-card-title class="text-h5 font-weight-medium">
-            Willkommen zurück<span v-if="profile.name">, {{ profile.name }}</span>!
+            {{ $t('views.dashboard.welcome') }}<span v-if="profile.name">, {{ profile.name }}</span>!
           </v-card-title>
           <v-card-text class="pb-2">
-            <p class="text-body-1">Erstellen Sie CLIL-Unterrichtsmaterialien mit KI-Unterstützung für Ihre Technik-Klassen.</p>
+            <p class="text-body-1">{{ $t('views.dashboard.intro') }}</p>
           </v-card-text>
           <v-card-actions>
             <v-btn
@@ -19,7 +19,7 @@
               size="large"
             >
               <v-icon start>mdi-plus-box</v-icon>
-              Neues Material erstellen
+              {{ $t('views.dashboard.create') }}
             </v-btn>
           </v-card-actions>
         </v-card>
@@ -31,8 +31,8 @@
       <v-col cols="12" v-if="materialsStore.materials.length === 0 && !loading">
         <v-card elevation="1" class="rounded-lg pa-6 text-center">
           <v-icon size="64" color="primary" class="mb-4">mdi-file-document-plus</v-icon>
-          <h3 class="text-h5 mb-2">Noch keine Materialien vorhanden</h3>
-          <p class="text-body-1 mb-4">Erstellen Sie Ihr erstes CLIL-Unterrichtsmaterial mit KI-Unterstützung.</p>
+          <h3 class="text-h5 mb-2">{{ $t('views.dashboard.empty') }}</h3>
+          <p class="text-body-1 mb-4">{{ $t('views.dashboard.emptyHint') }}</p>
           <v-btn
             color="primary"
             size="large"
@@ -40,7 +40,7 @@
             class="px-6"
           >
             <v-icon start>mdi-plus</v-icon>
-            Material erstellen
+            {{ $t('views.dashboard.quickCreate') }}
           </v-btn>
         </v-card>
       </v-col>
@@ -72,7 +72,7 @@
                   <div class="text-subtitle-1 text-medium-emphasis">{{ stat.label }}</div>
                 </div>
                 <v-avatar
-                  :color="stat.color + '-lighten-4'" 
+                  :color="stat.color + '-lighten-4'"
                   size="48"
                   class="elevation-0 rounded-circle"
                 >
@@ -80,7 +80,7 @@
                 </v-avatar>
               </div>
               <div
-                v-if="stat.trend !== undefined" 
+                v-if="stat.trend !== undefined"
                 class="mt-2 text-caption d-flex align-center"
                 :class="stat.trend >= 0 ? 'text-success' : 'text-error'"
               >
@@ -101,14 +101,14 @@
         <v-card elevation="1" class="rounded-lg fill-height">
           <v-card-title class="d-flex align-center text-h6 font-weight-medium">
             <v-icon color="primary" class="mr-2">mdi-flash</v-icon>
-            Schnellzugriff
+            {{ $t('views.dashboard.quickAccess') }}
           </v-card-title>
           <v-card-text>
             <v-row dense>
               <v-col
                 v-for="(action, index) in quickActions"
                 :key="`quick-${index}`"
-                cols="6" 
+                cols="6"
                 sm="4"
               >
                 <v-card
@@ -134,7 +134,7 @@
         <v-card elevation="1" class="rounded-lg fill-height">
           <v-card-title class="d-flex align-center text-h6 font-weight-medium">
             <v-icon color="primary" class="mr-2">mdi-history</v-icon>
-            Zuletzt bearbeitet
+            {{ $t('views.dashboard.recent') }}
           </v-card-title>
           <v-list lines="two" v-if="!loading && recentMaterials.length > 0">
             <v-list-item
@@ -162,10 +162,10 @@
           </v-list>
           <v-card-text v-else-if="loading" class="text-center">
             <v-progress-circular indeterminate color="primary"></v-progress-circular>
-            <p class="mt-2">Lade Materialien...</p>
+            <p class="mt-2">{{ $t('views.dashboard.loading') }}</p>
           </v-card-text>
           <v-card-text v-else class="text-center text-medium-emphasis">
-            Keine kürzlich bearbeiteten Materialien gefunden.
+            {{ $t('views.dashboard.noneRecent') }}
           </v-card-text>
 
           <v-card-actions v-if="!loading && recentMaterials.length > 0">
@@ -176,7 +176,7 @@
               to="/materials"
               class="font-weight-bold"
             >
-              Alle Materialien
+              {{ $t('views.dashboard.all') }}
               <v-icon end>mdi-arrow-right</v-icon>
             </v-btn>
           </v-card-actions>
@@ -192,9 +192,10 @@ import { useRouter } from 'vue-router';
 import { useMaterialsStore } from '@/stores/materials';
 import { useTemplatesStore } from '@/stores/templates';
 import { useUIStore } from '@/stores/ui';
-import { 
-  getIconForType, 
-  getIconColor, 
+import { translate } from '@/locales';
+import {
+  getIconForType,
+  getIconColor,
   getMaterialTypeTitle,
   formatDate,
   calculateMaterialStats,
@@ -215,12 +216,12 @@ const loading = computed(() => materialsStore.loading || templatesStore.loading)
 const materialStats = computed(() => {
   const stats = calculateMaterialStats(materialsStore.materials);
   return [
-    { 
-      label: 'Materialien Gesamt', 
-      value: stats.total, 
-      trend: 5, 
-      color: 'primary', 
-      icon: 'mdi-folder-text-outline' 
+    {
+      label: 'Materialien Gesamt',
+      value: stats.total,
+      trend: 5,
+      color: 'primary',
+      icon: 'mdi-folder-text-outline'
     },
     ...Object.entries(MATERIAL_TYPES).map(([type, config]) => ({
       label: config.title,
@@ -228,12 +229,12 @@ const materialStats = computed(() => {
       color: config.color,
       icon: config.icon
     })),
-    { 
-      label: 'Favoriten', 
-      value: stats.favorites, 
-      trend: -2, 
-      color: 'warning', 
-      icon: 'mdi-star-outline' 
+    {
+      label: 'Favoriten',
+      value: stats.favorites,
+      trend: -2,
+      color: 'warning',
+      icon: 'mdi-star-outline'
     }
   ];
 });
@@ -241,13 +242,13 @@ const materialStats = computed(() => {
 // QuickActions aus dem Store
 const quickActions = computed(() => {
   const defaultActions = [
-    { title: 'Leeres Worksheet', icon: 'mdi-file-document-plus-outline', type: 'worksheet', color: 'green' },
-    { title: 'Leeres Quiz', icon: 'mdi-comment-question-outline', type: 'quiz', color: 'blue' },
-    { title: 'Glossar erstellen', icon: 'mdi-book-open-page-variant-outline', type: 'glossary', color: 'orange' }
+    { title: translate('views.dashboard.emptyWorksheet'), icon: 'mdi-file-document-plus-outline', type: 'worksheet', color: 'green' },
+    { title: translate('views.dashboard.emptyQuiz'), icon: 'mdi-comment-question-outline', type: 'quiz', color: 'blue' },
+    { title: translate('views.dashboard.createGlossary'), icon: 'mdi-book-open-page-variant-outline', type: 'glossary', color: 'orange' }
   ];
 
   const templateActions = templatesStore.recentTemplates.map(template => ({
-    title: `Vorlage: ${template.title}`,
+    title: translate('views.dashboard.template', { title: template.title }),
     icon: 'mdi-file-star-outline',
     type: template.type,
     templateId: template.id,
@@ -258,7 +259,7 @@ const quickActions = computed(() => {
 });
 
 // Kürzlich bearbeitete Materialien mit formatiertem Datum
-const recentMaterials = computed(() => 
+const recentMaterials = computed(() =>
   materialsStore.recentMaterials.map(material => ({
     ...material,
     modified: formatDate(material.modified)
@@ -296,4 +297,4 @@ onMounted(async () => {
 .quick-action-card:hover {
    transform: translateY(-2px);
 }
-</style> 
+</style>
