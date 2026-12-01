@@ -321,7 +321,7 @@ const subjectStore = useSubjectStore()
 
 // Profil aus Auth-Store
 const profile = computed(() => ({
-  name: authStore.user?.username || 'Unbekannt',
+  name: authStore.user?.username || translate('views.settings.unknownUser'),
   email: authStore.user?.email || ''
 }))
 
@@ -339,7 +339,7 @@ async function handleAddSubject() {
   if (result.success) {
     newSubjectName.value = ''
   } else {
-    subjectError.value = result.error || 'Fach konnte nicht hinzugefügt werden.'
+    subjectError.value = result.error || translate('views.settings.addSubjectFailed')
   }
   addingSubject.value = false
 }
@@ -348,7 +348,7 @@ async function handleDeleteSubject(subject) {
   if (!subject.id) return
   const result = await subjectStore.deleteSubject(subject.id)
   if (!result.success) {
-    subjectError.value = result.error || 'Fach konnte nicht gelöscht werden.'
+    subjectError.value = result.error || translate('views.settings.deleteSubjectFailed')
   }
 }
 

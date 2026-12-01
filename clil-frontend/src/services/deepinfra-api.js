@@ -1,5 +1,6 @@
 import axios from "axios";
 import authService from "./authService";
+import { translate } from "@/locales";
 
 // Configuration for Spring Boot backend
 const API_CONFIG = {
@@ -109,17 +110,20 @@ apiClient.interceptors.response.use(
 
     // Handle different error types
     if (error.response?.status === 404) {
-      throw new Error("Backend service not available");
+      throw new Error(translate("common.errors.backendUnavailable"));
     } else if (error.response?.status === 500) {
-      throw new Error("Server error occurred while generating content");
+      throw new Error(translate("common.errors.generationServer"));
     } else if (error.code === "ECONNABORTED") {
-      throw new Error("Request timeout - content generation took too long");
+      throw new Error(translate("common.errors.requestTimeout"));
     } else if (error.code === "ERR_NETWORK") {
-      throw new Error("Cannot connect to backend server");
+      throw new Error(translate("common.errors.cannotConnect"));
     }
 
     throw new Error(
-      error.response?.data?.message || error.response?.data?.error || error.message || "Unknown error occurred"
+      error.response?.data?.message ||
+      error.response?.data?.error ||
+      error.message ||
+      translate("common.errors.unknown")
     );
   }
 );
@@ -186,7 +190,7 @@ export default {
         data: {
           title: params.topic,
           content:
-            response.data.formattedResponse || "<p>No content generated</p>",
+            response.data.formattedResponse || `<p>${translate("common.errors.noGeneratedContent")}</p>`,
           sources: response.data.sources || [],
         },
         metadata: {
@@ -201,11 +205,11 @@ export default {
         success: false,
         error: error.message,
         data: {
-          title: "Error",
+          title: translate("common.errors.error"),
           content: `<div class="error-message">
-            <h3>Content Generation Failed</h3>
+            <h3>${translate("common.errors.generationFailed")}</h3>
             <p>${error.message}</p>
-            <p>Please check your connection and try again.</p>
+            <p>${translate("common.errors.checkConnection")}</p>
           </div>`,
         },
       };
@@ -294,7 +298,7 @@ export default {
         data: {
           id: response.data.id,
           title: response.data.topic,
-          content: response.data.aiResponseß,
+          content: response.data.aiResponse,
           type: response.data.materialType,
           subject: response.data.subject || '',
           level: response.data.languageLevel || 'B1',

@@ -48,6 +48,43 @@
       "admin": "Administration",
       "help": "Help & support"
     },
+    "errors": {
+      "error": "Error",
+      "network": "A network error occurred. Please try again.",
+      "reloadPage": "Reload the page",
+      "unexpected": "An unexpected error occurred.",
+      "backendUnavailable": "The backend service is not available.",
+      "generationServer": "The server encountered an error while generating content.",
+      "requestTimeout": "The request timed out because content generation took too long.",
+      "cannotConnect": "Could not connect to the backend server.",
+      "unknown": "An unknown error occurred.",
+      "noGeneratedContent": "No content was generated.",
+      "generationFailed": "Content generation failed",
+      "checkConnection": "Check your connection and try again.",
+      "materialsLoadFailed": "Could not load materials: {error}",
+      "materialLoadFailed": "Could not load material: {error}",
+      "materialNotFound": "Material not found.",
+      "materialCreateFailed": "Could not create material: {error}",
+      "materialUpdateFailed": "Could not update material: {error}",
+      "materialDeleteFailed": "Could not delete material: {error}",
+      "materialGenerateFailed": "Could not generate material: {error}",
+      "rateLimitExceeded": "The request limit was reached. Please try again later.",
+      "simulatedApiError": "A simulated API error occurred."
+    },
+    "validation": {
+      "invalidEmail": "Please enter a valid email address.",
+      "maxLength": "Must be {count} characters or fewer.",
+      "minLength": "Must be at least {count} characters.",
+      "passwordMismatch": "Passwords do not match.",
+      "required": "This field is required.",
+      "materialIdRequired": "A material ID is required.",
+      "materialDataRequired": "Material data is required.",
+      "materialTypeRequired": "A material type is required.",
+      "materialTitleRequired": "A title is required.",
+      "materialContentRequired": "Content is required.",
+      "materialTitleMaxLength": "The title must be no more than 200 characters long.",
+      "materialTypeMaxLength": "The material type must be no more than 50 characters long."
+    },
     "ui": {
       "settings": "Interface settings"
     },
@@ -96,6 +133,9 @@
       "modified": "Modified: {date}",
       "usage": "Usage",
       "noFiltered": "No materials match your filters.",
+      "copySuffix": "Copy",
+      "materialId": "Material ID",
+      "pdfView": "View PDF",
       "deleteTitle": "Delete material",
       "cancel": "Cancel",
       "deleteAll": "Delete all",
@@ -155,7 +195,8 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "moreFilters": "Advanced filters"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "Could not update the material with AI.",
+      "aiUpdated": "Material updated with AI.",
+      "chatFailed": "Could not get a response from the assistant.",
+      "deleteError": "Could not delete the material.",
+      "notFound": "Material not found.",
+      "notificationUpdated": "Material updated",
+      "notificationUpdatedMessage": "“{title}” was updated.",
+      "saveError": "Could not save the material.",
+      "saved": "Material saved.",
+      "statusSaved": "All changes saved",
+      "statusSaving": "Saving changes…",
+      "statusUnsaved": "Unsaved changes"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "Could not add the subject.",
+      "deleteSubjectFailed": "Could not delete the subject.",
+      "unknownUser": "Unknown user"
     },
     "admin": {
       "userManagement": "User management",
@@ -239,7 +295,11 @@
       "userTable": "User management",
       "id": "ID",
       "deletePrompt": "Do you really want to delete {username}?",
-      "deleteWarning": "All associated materials will lose their owner."
+      "deleteWarning": "All associated materials will lose their owner.",
+      "approveFailed": "Could not approve the registration.",
+      "deleteUserFailed": "Could not delete the user.",
+      "loadUsersFailed": "Could not load users.",
+      "updateRolesFailed": "Could not update the user's roles."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "The material service returned an error: {error}",
+      "cannotSaveAfterFailure": "The material could not be saved because generation failed.",
+      "checkPreviousSteps": "Please check the previous steps before continuing.",
+      "documentContextTitle": "Document context",
+      "languageSummary": "Language: {language} · Level: {level}",
+      "nothingToExport": "There is no generated material to export.",
+      "notificationGenerated": "Material generated",
+      "notificationGeneratedMessage": "Material for “{topic}” is ready.",
+      "notificationSaved": "Material saved",
+      "notificationSavedMessage": "Material for “{topic}” was saved.",
+      "promptRequired": "Enter a prompt before generating the material.",
+      "saved": "Material saved successfully.",
+      "twoPhaseTitle": "Two-phase generation",
+      "unknownGenerationError": "An unknown generation error occurred.",
+      "unknownType": "Unknown material type",
+      "templateLoadFailed": "Could not load the template."
     },
     "dashboard": {
       "welcome": "Welcome back",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "Favorites",
+      "totalMaterials": "Total materials",
+      "trendVsPreviousMonth": "{count}% compared with the previous month"
     },
     "documents": {
       "title": "Documents",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "All",
+      "deleteSuccess": "Document “{filename}” was deleted.",
+      "notificationDeleted": "Document deleted",
+      "notificationUploaded": "Document uploaded",
+      "uploadFailed": "Could not upload the document.",
+      "uploadSuccess": "Document “{filename}” was uploaded."
     },
     "query": {
       "title": "Document Q&A",
@@ -391,14 +476,17 @@
       "sources": "Sources",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "Could not submit the question."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "Your account is awaiting administrator approval.",
+      "failed": "Sign-in failed. Check your username and password."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "Your account has been created and is awaiting administrator approval.",
+      "failed": "Registration failed. Please try again."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,86 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "AI assistant",
+      "exportFailed": "Export failed: {error}",
+      "exportSuccess": "Export completed successfully.",
+      "exportTitle": "Chat history: {title}",
+      "exported": "Exported",
+      "filenameBase": "chat_history",
+      "loadFailed": "Could not load conversation history.",
+      "material": "Material",
+      "messageCount": "Number of messages",
+      "notAvailable": "Not available",
+      "subject": "Subject",
+      "type": "Type",
+      "untitled": "Untitled",
+      "you": "You"
+    },
+    "editor": {
+      "addColumnAfter": "Add column after",
+      "addColumnBefore": "Add column before",
+      "addRowAfter": "Add row after",
+      "addRowBefore": "Add row before",
+      "alignCenter": "Align center",
+      "alignLeft": "Align left",
+      "alignRight": "Align right",
+      "bold": "Bold",
+      "bulletList": "Bulleted list",
+      "content": "Content",
+      "deleteColumn": "Delete column",
+      "deleteRow": "Delete row",
+      "deleteTable": "Delete table",
+      "editLink": "Edit link",
+      "editTable": "Edit table",
+      "heading": "Heading {level}",
+      "helpContentPlaceholder": "Enter the language support text",
+      "helpTitlePlaceholder": "Enter a title (optional)",
+      "highlightVocabulary": "Highlight vocabulary",
+      "insert": "Insert",
+      "insertLanguageHelp": "Insert language support",
+      "insertTable": "Insert table",
+      "italic": "Italic",
+      "languageHelpTitle": "Language support",
+      "normalText": "Normal text",
+      "defaultHelpContent": "Add content here…",
+      "numberedList": "Numbered list",
+      "optionalTitle": "Title (optional)",
+      "placeholder": "Start writing your material…",
+      "removeLink": "Remove link",
+      "strike": "Strikethrough",
+      "text": "Text",
+      "toggleHeaderRow": "Toggle header row",
+      "url": "URL"
+    },
+    "export": {
+      "colorDefault": "Standard (blue)",
+      "colorMonochrome": "Monochrome",
+      "colorNeutral": "Neutral (grey)",
+      "colorScheme": "Color scheme",
+      "createdOn": "Created on {date}",
+      "customization": "Customization",
+      "defaultFilename": "export",
+      "dialogTitle": "Export material",
+      "failure": "Export failed: {error}",
+      "fileOptions": "File options",
+      "filename": "Filename",
+      "fontFamily": "Font family",
+      "format": "Format",
+      "headerFooterPlaceholder": "e.g. school name, date",
+      "headerFooterText": "Header/footer text",
+      "includeFooter": "Include footer",
+      "includeHeader": "Include header",
+      "includeTitleBlock": "Include title block",
+      "materialNotFound": "Material not found.",
+      "preview": "Preview",
+      "previewNotFound": "The preview element could not be found.",
+      "start": "Start export",
+      "subject": "Subject",
+      "success": "Export completed successfully.",
+      "textFile": "Text",
+      "title": "Export: {title}",
+      "type": "Type"
     },
     "shared": {
       "pageNumber": "Page {number}",

@@ -29,7 +29,7 @@ app.config.errorHandler = (err, instance, info) => {
   if (err.message && err.message.includes('Failed to fetch dynamically imported module')) {
     console.error('Module loading error - attempting recovery')
     // Optional: Zeige eine Benutzerbenachrichtigung
-    if (window.confirm('Ein Fehler ist aufgetreten. Möchten Sie die Seite neu laden?')) {
+    if (window.confirm(translate('common.errors.reloadPage'))) {
       window.location.reload()
     }
   }

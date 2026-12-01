@@ -13,7 +13,7 @@
               :disabled="!editor.can().chain().focus().toggleBold().run()"
             >
               <v-icon>mdi-format-bold</v-icon>
-              <v-tooltip activator="parent" location="top">Fett</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.bold') }}</v-tooltip>
             </v-btn>
 
             <v-btn
@@ -23,7 +23,7 @@
               :disabled="!editor.can().chain().focus().toggleItalic().run()"
             >
               <v-icon>mdi-format-italic</v-icon>
-              <v-tooltip activator="parent" location="top">Kursiv</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.italic') }}</v-tooltip>
             </v-btn>
 
             <v-btn
@@ -33,7 +33,7 @@
               :disabled="!editor.can().chain().focus().toggleStrike().run()"
             >
               <v-icon>mdi-format-strikethrough</v-icon>
-              <v-tooltip activator="parent" location="top">Durchgestrichen</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.strike') }}</v-tooltip>
             </v-btn>
           </v-btn-group>
 
@@ -48,20 +48,20 @@
                 class="mr-2 mb-2"
               >
                 <v-icon start>mdi-format-header-pound</v-icon>
-                {{ currentHeading || 'Text' }}
+                {{ currentHeading }}
                 <v-icon end>mdi-menu-down</v-icon>
               </v-btn>
             </template>
             <v-list density="compact">
               <v-list-item
-                title="Normaler Text"
+                :title="$t('views.editor.normalText')"
                 @click="editor.chain().focus().setParagraph().run()"
                 :active="editor.isActive('paragraph')"
               ></v-list-item>
               <v-list-item
                 v-for="i in 3"
                 :key="i"
-                :title="`Überschrift ${i}`"
+                :title="$t('views.editor.heading', { level: i })"
                 @click="editor.chain().focus().toggleHeading({ level: i }).run()"
                 :active="editor.isActive('heading', { level: i })"
               ></v-list-item>
@@ -76,7 +76,7 @@
               @click="editor.chain().focus().toggleBulletList().run()"
             >
               <v-icon>mdi-format-list-bulleted</v-icon>
-              <v-tooltip activator="parent" location="top">Aufzählung</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.bulletList') }}</v-tooltip>
             </v-btn>
 
             <v-btn
@@ -85,7 +85,7 @@
               @click="editor.chain().focus().toggleOrderedList().run()"
             >
               <v-icon>mdi-format-list-numbered</v-icon>
-              <v-tooltip activator="parent" location="top">Nummerierte Liste</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.numberedList') }}</v-tooltip>
             </v-btn>
           </v-btn-group>
 
@@ -97,7 +97,7 @@
               @click="editor.chain().focus().setTextAlign('left').run()"
             >
               <v-icon>mdi-format-align-left</v-icon>
-               <v-tooltip activator="parent" location="top">Links</v-tooltip>
+               <v-tooltip activator="parent" location="top">{{ $t('views.editor.alignLeft') }}</v-tooltip>
             </v-btn>
 
             <v-btn
@@ -106,7 +106,7 @@
               @click="editor.chain().focus().setTextAlign('center').run()"
             >
               <v-icon>mdi-format-align-center</v-icon>
-               <v-tooltip activator="parent" location="top">Zentriert</v-tooltip>
+               <v-tooltip activator="parent" location="top">{{ $t('views.editor.alignCenter') }}</v-tooltip>
             </v-btn>
 
             <v-btn
@@ -115,7 +115,7 @@
               @click="editor.chain().focus().setTextAlign('right').run()"
             >
               <v-icon>mdi-format-align-right</v-icon>
-              <v-tooltip activator="parent" location="top">Rechts</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.alignRight') }}</v-tooltip>
             </v-btn>
           </v-btn-group>
 
@@ -123,11 +123,11 @@
           <v-btn-group variant="outlined" density="compact" class="mr-2 mb-2">
             <v-btn icon @click="setLink">
               <v-icon>mdi-link</v-icon>
-              <v-tooltip activator="parent" location="top">Link einfügen/bearbeiten</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.editLink') }}</v-tooltip>
             </v-btn>
             <v-btn icon @click="editor.chain().focus().unsetLink().run()" :disabled="!editor.isActive('link')">
               <v-icon>mdi-link-off</v-icon>
-              <v-tooltip activator="parent" location="top">Link entfernen</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.removeLink') }}</v-tooltip>
             </v-btn>
           </v-btn-group>
 
@@ -135,27 +135,27 @@
           <v-btn-group variant="outlined" density="compact" class="mr-2 mb-2">
             <v-btn icon @click="insertTable">
               <v-icon>mdi-table-plus</v-icon>
-               <v-tooltip activator="parent" location="top">Tabelle einfügen</v-tooltip>
+               <v-tooltip activator="parent" location="top">{{ $t('views.editor.insertTable') }}</v-tooltip>
             </v-btn>
              <v-menu v-if="editor.isActive('table')">
               <template v-slot:activator="{ props }">
                 <v-btn icon v-bind="props">
                   <v-icon>mdi-table-edit</v-icon>
-                  <v-tooltip activator="parent" location="top">Tabelle bearbeiten</v-tooltip>
+                  <v-tooltip activator="parent" location="top">{{ $t('views.editor.editTable') }}</v-tooltip>
                 </v-btn>
               </template>
               <v-list density="compact">
-                <v-list-item title="Zeile darüber" @click="editor.chain().focus().addRowBefore().run()" prepend-icon="mdi-table-row-plus-before"></v-list-item>
-                <v-list-item title="Zeile darunter" @click="editor.chain().focus().addRowAfter().run()" prepend-icon="mdi-table-row-plus-after"></v-list-item>
-                <v-list-item title="Spalte links" @click="editor.chain().focus().addColumnBefore().run()" prepend-icon="mdi-table-column-plus-before"></v-list-item>
-                <v-list-item title="Spalte rechts" @click="editor.chain().focus().addColumnAfter().run()" prepend-icon="mdi-table-column-plus-after"></v-list-item>
+                <v-list-item :title="$t('views.editor.addRowBefore')" @click="editor.chain().focus().addRowBefore().run()" prepend-icon="mdi-table-row-plus-before"></v-list-item>
+                <v-list-item :title="$t('views.editor.addRowAfter')" @click="editor.chain().focus().addRowAfter().run()" prepend-icon="mdi-table-row-plus-after"></v-list-item>
+                <v-list-item :title="$t('views.editor.addColumnBefore')" @click="editor.chain().focus().addColumnBefore().run()" prepend-icon="mdi-table-column-plus-before"></v-list-item>
+                <v-list-item :title="$t('views.editor.addColumnAfter')" @click="editor.chain().focus().addColumnAfter().run()" prepend-icon="mdi-table-column-plus-after"></v-list-item>
                 <v-divider></v-divider>
-                <v-list-item title="Zeile löschen" @click="editor.chain().focus().deleteRow().run()" prepend-icon="mdi-table-row-remove"></v-list-item>
-                <v-list-item title="Spalte löschen" @click="editor.chain().focus().deleteColumn().run()" prepend-icon="mdi-table-column-remove"></v-list-item>
+                <v-list-item :title="$t('views.editor.deleteRow')" @click="editor.chain().focus().deleteRow().run()" prepend-icon="mdi-table-row-remove"></v-list-item>
+                <v-list-item :title="$t('views.editor.deleteColumn')" @click="editor.chain().focus().deleteColumn().run()" prepend-icon="mdi-table-column-remove"></v-list-item>
                  <v-divider></v-divider>
-                <v-list-item title="Kopfzeile umschalten" @click="editor.chain().focus().toggleHeaderRow().run()" prepend-icon="mdi-table-row"></v-list-item>
+                <v-list-item :title="$t('views.editor.toggleHeaderRow')" @click="editor.chain().focus().toggleHeaderRow().run()" prepend-icon="mdi-table-row"></v-list-item>
                  <v-divider></v-divider>
-                <v-list-item title="Tabelle löschen" @click="editor.chain().focus().deleteTable().run()" prepend-icon="mdi-table-remove" base-color="error"></v-list-item>
+                <v-list-item :title="$t('views.editor.deleteTable')" @click="editor.chain().focus().deleteTable().run()" prepend-icon="mdi-table-remove" base-color="error"></v-list-item>
               </v-list>
             </v-menu>
           </v-btn-group>
@@ -168,14 +168,14 @@
                 @click="toggleVocabHighlight"
             >
               <v-icon>mdi-format-color-highlight</v-icon>
-              <v-tooltip activator="parent" location="top">Vokabel hervorheben</v-tooltip>
+              <v-tooltip activator="parent" location="top">{{ $t('views.editor.highlightVocabulary') }}</v-tooltip>
             </v-btn>
              <v-btn
                   icon
                   @click="insertLanguageHelp"
              >
               <v-icon>mdi-comment-plus-outline</v-icon>
-               <v-tooltip activator="parent" location="top">Sprachhilfe einfügen</v-tooltip>
+               <v-tooltip activator="parent" location="top">{{ $t('views.editor.insertLanguageHelp') }}</v-tooltip>
             </v-btn>
           </v-btn-group>
         </div>
@@ -185,12 +185,12 @@
     <!-- Link Dialog -->
     <v-dialog v-model="linkDialog" max-width="500px">
        <v-card>
-        <v-card-title>Link einfügen/bearbeiten</v-card-title>
+        <v-card-title>{{ $t('views.editor.editLink') }}</v-card-title>
         <v-card-text>
           <v-text-field
             v-model="linkUrl"
-            label="URL"
-            placeholder="https://beispiel.de"
+            :label="$t('views.editor.url')"
+            placeholder="https://example.com"
             variant="outlined"
             density="compact"
             prepend-inner-icon="mdi-link-variant"
@@ -200,8 +200,8 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="linkDialog = false">Abbrechen</v-btn>
-          <v-btn color="primary" @click="confirmLink">Einfügen</v-btn>
+          <v-btn variant="text" @click="linkDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
+          <v-btn color="primary" @click="confirmLink">{{ $t('views.editor.insert') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -209,12 +209,12 @@
     <!-- Language Help Dialog -->
     <v-dialog v-model="languageHelpDialog" max-width="500px">
       <v-card>
-        <v-card-title>Sprachliche Hilfe einfügen</v-card-title>
+        <v-card-title>{{ $t('views.editor.insertLanguageHelp') }}</v-card-title>
         <v-card-text>
           <v-text-field
             v-model="languageHelpTitle"
-            label="Titel (optional)"
-            placeholder="Hilfreiche Phrasen"
+            :label="$t('views.editor.optionalTitle')"
+            :placeholder="$t('views.editor.helpTitlePlaceholder')"
             variant="outlined"
             density="compact"
             prepend-inner-icon="mdi-format-title"
@@ -222,8 +222,8 @@
           ></v-text-field>
           <v-textarea
             v-model="languageHelpContent"
-            label="Inhalt"
-            placeholder="Liste der Hilfestellungen oder Erklärungen..."
+            :label="$t('views.editor.content')"
+            :placeholder="$t('views.editor.helpContentPlaceholder')"
             variant="outlined"
             rows="4"
             auto-grow
@@ -232,8 +232,8 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="languageHelpDialog = false">Abbrechen</v-btn>
-          <v-btn color="primary" @click="confirmLanguageHelp">Einfügen</v-btn>
+          <v-btn variant="text" @click="languageHelpDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
+          <v-btn color="primary" @click="confirmLanguageHelp">{{ $t('views.editor.insert') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -261,6 +261,8 @@ import TableRow from '@tiptap/extension-table-row';
 import Link from '@tiptap/extension-link';
 import CharacterCount from '@tiptap/extension-character-count';
 import Placeholder from '@tiptap/extension-placeholder';
+import { translate } from '@/locales';
+import { useUIStore } from '@/stores/ui';
 
 // Custom extensions
 import VocabHighlight from './extensions/VocabHighlight';
@@ -274,6 +276,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:modelValue', 'save-status']);
+const uiStore = useUIStore();
 
 // Editor state
 const editorFocused = ref(false);
@@ -314,7 +317,7 @@ const editor = useEditor({
     }),
     CharacterCount,
     Placeholder.configure({
-        placeholder: 'Beginnen Sie hier mit der Eingabe Ihres Materials...',
+        placeholder: () => translate('views.editor.placeholder'),
     }),
     // Custom extensions
     VocabHighlight,
@@ -347,11 +350,15 @@ const headingActive = computed(() => {
 });
 
 const currentHeading = computed(() => {
-    if (!editor.value) return 'Text';
-    if (editor.value.isActive('heading', { level: 1 })) return 'Überschrift 1';
-    if (editor.value.isActive('heading', { level: 2 })) return 'Überschrift 2';
-    if (editor.value.isActive('heading', { level: 3 })) return 'Überschrift 3';
-    return 'Text';
+    if (!editor.value) return translate('views.editor.text');
+    if (editor.value.isActive('heading', { level: 1 })) return translate('views.editor.heading', { level: 1 });
+    if (editor.value.isActive('heading', { level: 2 })) return translate('views.editor.heading', { level: 2 });
+    if (editor.value.isActive('heading', { level: 3 })) return translate('views.editor.heading', { level: 3 });
+    return translate('views.editor.text');
+});
+
+watch(() => uiStore.language, () => {
+  if (editor.value) editor.value.view.dispatch(editor.value.state.tr);
 });
 
 // Link handling
@@ -399,7 +406,7 @@ const confirmLanguageHelp = () => {
   // Basic validation: Ensure content is not empty
   if (languageHelpContent.value.trim()) {
     editor.value.chain().focus().insertLanguageHelp({
-        title: languageHelpTitle.value.trim() || 'Sprachliche Hilfe', // Use default if title is empty
+        title: languageHelpTitle.value.trim() || translate('views.editor.languageHelpTitle'),
         content: languageHelpContent.value // Pass content directly
       }).run();
     languageHelpDialog.value = false;

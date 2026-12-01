@@ -177,7 +177,6 @@
         style="position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 5; max-width: 90%;"
       >
         <span class="text-white mr-4">{{ $t('views.materials.selectionCount', { count: selected.length }) }}</span>
-        <span class="text-white mr-4">{{ selected.length }} Materialien ausgewählt</span>
         <v-btn variant="tonal" color="white" class="mr-2" @click="exportSelected">
           <v-icon start>mdi-export-variant</v-icon>
           {{ $t('views.materials.export') }}
@@ -207,7 +206,7 @@
         <v-icon size="x-large" color="grey">mdi-file-search-outline</v-icon>
         <div class="text-h6 mt-4">{{ $t('views.materials.empty') }}</div>
         <div class="text-body-1 mt-2 text-medium-emphasis">
-          {{ isFiltered ? 'Versuchen Sie andere Suchkriterien oder Filter.' : 'Erstellen Sie Ihr erstes Material, um loszulegen.' }}
+          {{ isFiltered ? $t('views.materials.emptyFiltered') : $t('views.materials.emptyStart') }}
         </div>
       </v-card-text>
       <v-card-actions class="justify-center">
@@ -280,7 +279,7 @@
                         <template #prepend>
                           <v-icon>{{ material.favorite ? 'mdi-star' : 'mdi-star-outline' }}</v-icon>
                         </template>
-                        <v-list-item-title>{{ material.favorite ? 'Favorit entfernen' : 'Als Favorit' }}</v-list-item-title>
+                        <v-list-item-title>{{ material.favorite ? $t('views.materials.removeFavorite') : $t('views.materials.favorite') }}</v-list-item-title>
                       </v-list-item>
                       <v-divider></v-divider>
                       <v-list-item prepend-icon="mdi-delete-outline" :title="$t('views.materials.delete')" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
@@ -404,7 +403,7 @@
                         <template #prepend>
                           <v-icon>{{ material.favorite ? 'mdi-star' : 'mdi-star-outline' }}</v-icon>
                         </template>
-                        <v-list-item-title>{{ material.favorite ? 'Favorit entfernen' : 'Als Favorit' }}</v-list-item-title>
+                        <v-list-item-title>{{ material.favorite ? $t('views.materials.removeFavorite') : $t('views.materials.favorite') }}</v-list-item-title>
                       </v-list-item>
                       <v-divider></v-divider>
                       <v-list-item prepend-icon="mdi-delete-outline" :title="$t('views.materials.delete')" base-color="error" @click="confirmDeleteAction(material)"></v-list-item>
@@ -633,6 +632,7 @@
         </v-card-title>
         <v-card-text>
           {{ $t('views.materials.batchDeletePrompt', { count: selected.length }) }}
+        </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn variant="text" @click="batchDeleteDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
@@ -732,6 +732,7 @@ import { ref, computed, onMounted, watch, reactive, onBeforeUnmount } from 'vue'
 import { translate } from '@/locales';
 import { useRouter } from 'vue-router';
 import { useMaterialsStore } from '@/stores/materials';
+import { formatDate as formatLocalizedDate, getMaterialTypeTitle } from '@/utils/materialUtils';
 import ExportDialog from '@/components/ExportDialog.vue';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -805,8 +806,8 @@ const headers = computed(() => [
 // Filter/Sort options
 const typeOptions = computed(() => [
   { title: translate('views.materials.allTypes'), value: null },
-  { title: translate('views.create.types.worksheet.title'), value: 'Arbeitsblatt' },
-  { title: translate('views.create.types.quiz.title'), value: 'Quiz' },
+  { title: translate('views.create.types.worksheet.title'), value: 'worksheet' },
+  { title: translate('views.create.types.quiz.title'), value: 'quiz' },
   { title: translate('views.create.types.glossary.title'), value: 'glossary' },
   { title: translate('views.create.types.presentation.title'), value: 'presentation' },
   { title: translate('views.create.types.graphic.title'), value: 'graphic' },
@@ -1005,7 +1006,7 @@ const isFiltered = computed(() => {
 });
 
 // --- Helper Functions ---
-const getTypeName = (type) => type || '';
+const getTypeName = (type) => getMaterialTypeTitle(type);
 
 const getIconForType = (type) => {
   const map = {
@@ -1031,7 +1032,7 @@ const getColorForType = (type) => {
   return map[type] || 'grey';
 };
 
-const formatDate = (dateString) => dateString ? new Date(dateString).toLocaleDateString('de-DE') : '-';
+const formatDate = (dateString) => dateString ? formatLocalizedDate(dateString, 'dd.MM.yyyy') : '-';
 const truncateText = (text, len) => (text && text.length > len) ? text.slice(0, len) + '…' : text;
 
 // Hilfsfunktion zum Entfernen von HTML-Tags
@@ -1176,7 +1177,7 @@ const duplicateMaterialAction = async (material) => {
    const newMaterial = await materialsStore.addMaterial({
      ...material,
      id: undefined,
-     title: `${material.title} (Kopie)`,
+     title: `${material.title} (${translate('views.materials.copySuffix')})`,
      created: new Date().toISOString(),
      modified: new Date().toISOString(),
    });
@@ -1262,7 +1263,7 @@ const exportToPDF = async (material) => {
       ` : `
         <div style="margin-top: 20px; color: #999; text-align: center; padding: 20px;">
           <p>${translate('views.materials.pdfNoContent')}</p>
-          <p style="font-size: 10px;">Material-ID: ${material.id}</p>
+          <p style="font-size: 10px;">${translate('views.materials.materialId', { id: material.id })}</p>
         </div>
       `}
     </div>
@@ -1303,7 +1304,7 @@ const exportToPDF = async (material) => {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>${material.title || 'Material'} - PDF Ansicht</title>
+          <title>${material.title || translate('views.materials.pdfUntitled')} - ${translate('views.materials.pdfView')}</title>
           <style>
             body, html {
               margin: 0;

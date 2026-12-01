@@ -193,6 +193,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import api from '@/services/deepinfra-api'
+import { translate } from '@/locales'
+import { formatDate as formatLocalizedDate } from '@/utils/materialUtils'
 
 const authStore = useAuthStore()
 const currentUserId = computed(() => {
@@ -231,7 +233,7 @@ async function fetchUsers() {
   if (result.success) {
     users.value = result.data
   } else {
-    error.value = result.error || 'Fehler beim Laden der Benutzer.'
+    error.value = result.error || translate('views.admin.loadUsersFailed')
   }
   loadingUsers.value = false
 }
@@ -251,7 +253,7 @@ async function handleApprove(user) {
   if (result.success) {
     await Promise.all([fetchPendingUsers(), fetchUsers(), fetchStats()])
   } else {
-    error.value = result.error || 'Fehler beim Freigeben des Benutzers.'
+    error.value = result.error || translate('views.admin.approveFailed')
   }
   approvingId.value = null
 }
@@ -263,7 +265,7 @@ async function promoteUser(user) {
   if (result.success) {
     await fetchUsers()
   } else {
-    error.value = result.error || 'Fehler beim Aktualisieren der Rollen.'
+    error.value = result.error || translate('views.admin.updateRolesFailed')
   }
   updatingId.value = null
 }
@@ -276,7 +278,7 @@ async function demoteUser(user) {
   if (result.success) {
     await fetchUsers()
   } else {
-    error.value = result.error || 'Fehler beim Aktualisieren der Rollen.'
+    error.value = result.error || translate('views.admin.updateRolesFailed')
   }
   updatingId.value = null
 }
@@ -296,7 +298,7 @@ async function handleDelete() {
   if (result.success) {
     await Promise.all([fetchUsers(), fetchStats()])
   } else {
-    error.value = result.error || 'Fehler beim Löschen des Benutzers.'
+    error.value = result.error || translate('views.admin.deleteUserFailed')
   }
   deletingId.value = null
   deleteTarget.value = null
@@ -305,6 +307,6 @@ async function handleDelete() {
 function formatDate(dateStr) {
   if (!dateStr) return '—'
   const d = new Date(dateStr)
-  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  return formatLocalizedDate(d, 'dd.MM.yyyy')
 }
 </script>

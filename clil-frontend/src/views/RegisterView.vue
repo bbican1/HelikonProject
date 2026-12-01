@@ -120,6 +120,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { translate } from '@/locales'
 
 const authStore = useAuthStore()
 
@@ -133,11 +134,11 @@ const showConfirmPassword = ref(false)
 const successMessage = ref('')
 
 const rules = {
-  required: v => !!v || 'Pflichtfeld',
-  email: v => /.+@.+\..+/.test(v) || 'Ungültige E-Mail-Adresse',
-  minLength: (min) => v => (v && v.length >= min) || `Mindestens ${min} Zeichen`,
-  maxLength: (max) => v => (v && v.length <= max) || `Maximal ${max} Zeichen`,
-  passwordMatch: v => v === password.value || 'Passwörter stimmen nicht überein'
+  required: v => !!v || translate('common.validation.required'),
+  email: v => /.+@.+\..+/.test(v) || translate('common.validation.invalidEmail'),
+  minLength: (min) => v => (v && v.length >= min) || translate('common.validation.minLength', { count: min }),
+  maxLength: (max) => v => (v && v.length <= max) || translate('common.validation.maxLength', { count: max }),
+  passwordMatch: v => v === password.value || translate('common.validation.passwordMismatch')
 }
 
 async function handleRegister() {
@@ -146,7 +147,7 @@ async function handleRegister() {
 
   const result = await authStore.register(username.value, email.value, password.value)
   if (result.success) {
-    successMessage.value = result.message || 'Registrierung erfolgreich. Bitte warten Sie auf die Freigabe durch einen Administrator.'
+    successMessage.value = result.message || translate('views.register.approvalMessage')
   }
 }
 </script>

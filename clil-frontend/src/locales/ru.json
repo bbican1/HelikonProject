@@ -64,6 +64,43 @@
       "ar": "العربية",
       "ru": "Русский",
       "fa": "فارسی"
+    },
+    "errors": {
+      "backendUnavailable": "Серверная служба недоступна.",
+      "cannotConnect": "Не удалось подключиться к серверу.",
+      "checkConnection": "Проверьте подключение и повторите попытку.",
+      "error": "Ошибка",
+      "generationFailed": "Не удалось создать материал",
+      "generationServer": "Ошибка сервера при создании материала.",
+      "materialCreateFailed": "Не удалось создать материал: {error}",
+      "materialDeleteFailed": "Не удалось удалить материал: {error}",
+      "materialGenerateFailed": "Не удалось сгенерировать материал: {error}",
+      "materialLoadFailed": "Не удалось загрузить материал: {error}",
+      "materialNotFound": "Материал не найден.",
+      "materialUpdateFailed": "Не удалось обновить материал: {error}",
+      "materialsLoadFailed": "Не удалось загрузить материалы: {error}",
+      "network": "Произошла ошибка сети. Повторите попытку.",
+      "noGeneratedContent": "Материал не был создан.",
+      "rateLimitExceeded": "Достигнут лимит запросов. Попробуйте позже.",
+      "reloadPage": "Перезагрузить страницу",
+      "requestTimeout": "Время ожидания истекло: создание материала заняло слишком много времени.",
+      "simulatedApiError": "Произошла имитация ошибки API.",
+      "unexpected": "Произошла непредвиденная ошибка.",
+      "unknown": "Произошла неизвестная ошибка."
+    },
+    "validation": {
+      "invalidEmail": "Введите корректный адрес электронной почты.",
+      "materialContentRequired": "Необходимо указать содержимое.",
+      "materialDataRequired": "Необходимо указать данные материала.",
+      "materialIdRequired": "Необходимо указать ID материала.",
+      "materialTitleMaxLength": "Название не должно превышать 200 символов.",
+      "materialTitleRequired": "Необходимо указать название.",
+      "materialTypeMaxLength": "Тип материала не должен превышать 50 символов.",
+      "materialTypeRequired": "Необходимо указать тип материала.",
+      "maxLength": "Максимальная длина — {count} символов.",
+      "minLength": "Минимальная длина — {count} символов.",
+      "passwordMismatch": "Пароли не совпадают.",
+      "required": "Это поле обязательно."
     }
   },
   "views": {
@@ -155,7 +192,11 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "copySuffix": "Копия",
+      "materialId": "ID материала",
+      "pdfView": "Просмотреть PDF",
+      "moreFilters": "Расширенные фильтры"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "Не удалось обновить материал с помощью ИИ.",
+      "aiUpdated": "Материал обновлён с помощью ИИ.",
+      "chatFailed": "Не удалось получить ответ от помощника.",
+      "deleteError": "Не удалось удалить материал.",
+      "notFound": "Материал не найден.",
+      "notificationUpdated": "Материал обновлён",
+      "notificationUpdatedMessage": "«{title}» обновлён.",
+      "saveError": "Не удалось сохранить материал.",
+      "saved": "Материал сохранён.",
+      "statusSaved": "Все изменения сохранены",
+      "statusSaving": "Сохранение изменений…",
+      "statusUnsaved": "Есть несохранённые изменения"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "Не удалось добавить предмет.",
+      "deleteSubjectFailed": "Не удалось удалить предмет.",
+      "unknownUser": "Неизвестный пользователь"
     },
     "admin": {
       "userManagement": "User management",
@@ -239,7 +295,11 @@
       "userTable": "User management",
       "id": "ID",
       "deletePrompt": "Do you really want to delete {username}?",
-      "deleteWarning": "All associated materials will lose their owner."
+      "deleteWarning": "All associated materials will lose their owner.",
+      "approveFailed": "Не удалось подтвердить регистрацию.",
+      "deleteUserFailed": "Не удалось удалить пользователя.",
+      "loadUsersFailed": "Не удалось загрузить пользователей.",
+      "updateRolesFailed": "Не удалось обновить роли пользователя."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "Служба материалов вернула ошибку: {error}",
+      "cannotSaveAfterFailure": "Материал не сохранён, поскольку его создание завершилось ошибкой.",
+      "checkPreviousSteps": "Перед продолжением проверьте предыдущие шаги.",
+      "documentContextTitle": "Контекст документа",
+      "languageSummary": "Язык: {language} · Уровень: {level}",
+      "nothingToExport": "Нет созданного материала для экспорта.",
+      "notificationGenerated": "Материал создан",
+      "notificationGeneratedMessage": "Материал по теме «{topic}» готов.",
+      "notificationSaved": "Материал сохранён",
+      "notificationSavedMessage": "Материал по теме «{topic}» сохранён.",
+      "promptRequired": "Введите запрос перед созданием материала.",
+      "saved": "Материал успешно сохранён.",
+      "templateLoadFailed": "Не удалось загрузить шаблон.",
+      "twoPhaseTitle": "Двухэтапное создание",
+      "unknownGenerationError": "При создании материала произошла неизвестная ошибка.",
+      "unknownType": "Неизвестный тип материала"
     },
     "dashboard": {
       "welcome": "С возвращением",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "Избранное",
+      "totalMaterials": "Всего материалов",
+      "trendVsPreviousMonth": "{count}% по сравнению с предыдущим месяцем"
     },
     "documents": {
       "title": "Документы",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "Все",
+      "deleteSuccess": "Документ «{filename}» удалён.",
+      "notificationDeleted": "Документ удалён",
+      "notificationUploaded": "Документ загружен",
+      "uploadFailed": "Не удалось загрузить документ.",
+      "uploadSuccess": "Документ «{filename}» загружен."
     },
     "query": {
       "title": "Запрос по документам",
@@ -391,14 +476,17 @@
       "sources": "Источники",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "Не удалось отправить вопрос."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "Ваша учётная запись ожидает одобрения администратора.",
+      "failed": "Не удалось войти. Проверьте имя пользователя и пароль."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "Ваша учётная запись создана и ожидает одобрения администратора.",
+      "failed": "Не удалось зарегистрироваться. Попробуйте ещё раз."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,21 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "ИИ-ассистент",
+      "exportFailed": "Ошибка экспорта: {error}",
+      "exportSuccess": "Экспорт успешно завершён.",
+      "exportTitle": "История чата: {title}",
+      "exported": "Экспортировано",
+      "filenameBase": "istoriya_chata",
+      "loadFailed": "Не удалось загрузить историю чата.",
+      "material": "Материал",
+      "messageCount": "Количество сообщений",
+      "notAvailable": "Недоступно",
+      "subject": "Предмет",
+      "type": "Тип",
+      "untitled": "Без названия",
+      "you": "Вы"
     },
     "shared": {
       "pageNumber": "Page {number}",
@@ -453,6 +557,71 @@
       "tokens": "Tokens: {count}",
       "model": "Model: {name}",
       "sourcesUsed": "Sources used ({count})"
+    },
+    "editor": {
+      "addColumnAfter": "Добавить столбец после",
+      "addColumnBefore": "Добавить столбец перед",
+      "addRowAfter": "Добавить строку после",
+      "addRowBefore": "Добавить строку перед",
+      "alignCenter": "Выровнять по центру",
+      "alignLeft": "Выровнять по левому краю",
+      "alignRight": "Выровнять по правому краю",
+      "bold": "Полужирный",
+      "bulletList": "Маркированный список",
+      "content": "Содержимое",
+      "defaultHelpContent": "Добавьте содержимое…",
+      "deleteColumn": "Удалить столбец",
+      "deleteRow": "Удалить строку",
+      "deleteTable": "Удалить таблицу",
+      "editLink": "Изменить ссылку",
+      "editTable": "Изменить таблицу",
+      "heading": "Заголовок {level}",
+      "helpContentPlaceholder": "Введите текст языковой поддержки",
+      "helpTitlePlaceholder": "Введите заголовок (необязательно)",
+      "highlightVocabulary": "Выделить лексику",
+      "insert": "Вставить",
+      "insertLanguageHelp": "Вставить языковую подсказку",
+      "insertTable": "Вставить таблицу",
+      "italic": "Курсив",
+      "languageHelpTitle": "Языковая подсказка",
+      "normalText": "Обычный текст",
+      "numberedList": "Нумерованный список",
+      "optionalTitle": "Заголовок (необязательно)",
+      "placeholder": "Начните вводить материал…",
+      "removeLink": "Удалить ссылку",
+      "strike": "Зачёркнутый",
+      "text": "Текст",
+      "toggleHeaderRow": "Переключить строку заголовка",
+      "url": "URL"
+    },
+    "export": {
+      "colorDefault": "Стандартный (синий)",
+      "colorMonochrome": "Монохромный",
+      "colorNeutral": "Нейтральный (серый)",
+      "colorScheme": "Цветовая схема",
+      "createdOn": "Создано: {date}",
+      "customization": "Настройка",
+      "defaultFilename": "export",
+      "dialogTitle": "Экспорт материала",
+      "failure": "Ошибка экспорта: {error}",
+      "fileOptions": "Параметры файла",
+      "filename": "Имя файла",
+      "fontFamily": "Шрифт",
+      "format": "Формат",
+      "headerFooterPlaceholder": "например, название школы, дата",
+      "headerFooterText": "Текст верхнего/нижнего колонтитула",
+      "includeFooter": "Включить нижний колонтитул",
+      "includeHeader": "Включить верхний колонтитул",
+      "includeTitleBlock": "Включить блок заголовка",
+      "materialNotFound": "Материал не найден.",
+      "preview": "Предпросмотр",
+      "previewNotFound": "Элемент предпросмотра не найден.",
+      "start": "Начать экспорт",
+      "subject": "Предмет",
+      "success": "Экспорт успешно завершён.",
+      "textFile": "Текст",
+      "title": "Экспорт: {title}",
+      "type": "Тип"
     }
   }
 }

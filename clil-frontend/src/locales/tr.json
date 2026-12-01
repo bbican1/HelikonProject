@@ -64,6 +64,43 @@
       "ar": "العربية",
       "ru": "Русский",
       "fa": "فارسی"
+    },
+    "errors": {
+      "backendUnavailable": "Arka uç hizmeti kullanılamıyor.",
+      "cannotConnect": "Arka uç sunucusuna bağlanılamadı.",
+      "checkConnection": "Bağlantınızı kontrol edip tekrar deneyin.",
+      "error": "Hata",
+      "generationFailed": "İçerik oluşturulamadı",
+      "generationServer": "İçerik oluşturulurken sunucu hatası oluştu.",
+      "materialCreateFailed": "Materyal oluşturulamadı: {error}",
+      "materialDeleteFailed": "Materyal silinemedi: {error}",
+      "materialGenerateFailed": "Materyal oluşturulamadı: {error}",
+      "materialLoadFailed": "Materyal yüklenemedi: {error}",
+      "materialNotFound": "Materyal bulunamadı.",
+      "materialUpdateFailed": "Materyal güncellenemedi: {error}",
+      "materialsLoadFailed": "Materyaller yüklenemedi: {error}",
+      "network": "Bir ağ hatası oluştu. Lütfen tekrar deneyin.",
+      "noGeneratedContent": "İçerik oluşturulmadı.",
+      "rateLimitExceeded": "İstek sınırına ulaşıldı. Daha sonra tekrar deneyin.",
+      "reloadPage": "Sayfayı yenile",
+      "requestTimeout": "İçerik oluşturma çok uzun sürdüğü için isteğin süresi doldu.",
+      "simulatedApiError": "Simüle edilmiş bir API hatası oluştu.",
+      "unexpected": "Beklenmeyen bir hata oluştu.",
+      "unknown": "Bilinmeyen bir hata oluştu."
+    },
+    "validation": {
+      "invalidEmail": "Geçerli bir e-posta adresi girin.",
+      "materialContentRequired": "İçerik gereklidir.",
+      "materialDataRequired": "Materyal verileri gereklidir.",
+      "materialIdRequired": "Materyal kimliği gereklidir.",
+      "materialTitleMaxLength": "Başlık en fazla 200 karakter olabilir.",
+      "materialTitleRequired": "Başlık gereklidir.",
+      "materialTypeMaxLength": "Materyal türü en fazla 50 karakter olabilir.",
+      "materialTypeRequired": "Materyal türü gereklidir.",
+      "maxLength": "En fazla {count} karakter olmalıdır.",
+      "minLength": "En az {count} karakter olmalıdır.",
+      "passwordMismatch": "Parolalar eşleşmiyor.",
+      "required": "Bu alan gereklidir."
     }
   },
   "views": {
@@ -155,7 +192,11 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "copySuffix": "Kopya",
+      "materialId": "Materyal kimliği",
+      "pdfView": "PDF’yi görüntüle",
+      "moreFilters": "Gelişmiş filtreler"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "Materyal yapay zekâ ile güncellenemedi.",
+      "aiUpdated": "Materyal yapay zekâ ile güncellendi.",
+      "chatFailed": "Asistandan yanıt alınamadı.",
+      "deleteError": "Materyal silinemedi.",
+      "notFound": "Materyal bulunamadı.",
+      "notificationUpdated": "Materyal güncellendi",
+      "notificationUpdatedMessage": "“{title}” güncellendi.",
+      "saveError": "Materyal kaydedilemedi.",
+      "saved": "Materyal kaydedildi.",
+      "statusSaved": "Tüm değişiklikler kaydedildi",
+      "statusSaving": "Değişiklikler kaydediliyor…",
+      "statusUnsaved": "Kaydedilmemiş değişiklikler"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "Ders eklenemedi.",
+      "deleteSubjectFailed": "Ders silinemedi.",
+      "unknownUser": "Bilinmeyen kullanıcı"
     },
     "admin": {
       "userManagement": "User management",
@@ -239,7 +295,11 @@
       "userTable": "User management",
       "id": "ID",
       "deletePrompt": "Do you really want to delete {username}?",
-      "deleteWarning": "All associated materials will lose their owner."
+      "deleteWarning": "All associated materials will lose their owner.",
+      "approveFailed": "Kayıt onaylanamadı.",
+      "deleteUserFailed": "Kullanıcı silinemedi.",
+      "loadUsersFailed": "Kullanıcılar yüklenemedi.",
+      "updateRolesFailed": "Kullanıcının rolleri güncellenemedi."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "Materyal hizmeti bir hata döndürdü: {error}",
+      "cannotSaveAfterFailure": "Oluşturma başarısız olduğu için materyal kaydedilemedi.",
+      "checkPreviousSteps": "Devam etmeden önce önceki adımları kontrol edin.",
+      "documentContextTitle": "Belge bağlamı",
+      "languageSummary": "Dil: {language} · Seviye: {level}",
+      "nothingToExport": "Dışa aktarılacak oluşturulmuş materyal yok.",
+      "notificationGenerated": "Materyal oluşturuldu",
+      "notificationGeneratedMessage": "“{topic}” konusu için materyal hazır.",
+      "notificationSaved": "Materyal kaydedildi",
+      "notificationSavedMessage": "“{topic}” konusu için materyal kaydedildi.",
+      "promptRequired": "Materyali oluşturmadan önce bir istem girin.",
+      "saved": "Materyal başarıyla kaydedildi.",
+      "templateLoadFailed": "Şablon yüklenemedi.",
+      "twoPhaseTitle": "İki aşamalı oluşturma",
+      "unknownGenerationError": "Oluşturma sırasında bilinmeyen bir hata oluştu.",
+      "unknownType": "Bilinmeyen materyal türü"
     },
     "dashboard": {
       "welcome": "Tekrar hoş geldiniz",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "Favoriler",
+      "totalMaterials": "Toplam materyal",
+      "trendVsPreviousMonth": "Önceki aya göre %{count}"
     },
     "documents": {
       "title": "Belgeler",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "Tümü",
+      "deleteSuccess": "“{filename}” belgesi silindi.",
+      "notificationDeleted": "Belge silindi",
+      "notificationUploaded": "Belge yüklendi",
+      "uploadFailed": "Belge yüklenemedi.",
+      "uploadSuccess": "“{filename}” belgesi yüklendi."
     },
     "query": {
       "title": "Belge sorgusu",
@@ -391,14 +476,17 @@
       "sources": "Kaynaklar",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "Soru gönderilemedi."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "Hesabınız yönetici onayı bekliyor.",
+      "failed": "Giriş başarısız. Kullanıcı adınızı ve parolanızı kontrol edin."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "Hesabınız oluşturuldu ve yönetici onayı bekliyor.",
+      "failed": "Kayıt başarısız. Lütfen tekrar deneyin."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,21 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "Yapay zekâ asistanı",
+      "exportFailed": "Dışa aktarma başarısız: {error}",
+      "exportSuccess": "Dışa aktarma başarıyla tamamlandı.",
+      "exportTitle": "Sohbet geçmişi: {title}",
+      "exported": "Dışa aktarıldı",
+      "filenameBase": "sohbet_gecmisi",
+      "loadFailed": "Sohbet geçmişi yüklenemedi.",
+      "material": "Materyal",
+      "messageCount": "Mesaj sayısı",
+      "notAvailable": "Kullanılamıyor",
+      "subject": "Ders",
+      "type": "Tür",
+      "untitled": "Başlıksız",
+      "you": "Siz"
     },
     "shared": {
       "pageNumber": "Page {number}",
@@ -453,6 +557,71 @@
       "tokens": "Tokens: {count}",
       "model": "Model: {name}",
       "sourcesUsed": "Sources used ({count})"
+    },
+    "editor": {
+      "addColumnAfter": "Sonrasına sütun ekle",
+      "addColumnBefore": "Öncesine sütun ekle",
+      "addRowAfter": "Sonrasına satır ekle",
+      "addRowBefore": "Öncesine satır ekle",
+      "alignCenter": "Ortala",
+      "alignLeft": "Sola hizala",
+      "alignRight": "Sağa hizala",
+      "bold": "Kalın",
+      "bulletList": "Madde işaretli liste",
+      "content": "İçerik",
+      "defaultHelpContent": "Buraya içerik ekleyin…",
+      "deleteColumn": "Sütunu sil",
+      "deleteRow": "Satırı sil",
+      "deleteTable": "Tabloyu sil",
+      "editLink": "Bağlantıyı düzenle",
+      "editTable": "Tabloyu düzenle",
+      "heading": "Başlık {level}",
+      "helpContentPlaceholder": "Dil desteği metnini girin",
+      "helpTitlePlaceholder": "Bir başlık girin (isteğe bağlı)",
+      "highlightVocabulary": "Kelime bilgisini vurgula",
+      "insert": "Ekle",
+      "insertLanguageHelp": "Dil desteği ekle",
+      "insertTable": "Tablo ekle",
+      "italic": "İtalik",
+      "languageHelpTitle": "Dil desteği",
+      "normalText": "Normal metin",
+      "numberedList": "Numaralı liste",
+      "optionalTitle": "Başlık (isteğe bağlı)",
+      "placeholder": "Materyalinizi yazmaya başlayın…",
+      "removeLink": "Bağlantıyı kaldır",
+      "strike": "Üstü çizili",
+      "text": "Metin",
+      "toggleHeaderRow": "Başlık satırını aç/kapat",
+      "url": "URL"
+    },
+    "export": {
+      "colorDefault": "Varsayılan (mavi)",
+      "colorMonochrome": "Tek renkli",
+      "colorNeutral": "Nötr (gri)",
+      "colorScheme": "Renk şeması",
+      "createdOn": "Oluşturulma tarihi: {date}",
+      "customization": "Özelleştirme",
+      "defaultFilename": "disari_aktar",
+      "dialogTitle": "Materyali dışa aktar",
+      "failure": "Dışa aktarma başarısız: {error}",
+      "fileOptions": "Dosya seçenekleri",
+      "filename": "Dosya adı",
+      "fontFamily": "Yazı tipi",
+      "format": "Biçim",
+      "headerFooterPlaceholder": "örn. okul adı, tarih",
+      "headerFooterText": "Üstbilgi/altbilgi metni",
+      "includeFooter": "Altbilgiyi ekle",
+      "includeHeader": "Üstbilgiyi ekle",
+      "includeTitleBlock": "Başlık bloğunu ekle",
+      "materialNotFound": "Materyal bulunamadı.",
+      "preview": "Önizleme",
+      "previewNotFound": "Önizleme öğesi bulunamadı.",
+      "start": "Dışa aktarmayı başlat",
+      "subject": "Ders",
+      "success": "Dışa aktarma başarıyla tamamlandı.",
+      "textFile": "Metin",
+      "title": "Dışa aktar: {title}",
+      "type": "Tür"
     }
   }
 }

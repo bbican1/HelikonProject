@@ -339,8 +339,11 @@
                       </template>
                       <v-list-item-title>{{ $t('views.create.clil') }}</v-list-item-title>
                       <v-list-item-subtitle>
-                        Sprache: {{ form.language }}, Sprachniveau: {{ form.languageLevel }}, Fachvokabular:
-                        {{ form.vocabPercentage }}%
+                        {{ $t('views.create.languageSummary', {
+                          language: form.language,
+                          level: form.languageLevel,
+                          percentage: form.vocabPercentage
+                        }) }}
                       </v-list-item-subtitle>
                     </v-list-item>
                     <template v-if="form.useDocumentContext">
@@ -349,7 +352,7 @@
                         <template v-slot:prepend>
                           <v-icon color="primary">mdi-file-document-check-outline</v-icon>
                         </template>
-                        <v-list-item-title>Dokumentkontext</v-list-item-title>
+                        <v-list-item-title>{{ $t('views.create.documentContextTitle') }}</v-list-item-title>
                         <v-list-item-subtitle>
                           {{ $t('views.create.contextEnabled') }}
                         </v-list-item-subtitle>
@@ -361,7 +364,7 @@
                         <template v-slot:prepend>
                           <v-icon color="primary">mdi-sync</v-icon>
                         </template>
-                        <v-list-item-title>Zwei-Phasen-Generierung</v-list-item-title>
+                        <v-list-item-title>{{ $t('views.create.twoPhaseTitle') }}</v-list-item-title>
                         <v-list-item-subtitle>
                           {{ $t('views.create.twoPhaseEnabled') }}
                         </v-list-item-subtitle>
@@ -415,7 +418,7 @@
         <v-toolbar color="primary" density="compact">
           <v-toolbar-title class="text-subtitle-1">
             <v-icon start>mdi-eye-outline</v-icon>
-            Vorschau: {{ form.topic }}
+            {{ $t('views.create.preview', { topic: form.topic }) }}
           </v-toolbar-title>
           <v-spacer></v-spacer>
           <v-btn icon @click="previewDialog = false"
@@ -426,7 +429,7 @@
         <v-card-text style="max-height: 70vh">
           <div v-if="generationError" class="mb-4">
             <v-alert type="error" variant="tonal">
-              Fehler bei der Generierung: {{ generationError }}
+              {{ $t('views.create.generationError', { error: generationError }) }}
             </v-alert>
           </div>
           <div
@@ -470,7 +473,7 @@
                 <v-list-item-subtitle class="text-caption">
                   <span v-if="source.page_number">{{ $t('views.shared.pageNumber', { number: source.page_number }) }}</span>
                   <span v-else>{{ $t('views.shared.sectionNumber', { number: (source.chunk_index || 0) + 1 }) }}</span>
-                  <span v-if="source.score"> ? {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
+                  <span v-if="source.score"> · {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
                 </v-list-item-subtitle>
               </v-list-item>
             </v-list>
@@ -565,6 +568,7 @@ import deepinfraApi from "@/services/deepinfra-api";
 import ExportDialog from "@/components/ExportDialog.vue";
 import { useSubjectStore } from "@/stores/subjects";
 import { useNotificationStore } from "@/stores/notifications";
+import { translate } from "@/locales";
 import apiClient from '@/services/deepinfra-api';
 
 const router = useRouter();
@@ -580,13 +584,13 @@ const snackbar = ref({ show: false, message: "", color: "success" });
 const exportDialog = ref(false);
 
 // Stepper steps
-const steps = [
+const steps = computed(() => [
   { title: translate('views.create.steps.type'), subtitle: translate('views.create.steps.typeHint') },
   { title: translate('views.create.steps.subject'), subtitle: translate('views.create.steps.subjectHint') },
   { title: translate('views.create.steps.clil'), subtitle: translate('views.create.steps.clilHint') },
   { title: translate('views.create.steps.prompt'), subtitle: translate('views.create.steps.promptHint') },
   { title: translate('views.create.steps.generate'), subtitle: translate('views.create.steps.generateHint') },
-];
+]);
 
 // Form data
 const form = ref({
@@ -651,7 +655,7 @@ const rules = computed(() => {
 const v$ = useVuelidate(rules, form);
 
 // Material types
-const materialTypes = [
+const materialTypes = computed(() => [
   {
     id: "worksheet",
     title: translate('views.create.types.worksheet.title'),
@@ -694,61 +698,61 @@ const materialTypes = [
     color: "grey",
     icon: "mdi-video",
   },
-];
+]);
 
 // Subject list — imported from @/constants/subjects
 
 // Language levels
-const languageLevels = [
-  { title: "A1 (Anfänger)", value: "A1" },
-  { title: "A2 (Grundlegend)", value: "A2" },
-  { title: "B1 (Mittelstufe)", value: "B1" },
-  { title: "B2 (Gute Mittelstufe)", value: "B2" },
-  { title: "C1 (Fortgeschritten)", value: "C1" },
-];
+const languageLevels = computed(() => [
+  { title: translate('views.materials.levelA1'), value: "A1" },
+  { title: translate('views.materials.levelA2'), value: "A2" },
+  { title: translate('views.materials.levelB1'), value: "B1" },
+  { title: translate('views.materials.levelB2'), value: "B2" },
+  { title: translate('views.materials.levelC1'), value: "C1" },
+]);
 
 // Language options - European languages
 const languageOptions = [
   { title: "Deutsch", value: "German" },
-  { title: "Englisch", value: "English" },
-  { title: "Französisch", value: "French" },
-  { title: "Spanisch", value: "Spanish" },
-  { title: "Italienisch", value: "Italian" },
-  { title: "Portugiesisch", value: "Portuguese" },
-  { title: "Niederländisch", value: "Dutch" },
-  { title: "Polnisch", value: "Polish" },
-  { title: "Russisch", value: "Russian" },
-  { title: "Ukrainisch", value: "Ukrainian" },
-  { title: "Tschechisch", value: "Czech" },
-  { title: "Slowakisch", value: "Slovak" },
-  { title: "Ungarisch", value: "Hungarian" },
-  { title: "Rumänisch", value: "Romanian" },
-  { title: "Bulgarisch", value: "Bulgarian" },
-  { title: "Griechisch", value: "Greek" },
-  { title: "Kroatisch", value: "Croatian" },
-  { title: "Serbisch", value: "Serbian" },
-  { title: "Slowenisch", value: "Slovenian" },
-  { title: "Schwedisch", value: "Swedish" },
-  { title: "Norwegisch", value: "Norwegian" },
-  { title: "Dänisch", value: "Danish" },
-  { title: "Finnisch", value: "Finnish" },
-  { title: "Estnisch", value: "Estonian" },
-  { title: "Lettisch", value: "Latvian" },
-  { title: "Litauisch", value: "Lithuanian" },
-  { title: "Türkisch", value: "Turkish" },
-  { title: "Albanisch", value: "Albanian" },
-  { title: "Mazedonisch", value: "Macedonian" },
-  { title: "Bosnisch", value: "Bosnian" },
+  { title: "English", value: "English" },
+  { title: "Français", value: "French" },
+  { title: "Español", value: "Spanish" },
+  { title: "Italiano", value: "Italian" },
+  { title: "Português", value: "Portuguese" },
+  { title: "Nederlands", value: "Dutch" },
+  { title: "Polski", value: "Polish" },
+  { title: "Русский", value: "Russian" },
+  { title: "Українська", value: "Ukrainian" },
+  { title: "Čeština", value: "Czech" },
+  { title: "Slovenčina", value: "Slovak" },
+  { title: "Magyar", value: "Hungarian" },
+  { title: "Română", value: "Romanian" },
+  { title: "Български", value: "Bulgarian" },
+  { title: "Ελληνικά", value: "Greek" },
+  { title: "Hrvatski", value: "Croatian" },
+  { title: "Srpski", value: "Serbian" },
+  { title: "Slovenščina", value: "Slovenian" },
+  { title: "Svenska", value: "Swedish" },
+  { title: "Norsk", value: "Norwegian" },
+  { title: "Dansk", value: "Danish" },
+  { title: "Suomi", value: "Finnish" },
+  { title: "Eesti", value: "Estonian" },
+  { title: "Latviešu", value: "Latvian" },
+  { title: "Lietuvių", value: "Lithuanian" },
+  { title: "Türkçe", value: "Turkish" },
+  { title: "Shqip", value: "Albanian" },
+  { title: "Македонски", value: "Macedonian" },
+  { title: "Bosanski", value: "Bosnian" },
 ];
 
 
 
 // Content focus options
-const contentFocusOptions = [
-  { title: "Ausgewogen (Fachinhalt & Sprache)", value: "balanced" },
-  { title: "Fokus auf Fachinhalt", value: "content" },
-  { title: "Fokus auf Spracherwerb", value: "language" },
-];
+const contentFocusOptions = computed(() => [
+  { title: translate('views.create.focus.balanced'), value: "balanced" },
+  { title: translate('views.create.focus.content'), value: "content" },
+  { title: translate('views.create.focus.language'), value: "language" },
+]);
 
 // State variables
 const currentStep = ref(1);
@@ -804,7 +808,7 @@ const canGenerate = computed(() => {
 
 // Helper to get material type name
 const getMaterialTypeName = (typeId) => {
-  const type = materialTypes.find((t) => t.id === typeId);
+  const type = materialTypes.value.find((t) => t.id === typeId);
   return type ? type.title : typeId;
 };
 
@@ -825,7 +829,7 @@ const nextStep = async () => {
     if (v$.value.subject.$invalid || v$.value.topic.$invalid) return;
   }
 
-  if (currentStep.value < steps.length) {
+  if (currentStep.value < steps.value.length) {
     currentStep.value++;
     if (currentStep.value === 4) {
       generatePromptText();
@@ -848,8 +852,7 @@ const generatePromptText = async () => {
     lastPromptParams = params;
 
     if (!form.value.type || !form.value.topic || !form.value.subject) {
-      generatedPrompt.value =
-        "Please fill in the fields for type, subject, and topic to generate the prompt.";
+      generatedPrompt.value = translate('views.create.promptRequired');
       return;
     }
 
@@ -926,9 +929,7 @@ const generateMaterialAction = async () => {
   const isValid = await v$.value.$validate();
   if (!isValid) {
     handleError(
-      new Error(
-        "Bitte überprüfen Sie Ihre Eingaben in den vorherigen Schritten."
-      )
+      new Error(translate('views.create.checkPreviousSteps'))
     );
     generating.value = false;
     return;
@@ -958,17 +959,22 @@ const generateMaterialAction = async () => {
     if (response.success) {
       generatedMaterial.value = response.data;
       previewDialog.value = true;
-      notificationStore.add({ title: 'Material generiert', message: `"${form.value.topic}" wurde erstellt`, type: 'success', icon: 'mdi-creation' })
+      notificationStore.add({
+        title: translate('views.create.notificationGenerated'),
+        message: translate('views.create.notificationGeneratedMessage', { topic: form.value.topic }),
+        type: 'success',
+        icon: 'mdi-creation'
+      })
     } else {
       generationError.value =
-        response.error || "Unbekannter Fehler bei der Generierung.";
-      handleError(`Fehler bei der Generierung: ${generationError.value}`);
+        response.error || translate('views.create.unknownGenerationError');
+      handleError(translate('views.create.generationError', { error: generationError.value }));
     }
   } catch (error) {
     console.error("API Error:", error);
     generationError.value =
-      error.message || "Netzwerkfehler oder API nicht erreichbar.";
-    handleError(`API Fehler: ${generationError.value}`);
+      error.message || translate('common.errors.network');
+    handleError(translate('views.create.apiError', { error: generationError.value }));
   } finally {
     generating.value = false;
   }
@@ -986,7 +992,7 @@ const regenerateMaterial = () => {
 // Export-Dialog
 const handleExport = () => {
   if (!generatedMaterial.value) {
-    handleError(new Error("Kein Material zum Exportieren verfügbar."));
+    handleError(new Error(translate('views.create.nothingToExport')));
     return;
   }
   exportDialog.value = true;
@@ -1001,7 +1007,7 @@ const showFeedback = (message, color = "success") => {
 const handleError = (error, context = "") => {
   console.error(`Error in ${context}:`, error);
   showFeedback(
-    error.message || "Ein unerwarteter Fehler ist aufgetreten.",
+    error.message || translate('common.errors.unexpected'),
     "error"
   );
 };
@@ -1009,7 +1015,7 @@ const handleError = (error, context = "") => {
 // Nach dem Speichern UI-Store aktualisieren
 const saveMaterial = async () => {
   if (!generatedMaterial.value) {
-    handleError(new Error("Kann Material nicht speichern, da die Generierung fehlgeschlagen ist."));
+    handleError(new Error(translate('views.create.cannotSaveAfterFailure')));
     return;
   }
   saving.value = true;
@@ -1057,10 +1063,10 @@ const saveMaterial = async () => {
 
     uiStore.setLastCreatedMaterial(savedMaterial.id);
     previewDialog.value = false;
-    showFeedback("Material erfolgreich gespeichert!", "success");
+    showFeedback(translate('views.create.saved'), "success");
     notificationStore.add({
-      title: 'Material gespeichert',
-      message: `"${form.value.topic}" wurde gespeichert`,
+      title: translate('views.create.notificationSaved'),
+      message: translate('views.create.notificationSavedMessage', { topic: form.value.topic }),
       type: 'success',
       icon: 'mdi-content-save'
     });
@@ -1139,7 +1145,7 @@ onMounted(async () => {
       }
     } catch (error) {
       console.error("Error loading template:", error);
-      handleError(new Error("Vorlage konnte nicht geladen werden."));
+      handleError(new Error(translate('views.create.templateLoadFailed')));
     }
   }
 });

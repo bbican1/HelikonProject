@@ -86,6 +86,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { translate } from '@/locales'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -96,7 +97,7 @@ const password = ref('')
 const showPassword = ref(false)
 
 const rules = {
-  required: v => !!v || 'Pflichtfeld'
+  required: v => !!v || translate('common.validation.required')
 }
 
 async function handleLogin() {

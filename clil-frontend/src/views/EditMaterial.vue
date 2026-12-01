@@ -257,6 +257,7 @@ import MonacoEditor from '@/components/Editor/MonacoEditor.vue';
 import ExportDialog from '@/components/ExportDialog.vue';
 import { useNotificationStore } from '@/stores/notifications';
 import { useSubjectStore } from '@/stores/subjects';
+import { translate } from '@/locales';
 import materialsService from '@/services/materialsService';
 import apiClient from '@/services/deepinfra-api';
 import {
@@ -304,30 +305,30 @@ const editableLanguage = ref('German');
 
 const languageOptions = [
   { title: 'Deutsch', value: 'German' },
-  { title: 'Englisch', value: 'English' },
-  { title: 'Französisch', value: 'French' },
-  { title: 'Spanisch', value: 'Spanish' },
-  { title: 'Italienisch', value: 'Italian' },
-  { title: 'Portugiesisch', value: 'Portuguese' },
-  { title: 'Niederländisch', value: 'Dutch' },
-  { title: 'Polnisch', value: 'Polish' },
-  { title: 'Russisch', value: 'Russian' },
-  { title: 'Ukrainisch', value: 'Ukrainian' },
-  { title: 'Tschechisch', value: 'Czech' },
-  { title: 'Slowakisch', value: 'Slovak' },
-  { title: 'Ungarisch', value: 'Hungarian' },
-  { title: 'Rumänisch', value: 'Romanian' },
-  { title: 'Türkisch', value: 'Turkish' },
-  { title: 'Schwedisch', value: 'Swedish' },
-  { title: 'Norwegisch', value: 'Norwegian' },
-  { title: 'Dänisch', value: 'Danish' },
-  { title: 'Finnisch', value: 'Finnish' },
+  { title: 'English', value: 'English' },
+  { title: 'Français', value: 'French' },
+  { title: 'Español', value: 'Spanish' },
+  { title: 'Italiano', value: 'Italian' },
+  { title: 'Português', value: 'Portuguese' },
+  { title: 'Nederlands', value: 'Dutch' },
+  { title: 'Polski', value: 'Polish' },
+  { title: 'Русский', value: 'Russian' },
+  { title: 'Українська', value: 'Ukrainian' },
+  { title: 'Čeština', value: 'Czech' },
+  { title: 'Slovenčina', value: 'Slovak' },
+  { title: 'Magyar', value: 'Hungarian' },
+  { title: 'Română', value: 'Romanian' },
+  { title: 'Türkçe', value: 'Turkish' },
+  { title: 'Svenska', value: 'Swedish' },
+  { title: 'Norsk', value: 'Norwegian' },
+  { title: 'Dansk', value: 'Danish' },
+  { title: 'Suomi', value: 'Finnish' },
 ];
 
 
 // Globale Materialtypen aus Utils
 const materialTypes = computed(() =>
-  Object.entries(MATERIAL_TYPES).map(([id, config]) => ({ id, title: config.title }))
+  Object.keys(MATERIAL_TYPES).map(id => ({ id, title: getMaterialTypeTitle(id) }))
 );
 const subjects = computed(() => subjectStore.subjectNames());
 const languageLevels = [
@@ -368,12 +369,12 @@ const loadMaterial = async (materialId) => {
 
     } else {
       console.error('No material data available after fetch');
-      showFeedback('Material konnte nicht gefunden werden', 'error');
+      showFeedback(translate('views.edit.notFound'), 'error');
       router.push('/materials');
     }
   } catch (error) {
     console.error('Error loading material:', error);
-    showFeedback('Fehler beim Laden des Materials', 'error');
+    showFeedback(translate('views.edit.loadError'), 'error');
     router.push('/materials');
   } finally {
     loading.value = false;
@@ -419,10 +420,10 @@ onBeforeUnmount(async () => {
 
 const saveStatusText = computed(() => {
     switch(saveStatus.value) {
-        case 'saved': return 'Gespeichert';
-        case 'unsaved': return 'Ungespeichert';
-        case 'saving': return 'Speichern...';
-        case 'error': return 'Fehler';
+        case 'saved': return translate('views.edit.statusSaved');
+        case 'unsaved': return translate('views.edit.statusUnsaved');
+        case 'saving': return translate('views.edit.statusSaving');
+        case 'error': return translate('common.errors.error');
         default: return ''
     }
 });
@@ -521,13 +522,18 @@ const forceSave = async () => {
         material.value.tags = editableTags.value;
 
         saveStatus.value = 'saved';
-        showFeedback('Material gespeichert', 'success');
-        notificationStore.add({ title: 'Material aktualisiert', message: `"${editableTitle.value}" wurde aktualisiert`, type: 'success', icon: 'mdi-pencil' })
+        showFeedback(translate('views.edit.saved'), 'success');
+        notificationStore.add({
+          title: translate('views.edit.notificationUpdated'),
+          message: translate('views.edit.notificationUpdatedMessage', { title: editableTitle.value }),
+          type: 'success',
+          icon: 'mdi-pencil'
+        })
         uiStore.setLastEditedMaterial(material.value.id);
     } catch (error) {
         console.error('Error force saving:', error);
         saveStatus.value = 'error';
-        showFeedback('Fehler beim Speichern!', 'error');
+        showFeedback(translate('views.edit.saveError'), 'error');
     }
 }
 
@@ -541,7 +547,7 @@ const deleteMaterial = async () => {
     router.push('/materials');
   } catch (error) {
     console.error('Error deleting material:', error);
-    showFeedback('Fehler beim Löschen!', 'error');
+    showFeedback(translate('views.edit.deleteError'), 'error');
   } finally {
     deleting.value = false;
   }
@@ -569,7 +575,7 @@ const handleChatSubmit = async () => {
       useDocumentContext: useDocumentContext.value,
     });
     if (!response.success) {
-        throw new Error(response.error || 'Chat failed');
+        throw new Error(response.error || translate('views.edit.chatFailed'));
     }
 
     await apiClient.addConversationMessage(material.value.id, {
@@ -589,11 +595,11 @@ const handleChatSubmit = async () => {
 
     chatPrompt.value = '';
     saveStatus.value = 'unsaved';
-    showFeedback('Material mit AI aktualisiert!', 'success');
+    showFeedback(translate('views.edit.aiUpdated'), 'success');
 
   } catch (error) {
     console.error('Chat error:', error);
-    showFeedback(error.message || 'Fehler beim AI-Update', 'error');
+    showFeedback(error.message || translate('views.edit.aiUpdateError'), 'error');
     saveStatus.value = 'error';
   } finally {
     chatLoading.value = false;

@@ -80,7 +80,7 @@
                     :color="message.role === 'user' ? 'blue' : 'green'"
                     class="mr-2"
                   >
-                    {{ message.role === 'user' ? 'Sie' : 'AI Assistant' }}
+                    {{ message.role === 'user' ? $t('views.history.you') : $t('views.history.aiAssistant') }}
                   </v-chip>
                   <v-spacer></v-spacer>
 
@@ -268,6 +268,8 @@ import {
   exportToText,
   exportChatToPDF
 } from '@/utils/exportHelpers';
+import { translate } from '@/locales';
+import { formatDate as formatLocalizedDate } from '@/utils/materialUtils';
 
 const route = useRoute();
 const router = useRouter();
@@ -282,7 +284,7 @@ const copySnackbar = ref(false);
 // Export state
 const exportDialog = ref(false);
 const exportFormat = ref('pdf');
-const exportFilename = ref('chatverlauf');
+const exportFilename = ref('');
 const includeTimestamps = ref(true);
 const includeModelInfo = ref(true);
 const includeMetadata = ref(true);
@@ -302,13 +304,13 @@ const loadData = async () => {
     const response = await apiClient.getConversationHistory(route.params.id);
 
     if (!response.success) {
-      throw new Error(response.error || 'Failed to load conversation history');
+      throw new Error(response.error || translate('views.history.loadFailed'));
     }
 
     conversationHistory.value = response.data;
   } catch (err) {
     console.error('Error loading conversation history:', err);
-    error.value = err.message || 'Fehler beim Laden des Verlaufs';
+    error.value = err.message || translate('views.history.loadFailed');
   } finally {
     loading.value = false;
   }
@@ -337,24 +339,19 @@ const copyToClipboard = async (text) => {
 };
 
 const formatTimestamp = (timestamp) => {
-  return new Date(timestamp).toLocaleString('de-DE', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  });
+  return formatLocalizedDate(timestamp, 'dd.MM.yyyy HH:mm');
 };
 
 
 const buildMetadataHeader = () => {
   if (!includeMetadata.value) return '';
 
-  return `Material: ${material.value?.topic || 'N/A'}
-Fach: ${material.value?.subject || 'N/A'}
-Typ: ${material.value?.type || 'N/A'}
-Exportiert: ${new Date().toLocaleString('de-DE')}
-Anzahl Nachrichten: ${conversationHistory.value.length}
+  const unavailable = translate('views.history.notAvailable');
+  return `${translate('views.history.material')}: ${material.value?.topic || unavailable}
+${translate('views.history.subject')}: ${material.value?.subject || unavailable}
+${translate('views.history.type')}: ${material.value?.type || unavailable}
+${translate('views.history.exported')}: ${formatLocalizedDate(new Date(), 'dd.MM.yyyy HH:mm')}
+${translate('views.history.messageCount')}: ${conversationHistory.value.length}
 
 ${'='.repeat(60)}
 
@@ -365,9 +362,9 @@ const buildTextContent = () => {
   let content = buildMetadataHeader();
 
   conversationHistory.value.forEach((msg, index) => {
-    const role = msg.role === 'user' ? 'SIE' : 'AI ASSISTANT';
+    const role = msg.role === 'user' ? translate('views.history.you').toLocaleUpperCase() : translate('views.history.aiAssistant').toLocaleUpperCase();
     const timestamp = includeTimestamps.value ? ` [${formatTimestamp(msg.timestamp)}]` : '';
-    const modelInfo = includeModelInfo.value && msg.modelUsed ? `\nModell: ${msg.modelUsed}` : '';
+    const modelInfo = includeModelInfo.value && msg.modelUsed ? `\n${translate('views.history.model')}: ${msg.modelUsed}` : '';
 
     content += `${index + 1}. ${role}${timestamp}${modelInfo}\n`;
     content += `${'-'.repeat(60)}\n`;
@@ -381,18 +378,19 @@ const buildMarkdownContent = () => {
   let content = '';
 
   if (includeMetadata.value) {
-    content += `# Chatverlauf: ${material.value?.topic || 'Untitled'}\n\n`;
-    content += `**Fach:** ${material.value?.subject || 'N/A'}  \n`;
-    content += `**Typ:** ${material.value?.type || 'N/A'}  \n`;
-    content += `**Exportiert:** ${new Date().toLocaleString('de-DE')}  \n`;
-    content += `**Anzahl Nachrichten:** ${conversationHistory.value.length}\n\n`;
+    const unavailable = translate('views.history.notAvailable');
+    content += `# ${translate('views.history.exportTitle', { title: material.value?.topic || translate('views.history.untitled') })}\n\n`;
+    content += `**${translate('views.history.subject')}:** ${material.value?.subject || unavailable}  \n`;
+    content += `**${translate('views.history.type')}:** ${material.value?.type || unavailable}  \n`;
+    content += `**${translate('views.history.exported')}:** ${formatLocalizedDate(new Date(), 'dd.MM.yyyy HH:mm')}  \n`;
+    content += `**${translate('views.history.messageCount')}:** ${conversationHistory.value.length}\n\n`;
     content += `---\n\n`;
   }
 
   conversationHistory.value.forEach((msg, index) => {
-    const role = msg.role === 'user' ? '👤 **Sie**' : '🤖 **AI Assistant**';
+    const role = msg.role === 'user' ? `👤 **${translate('views.history.you')}**` : `🤖 **${translate('views.history.aiAssistant')}**`;
     const timestamp = includeTimestamps.value ? ` - *${formatTimestamp(msg.timestamp)}*` : '';
-    const modelInfo = includeModelInfo.value && msg.modelUsed ? `\n> Modell: ${msg.modelUsed}` : '';
+    const modelInfo = includeModelInfo.value && msg.modelUsed ? `\n> ${translate('views.history.model')}: ${msg.modelUsed}` : '';
 
     content += `## ${index + 1}. ${role}${timestamp}\n\n`;
     content += `${msg.message}\n`;
@@ -427,14 +425,14 @@ const exportToPDF = async (content) => {
   if (includeMetadata.value) {
     pdf.setFontSize(16);
     pdf.setFont(undefined, 'bold');
-    pdf.text(`Chatverlauf: ${material.value?.topic || 'Untitled'}`, margin, yPosition);
+    pdf.text(translate('views.history.exportTitle', { title: material.value?.topic || translate('views.history.untitled') }), margin, yPosition);
     yPosition += 10;
 
     pdf.setFontSize(10);
     pdf.setFont(undefined, 'normal');
-    pdf.text(`Fach: ${material.value?.subject || 'N/A'}`, margin, yPosition);
+    pdf.text(`${translate('views.history.subject')}: ${material.value?.subject || translate('views.history.notAvailable')}`, margin, yPosition);
     yPosition += 6;
-    pdf.text(`Exportiert: ${new Date().toLocaleString('de-DE')}`, margin, yPosition);
+    pdf.text(`${translate('views.history.exported')}: ${formatLocalizedDate(new Date(), 'dd.MM.yyyy HH:mm')}`, margin, yPosition);
     yPosition += 10;
   }
 
@@ -445,7 +443,7 @@ const exportToPDF = async (content) => {
     // Role header
     pdf.setFontSize(12);
     pdf.setFont(undefined, 'bold');
-    const role = msg.role === 'user' ? 'Sie' : 'AI Assistant';
+    const role = msg.role === 'user' ? translate('views.history.you') : translate('views.history.aiAssistant');
     const timestamp = includeTimestamps.value ? ` [${formatTimestamp(msg.timestamp)}]` : '';
     pdf.text(`${index + 1}. ${role}${timestamp}`, margin, yPosition);
     yPosition += 7;
@@ -454,7 +452,7 @@ const exportToPDF = async (content) => {
     if (includeModelInfo.value && msg.modelUsed) {
       pdf.setFontSize(8);
       pdf.setFont(undefined, 'italic');
-      pdf.text(`Modell: ${msg.modelUsed}`, margin, yPosition);
+      pdf.text(`${translate('views.history.model')}: ${msg.modelUsed}`, margin, yPosition);
       yPosition += 5;
     }
 
@@ -493,10 +491,10 @@ const performExport = async () => {
 
   try {
     const metadata = includeMetadata.value ? {
-      'Material': material.value?.topic || 'N/A',
-      'Fach': material.value?.subject || 'N/A',
-      'Exportiert': new Date().toLocaleString('de-DE'),
-      'Nachrichten': conversationHistory.value.length
+      [translate('views.history.material')]: material.value?.topic || translate('views.history.notAvailable'),
+      [translate('views.history.subject')]: material.value?.subject || translate('views.history.notAvailable'),
+      [translate('views.history.exported')]: formatLocalizedDate(new Date(), 'dd.MM.yyyy HH:mm'),
+      [translate('views.history.messageCount')]: conversationHistory.value.length
     } : {};
 
     switch (exportFormat.value) {
@@ -505,7 +503,7 @@ const performExport = async () => {
                 conversationHistory.value,
                 exportFilename.value,
                 {
-                  title: `Chatverlauf: ${material.value?.topic || 'Untitled'}`,
+                  title: translate('views.history.exportTitle', { title: material.value?.topic || translate('views.history.untitled') }),
                   metadata
                 }
               );
@@ -525,13 +523,13 @@ const performExport = async () => {
         break;
     }
 
-    exportSnackbar.message = 'Export erfolgreich!';
+    exportSnackbar.message = translate('views.history.exportSuccess');
     exportSnackbar.color = 'success';
     exportSnackbar.show = true;
     exportDialog.value = false;
   } catch (err) {
     console.error('Export error:', err);
-    exportSnackbar.message = 'Fehler beim Exportieren: ' + err.message;
+    exportSnackbar.message = translate('views.history.exportFailed', { error: err.message });
     exportSnackbar.color = 'error';
     exportSnackbar.show = true;
   } finally {
@@ -541,7 +539,7 @@ const performExport = async () => {
 
 onMounted(() => {
   loadData();
-  exportFilename.value = `chatverlauf_${route.params.id}`;
+  exportFilename.value = `${translate('views.history.filenameBase')}_${route.params.id}`;
 });
 </script>
 

@@ -1,4 +1,5 @@
 // Mock-Service für Gemini API
+import { translate } from '@/locales'
 
 // Konfiguration (später durch echte API-Konfiguration ersetzbar)
 const API_CONFIG = {
@@ -23,12 +24,12 @@ function checkRateLimit() {
 
   requestCounter++;
   if (requestCounter > API_CONFIG.quotaLimit) {
-    throw new Error('Rate limit exceeded. Please try again later.');
+    throw new Error(translate('common.errors.rateLimitExceeded'));
   }
 
   // Simulate potential API errors
   if (Math.random() < API_CONFIG.errorRate) {
-    throw new Error('Simulated API error occurred.');
+    throw new Error(translate('common.errors.simulatedApiError'));
   }
 }
 

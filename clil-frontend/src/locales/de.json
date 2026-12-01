@@ -48,6 +48,43 @@
       "admin": "Administration",
       "help": "Hilfe & Support"
     },
+    "errors": {
+      "error": "Fehler",
+      "network": "Ein Netzwerkfehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+      "reloadPage": "Seite neu laden",
+      "unexpected": "Ein unerwarteter Fehler ist aufgetreten.",
+      "backendUnavailable": "Der Backend-Dienst ist nicht verfügbar.",
+      "generationServer": "Beim Generieren der Inhalte ist ein Serverfehler aufgetreten.",
+      "requestTimeout": "Die Anfrage hat zu lange gedauert und wurde abgebrochen.",
+      "cannotConnect": "Es konnte keine Verbindung zum Backend hergestellt werden.",
+      "unknown": "Ein unbekannter Fehler ist aufgetreten.",
+      "noGeneratedContent": "Es wurden keine Inhalte generiert.",
+      "generationFailed": "Generierung fehlgeschlagen",
+      "checkConnection": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "materialsLoadFailed": "Materialien konnten nicht geladen werden: {error}",
+      "materialLoadFailed": "Material konnte nicht geladen werden: {error}",
+      "materialNotFound": "Material nicht gefunden.",
+      "materialCreateFailed": "Material konnte nicht erstellt werden: {error}",
+      "materialUpdateFailed": "Material konnte nicht aktualisiert werden: {error}",
+      "materialDeleteFailed": "Material konnte nicht gelöscht werden: {error}",
+      "materialGenerateFailed": "Material konnte nicht generiert werden: {error}",
+      "rateLimitExceeded": "Das Anfragelimit wurde erreicht. Bitte versuchen Sie es später erneut.",
+      "simulatedApiError": "Ein simulierter API-Fehler ist aufgetreten."
+    },
+    "validation": {
+      "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "maxLength": "Darf höchstens {count} Zeichen lang sein.",
+      "minLength": "Muss mindestens {count} Zeichen lang sein.",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+      "required": "Dieses Feld ist erforderlich.",
+      "materialIdRequired": "Eine Material-ID ist erforderlich.",
+      "materialDataRequired": "Materialdaten sind erforderlich.",
+      "materialTypeRequired": "Ein Materialtyp ist erforderlich.",
+      "materialTitleRequired": "Ein Titel ist erforderlich.",
+      "materialContentRequired": "Inhalt ist erforderlich.",
+      "materialTitleMaxLength": "Der Titel darf höchstens 200 Zeichen lang sein.",
+      "materialTypeMaxLength": "Der Materialtyp darf höchstens 50 Zeichen lang sein."
+    },
     "ui": {
       "settings": "UI-Einstellungen"
     },
@@ -96,6 +133,9 @@
       "modified": "Geändert: {date}",
       "usage": "Nutzung",
       "noFiltered": "Keine Materialien für Ihre Filterkriterien gefunden.",
+      "copySuffix": "Kopie",
+      "materialId": "Material-ID",
+      "pdfView": "PDF ansehen",
       "deleteTitle": "Material löschen",
       "cancel": "Abbrechen",
       "deleteAll": "Alle löschen",
@@ -189,7 +229,19 @@
       "saveLeave": "Speichern & Verlassen",
       "back": "Zurück zum Bearbeiten",
       "deletePrompt": "Sind Sie sicher, dass Sie dieses Material endgültig löschen möchten?",
-      "unsavedPrompt": "Sie haben ungespeicherte Änderungen. Möchten Sie diese speichern, bevor Sie die Seite verlassen?"
+      "unsavedPrompt": "Sie haben ungespeicherte Änderungen. Möchten Sie diese speichern, bevor Sie die Seite verlassen?",
+      "aiUpdateError": "Das Material konnte nicht mit KI aktualisiert werden.",
+      "aiUpdated": "Material mit KI aktualisiert.",
+      "chatFailed": "Der Assistent konnte keine Antwort erstellen.",
+      "deleteError": "Das Material konnte nicht gelöscht werden.",
+      "notFound": "Material nicht gefunden.",
+      "notificationUpdated": "Material aktualisiert",
+      "notificationUpdatedMessage": "„{title}“ wurde aktualisiert.",
+      "saveError": "Das Material konnte nicht gespeichert werden.",
+      "saved": "Material gespeichert.",
+      "statusSaved": "Alle Änderungen gespeichert",
+      "statusSaving": "Änderungen werden gespeichert…",
+      "statusUnsaved": "Ungespeicherte Änderungen"
     },
     "details": {
       "title": "Materialdetails",
@@ -213,7 +265,10 @@
       "citationNone": "Keine Inline-Zitationen",
       "layoutStandard": "Standard",
       "layoutCompact": "Kompakt",
-      "layoutPresentation": "Präsentation"
+      "layoutPresentation": "Präsentation",
+      "addSubjectFailed": "Das Fach konnte nicht hinzugefügt werden.",
+      "deleteSubjectFailed": "Das Fach konnte nicht gelöscht werden.",
+      "unknownUser": "Unbekannter Benutzer"
     },
     "admin": {
       "userManagement": "Benutzerverwaltung",
@@ -240,7 +295,11 @@
       "userTable": "Benutzerverwaltung",
       "id": "ID",
       "deletePrompt": "Möchten Sie {username} wirklich löschen?",
-      "deleteWarning": "Alle zugehörigen Materialien verlieren ihren Besitzer."
+      "deleteWarning": "Alle zugehörigen Materialien verlieren ihren Besitzer.",
+      "approveFailed": "Die Registrierung konnte nicht freigegeben werden.",
+      "deleteUserFailed": "Der Benutzer konnte nicht gelöscht werden.",
+      "loadUsersFailed": "Benutzer konnten nicht geladen werden.",
+      "updateRolesFailed": "Die Benutzerrollen konnten nicht aktualisiert werden."
     },
     "create": {
       "title": "Neues Material erstellen",
@@ -344,7 +403,23 @@
           "title": "Video-Skript",
           "description": "Drehbuch für Lehrvideos"
         }
-      }
+      },
+      "apiError": "Der Materialdienst hat einen Fehler zurückgegeben: {error}",
+      "cannotSaveAfterFailure": "Das Material kann nach einem Generierungsfehler nicht gespeichert werden.",
+      "checkPreviousSteps": "Bitte überprüfen Sie die vorherigen Schritte, bevor Sie fortfahren.",
+      "documentContextTitle": "Dokumentkontext",
+      "languageSummary": "Sprache: {language} · Niveau: {level}",
+      "nothingToExport": "Es gibt kein generiertes Material zum Exportieren.",
+      "notificationGenerated": "Material erstellt",
+      "notificationGeneratedMessage": "Das Material zu „{topic}“ ist fertig.",
+      "notificationSaved": "Material gespeichert",
+      "notificationSavedMessage": "Das Material zu „{topic}“ wurde gespeichert.",
+      "promptRequired": "Geben Sie einen Prompt ein, bevor Sie das Material generieren.",
+      "saved": "Material erfolgreich gespeichert.",
+      "twoPhaseTitle": "Zwei-Phasen-Generierung",
+      "unknownGenerationError": "Ein unbekannter Generierungsfehler ist aufgetreten.",
+      "unknownType": "Unbekannter Materialtyp",
+      "templateLoadFailed": "Die Vorlage konnte nicht geladen werden."
     },
     "dashboard": {
       "welcome": "Willkommen zurück",
@@ -361,7 +436,10 @@
       "emptyWorksheet": "Leeres Worksheet",
       "emptyQuiz": "Leeres Quiz",
       "createGlossary": "Glossar erstellen",
-      "template": "Vorlage: {title}"
+      "template": "Vorlage: {title}",
+      "favorites": "Favoriten",
+      "totalMaterials": "Materialien insgesamt",
+      "trendVsPreviousMonth": "{count}% im Vergleich zum Vormonat"
     },
     "documents": {
       "title": "Dokumente",
@@ -379,7 +457,13 @@
       "perPage": "Dokumente pro Seite",
       "filename": "Dateiname",
       "chunks": "Textabschnitte",
-      "actions": "Aktionen"
+      "actions": "Aktionen",
+      "all": "Alle",
+      "deleteSuccess": "Dokument „{filename}“ wurde gelöscht.",
+      "notificationDeleted": "Dokument gelöscht",
+      "notificationUploaded": "Dokument hochgeladen",
+      "uploadFailed": "Das Dokument konnte nicht hochgeladen werden.",
+      "uploadSuccess": "Dokument „{filename}“ wurde hochgeladen."
     },
     "query": {
       "title": "RAG-Abfrage",
@@ -392,14 +476,17 @@
       "sources": "Quellen",
       "noAnswer": "Keine Antwort erhalten. Haben Sie bereits Dokumente hochgeladen?",
       "intro": "Stellen Sie eine Frage zu Ihren hochgeladenen Dokumenten.",
-      "description": "Die RAG-Abfrage durchsucht Ihre Dokumente und generiert eine kontextbasierte Antwort."
+      "description": "Die RAG-Abfrage durchsucht Ihre Dokumente und generiert eine kontextbasierte Antwort.",
+      "failed": "Die Frage konnte nicht gesendet werden."
     },
     "login": {
       "signIn": "Anmelden",
       "username": "Benutzername",
       "password": "Passwort",
       "noAccount": "Noch kein Konto?",
-      "register": "Registrieren"
+      "register": "Registrieren",
+      "accountPending": "Ihr Konto wartet auf die Freigabe durch einen Administrator.",
+      "failed": "Anmeldung fehlgeschlagen. Prüfen Sie Benutzername und Passwort."
     },
     "register": {
       "title": "Konto erstellen",
@@ -409,7 +496,9 @@
       "confirm": "Passwort bestätigen",
       "register": "Registrieren",
       "hasAccount": "Bereits ein Konto?",
-      "signIn": "Anmelden"
+      "signIn": "Anmelden",
+      "approvalMessage": "Ihr Konto wurde erstellt und wartet auf die Freigabe durch einen Administrator.",
+      "failed": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "notFound": {
       "title": "404 - Seite nicht gefunden",
@@ -440,7 +529,86 @@
       "close": "Schließen",
       "model": "Modell:",
       "word": "Word (DOCX)",
-      "copied": "Text in Zwischenablage kopiert!"
+      "copied": "Text in Zwischenablage kopiert!",
+      "aiAssistant": "KI-Assistent",
+      "exportFailed": "Export fehlgeschlagen: {error}",
+      "exportSuccess": "Export erfolgreich abgeschlossen.",
+      "exportTitle": "Chatverlauf: {title}",
+      "exported": "Exportiert",
+      "filenameBase": "chatverlauf",
+      "loadFailed": "Der Konversationsverlauf konnte nicht geladen werden.",
+      "material": "Material",
+      "messageCount": "Anzahl der Nachrichten",
+      "notAvailable": "Nicht verfügbar",
+      "subject": "Fach",
+      "type": "Typ",
+      "untitled": "Unbenannt",
+      "you": "Sie"
+    },
+    "editor": {
+      "addColumnAfter": "Spalte danach hinzufügen",
+      "addColumnBefore": "Spalte davor hinzufügen",
+      "addRowAfter": "Zeile danach hinzufügen",
+      "addRowBefore": "Zeile davor hinzufügen",
+      "alignCenter": "Zentriert ausrichten",
+      "alignLeft": "Links ausrichten",
+      "alignRight": "Rechts ausrichten",
+      "bold": "Fett",
+      "bulletList": "Aufzählungsliste",
+      "content": "Inhalt",
+      "deleteColumn": "Spalte löschen",
+      "deleteRow": "Zeile löschen",
+      "deleteTable": "Tabelle löschen",
+      "editLink": "Link bearbeiten",
+      "editTable": "Tabelle bearbeiten",
+      "heading": "Überschrift {level}",
+      "helpContentPlaceholder": "Text für die Sprachhilfe eingeben",
+      "helpTitlePlaceholder": "Titel eingeben (optional)",
+      "highlightVocabulary": "Vokabeln hervorheben",
+      "insert": "Einfügen",
+      "insertLanguageHelp": "Sprachhilfe einfügen",
+      "insertTable": "Tabelle einfügen",
+      "italic": "Kursiv",
+      "languageHelpTitle": "Sprachhilfe",
+      "normalText": "Normaler Text",
+      "defaultHelpContent": "Hier Inhalt einfügen…",
+      "numberedList": "Nummerierte Liste",
+      "optionalTitle": "Titel (optional)",
+      "placeholder": "Beginnen Sie mit der Eingabe Ihres Materials…",
+      "removeLink": "Link entfernen",
+      "strike": "Durchgestrichen",
+      "text": "Text",
+      "toggleHeaderRow": "Kopfzeile umschalten",
+      "url": "URL"
+    },
+    "export": {
+      "colorDefault": "Standard (Blau)",
+      "colorMonochrome": "Monochrom",
+      "colorNeutral": "Neutral (Grau)",
+      "colorScheme": "Farbschema",
+      "createdOn": "Erstellt am {date}",
+      "customization": "Anpassung",
+      "defaultFilename": "export",
+      "dialogTitle": "Material exportieren",
+      "failure": "Export fehlgeschlagen: {error}",
+      "fileOptions": "Dateioptionen",
+      "filename": "Dateiname",
+      "fontFamily": "Schriftart",
+      "format": "Format",
+      "headerFooterPlaceholder": "z. B. Schulname, Datum",
+      "headerFooterText": "Kopf-/Fußzeilentext",
+      "includeFooter": "Fußzeile einschließen",
+      "includeHeader": "Kopfzeile einschließen",
+      "includeTitleBlock": "Titelblock einschließen",
+      "materialNotFound": "Material nicht gefunden.",
+      "preview": "Vorschau",
+      "previewNotFound": "Das Vorschauelement wurde nicht gefunden.",
+      "start": "Export starten",
+      "subject": "Fach",
+      "success": "Export erfolgreich abgeschlossen.",
+      "textFile": "Text",
+      "title": "Export: {title}",
+      "type": "Typ"
     },
     "shared": {
       "pageNumber": "Seite {number}",

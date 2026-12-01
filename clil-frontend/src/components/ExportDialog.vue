@@ -10,7 +10,7 @@
         <v-btn icon @click="closeDialog">
           <v-icon>mdi-close</v-icon>
         </v-btn>
-        <v-toolbar-title class="text-body-1">Exportieren: {{ material.title }}</v-toolbar-title>
+        <v-toolbar-title class="text-body-1">{{ $t('views.export.title', { title: material.title }) }}</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-toolbar-items>
           <v-btn
@@ -19,7 +19,7 @@
             :disabled="exporting"
             :loading="exporting"
           >
-            Export starten
+            {{ $t('views.export.start') }}
           </v-btn>
         </v-toolbar-items>
       </v-toolbar>
@@ -42,7 +42,7 @@
               <v-divider class="my-2"></v-divider>
 
               <v-card-text class="pa-0">
-                <h3 class="text-subtitle-1 mb-3">Format</h3>
+                <h3 class="text-subtitle-1 mb-3">{{ $t('views.export.format') }}</h3>
                 <v-chip-group
                     v-model="formatOption"
                     column
@@ -65,13 +65,13 @@
 
                 <v-divider class="my-4"></v-divider>
 
-                <h3 class="text-subtitle-1 mb-3">Anpassung</h3>
+                <h3 class="text-subtitle-1 mb-3">{{ $t('views.export.customization') }}</h3>
                 <v-row dense>
                     <v-col cols="6">
                         <v-select
                           v-model="colorScheme"
                           :items="colorSchemeOptions"
-                          label="Farbschema"
+                          :label="$t('views.export.colorScheme')"
                           variant="outlined"
                           density="comfortable"
                           hide-details
@@ -81,7 +81,7 @@
                         <v-select
                           v-model="fontFamily"
                           :items="fontOptions"
-                          label="Schriftart"
+                          :label="$t('views.export.fontFamily')"
                           variant="outlined"
                           density="comfortable"
                           hide-details
@@ -91,7 +91,7 @@
 
                  <v-checkbox
                   v-model="includeHeader"
-                  label="Kopfzeile einschließen"
+                  :label="$t('views.export.includeHeader')"
                   color="primary"
                   hide-details
                   density="compact"
@@ -99,7 +99,7 @@
                 ></v-checkbox>
                 <v-checkbox
                   v-model="includeFooter"
-                  label="Fußzeile einschließen"
+                  :label="$t('views.export.includeFooter')"
                   color="primary"
                   hide-details
                   density="compact"
@@ -107,7 +107,7 @@
                 ></v-checkbox>
                 <v-checkbox
                   v-model="includeTitleBlock"
-                  label="Titelblock einschließen"
+                  :label="$t('views.export.includeTitleBlock')"
                   color="primary"
                   hide-details
                   density="compact"
@@ -116,8 +116,8 @@
                 <v-text-field
                   v-if="includeHeader || includeFooter"
                   v-model="headerFooterText"
-                  label="Kopf-/Fußzeilentext"
-                  placeholder="z.B. Schulname, Datum"
+                  :label="$t('views.export.headerFooterText')"
+                  :placeholder="$t('views.export.headerFooterPlaceholder')"
                   variant="outlined"
                   density="comfortable"
                   hide-details
@@ -126,10 +126,10 @@
 
                 <v-divider class="my-4"></v-divider>
 
-                <h3 class="text-subtitle-1 mb-3">Dateioptionen</h3>
+                <h3 class="text-subtitle-1 mb-3">{{ $t('views.export.fileOptions') }}</h3>
                 <v-text-field
                   v-model="finalFilename"
-                  label="Dateiname"
+                  :label="$t('views.export.filename')"
                   :placeholder="`${material.title}.${formatOption}`"
                   variant="outlined"
                   density="comfortable"
@@ -146,7 +146,7 @@
           <div class="preview-area">
             <div class="preview-toolbar">
               <v-icon color="primary" size="small" class="mr-2">mdi-eye-outline</v-icon>
-              <span class="text-subtitle-2">Vorschau</span>
+              <span class="text-subtitle-2">{{ $t('views.export.preview') }}</span>
               <v-spacer></v-spacer>
               <v-btn-group variant="outlined" density="compact">
                 <v-btn icon size="small" @click="zoomOut" :disabled="previewZoom <= 0.5">
@@ -189,7 +189,7 @@
 
                 <!-- Footer -->
                 <div v-if="includeFooter" class="doc-footer">
-                  {{ headerFooterText || `Erstellt am ${new Date().toLocaleDateString('de-DE')}` }}
+                  {{ headerFooterText || $t('views.export.createdOn', { date: formatLocalizedDate(new Date(), 'dd.MM.yyyy') }) }}
                 </div>
               </div>
             </div>
@@ -201,10 +201,10 @@
     <v-card v-else>
       <v-toolbar color="primary" dark density="compact">
         <v-btn icon @click="closeDialog"><v-icon>mdi-close</v-icon></v-btn>
-        <v-toolbar-title>Exportieren</v-toolbar-title>
+        <v-toolbar-title>{{ $t('views.export.dialogTitle') }}</v-toolbar-title>
       </v-toolbar>
       <v-card-text class="text-center pa-8">
-        <v-alert type="error">Material nicht gefunden.</v-alert>
+        <v-alert type="error">{{ $t('views.export.materialNotFound') }}</v-alert>
       </v-card-text>
     </v-card>
 
@@ -216,7 +216,7 @@
     >
       {{ snackbar.message }}
       <template v-slot:actions>
-        <v-btn variant="text" @click="snackbar.show = false">Schließen</v-btn>
+        <v-btn variant="text" @click="snackbar.show = false">{{ $t('views.materials.close') }}</v-btn>
       </template>
     </v-snackbar>
   </v-dialog>
@@ -228,6 +228,8 @@ import { useMaterialsStore } from '@/stores/materials';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { convertMarkdownToDocx } from '@mohtasham/md-to-docx';
+import { translate } from '@/locales';
+import { formatDate as formatLocalizedDate } from '@/utils/materialUtils';
 import {
   exportToMarkdown,
   exportToText,
@@ -279,12 +281,12 @@ const accentColor = computed(() => {
 });
 
 const finalFilename = computed({
-  get: () => filenameBase.value || materialData.value?.title || 'export',
+  get: () => filenameBase.value || materialData.value?.title || translate('views.export.defaultFilename'),
   set: (v) => { filenameBase.value = v; }
 });
 
 const rawMarkdownContent = computed(() => {
-  let markdown = materialData.value?.content || materialData.value?.formattedHtml || 'Kein Inhalt verfügbar.';
+  let markdown = materialData.value?.content || materialData.value?.formattedHtml || translate('views.materials.pdfNoContent');
 
   return markdown.trim();
 });
@@ -308,19 +310,19 @@ const sanitizedContent = computed(() => {
 });
 
 // --- Static Options ---
-const formatOptions = [
+const formatOptions = computed(() => [
   { value: 'pdf', title: 'PDF', icon: 'mdi-file-pdf-box', color: 'red' },
-  { value: 'docx', title: 'Word (DOCX)', icon: 'mdi-file-word-box', color: 'blue' },
+  { value: 'docx', title: translate('views.history.word'), icon: 'mdi-file-word-box', color: 'blue' },
   { value: 'html', title: 'HTML', icon: 'mdi-language-html5', color: 'orange' },
   { value: 'md', title: 'Markdown', icon: 'mdi-language-markdown', color: 'grey' },
-  { value: 'txt', title: 'Text', icon: 'mdi-text-box', color: 'grey-darken-2' }
-];
+  { value: 'txt', title: translate('views.export.textFile'), icon: 'mdi-text-box', color: 'grey-darken-2' }
+]);
 
-const colorSchemeOptions = [
-  { title: 'Standard (Blau)', value: 'default' },
-  { title: 'Neutral (Grau)', value: 'neutral' },
-  { title: 'Monochrom', value: 'monochrome' }
-];
+const colorSchemeOptions = computed(() => [
+  { title: translate('views.export.colorDefault'), value: 'default' },
+  { title: translate('views.export.colorNeutral'), value: 'neutral' },
+  { title: translate('views.export.colorMonochrome'), value: 'monochrome' }
+]);
 const fontOptions = [
   { title: 'Open Sans', value: 'open-sans' },
   { title: 'Roboto', value: 'roboto' },
@@ -363,7 +365,7 @@ const buildExportHtml = () => {
   const type = materialData.value?.type || '';
 
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${document.documentElement.lang}">
 <head>
 <meta charset="UTF-8">
 <title>${title}</title>
@@ -490,7 +492,7 @@ const buildExportHtml = () => {
   <hr class="doc-divider" style="border-color:${accent}30" />
   ` : ''}
   <div class="doc-content">${content}</div>
-  ${includeFooter.value ? `<div class="doc-footer">${headerFooterText.value || `Erstellt am ${new Date().toLocaleDateString('de-DE')}`}</div>` : ''}
+  ${includeFooter.value ? `<div class="doc-footer">${headerFooterText.value || translate('views.export.createdOn', { date: formatLocalizedDate(new Date(), 'dd.MM.yyyy') })}</div>` : ''}
 </body>
 </html>`;
 };
@@ -505,7 +507,7 @@ const exportMaterialAction = async () => {
       case 'pdf': {
         // Render the styled preview element to canvas, then to multi-page PDF
         const el = previewDocRef.value;
-        if (!el) throw new Error('Vorschau-Element nicht gefunden');
+        if (!el) throw new Error(translate('views.export.previewNotFound'));
 
         // Temporarily reset zoom for capture
         const origTransform = el.style.transform;
@@ -565,7 +567,7 @@ const exportMaterialAction = async () => {
       }
 
       case 'docx': {
-        const title = materialData.value?.title || 'Material';
+        const title = materialData.value?.title || translate('views.materials.pdfUntitled');
         const subject = materialData.value?.subject || '';
         const type = materialData.value?.type || '';
 
@@ -574,8 +576,8 @@ const exportMaterialAction = async () => {
         // Only add title block if enabled
         if (includeTitleBlock.value) {
           markdown += `# ${title}\n\n`;
-          if (subject) markdown += `**Fach:** ${subject}  \n`;
-          if (type) markdown += `**Typ:** ${type}  \n`;
+          if (subject) markdown += `**${translate('views.export.subject')}:** ${subject}  \n`;
+          if (type) markdown += `**${translate('views.export.type')}:** ${type}  \n`;
           markdown += `\n---\n\n`;
         }
 
@@ -588,7 +590,7 @@ const exportMaterialAction = async () => {
         markdown += processedContent;
 
         if (includeFooter.value) {
-          markdown += `\n\n---\n\n*${headerFooterText.value || `Erstellt am ${new Date().toLocaleDateString('de-DE')}`}*`;
+          markdown += `\n\n---\n\n*${headerFooterText.value || translate('views.export.createdOn', { date: formatLocalizedDate(new Date(), 'dd.MM.yyyy') })}*`;
         }
 
         const blob = await convertMarkdownToDocx(markdown);
@@ -630,9 +632,9 @@ const exportMaterialAction = async () => {
 
     }
 
-    showSnackbar('Export erfolgreich!', 'success');
+    showSnackbar(translate('views.export.success'), 'success');
   } catch (error) {
-    showSnackbar('Fehler beim Exportieren: ' + error.message, 'error');
+    showSnackbar(translate('views.export.failure', { error: error.message }), 'error');
     console.error('Export error:', error);
   } finally {
     exporting.value = false;
@@ -652,7 +654,7 @@ watch(
   () => props.modelValue,
   (newValue) => {
     if (newValue && materialData.value) {
-      filenameBase.value = materialData.value.title || 'export';
+      filenameBase.value = materialData.value.title || translate('views.export.defaultFilename');
       headerFooterText.value = materialData.value.title || '';
     }
   }

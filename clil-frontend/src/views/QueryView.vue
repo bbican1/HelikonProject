@@ -76,7 +76,7 @@
                 <span v-if="source.page_number">{{ $t('views.shared.pageNumber', { number: source.page_number }) }}</span>
                 <span v-else>{{ $t('views.shared.sectionNumber', { number: (source.chunk_index || 0) + 1 }) }}</span>
                 <span v-if="source.subject"> · {{ source.subject }}</span>
-                <span v-if="source.score"> ? {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
+                <span v-if="source.score"> · {{ $t('views.shared.relevance', { score: (source.score * 100).toFixed(0) }) }}</span>
               </v-list-item-subtitle>
               <div
                 v-if="source.snippet"
@@ -137,7 +137,7 @@ async function handleQuery() {
     answer.value = result.data.answer || ''
     sources.value = result.data.sources || []
   } else {
-    error.value = result.data?.error || result.error || 'Abfrage fehlgeschlagen.'
+    error.value = result.data?.error || result.error || translate('views.query.failed')
   }
 
   loading.value = false

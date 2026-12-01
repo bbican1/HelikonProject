@@ -22,38 +22,38 @@ const routes = [
     path: '/login',
     name: 'login',
     component: LoginView,
-    meta: { title: 'Anmelden', noLayout: true }
+    meta: { titleKey: 'views.login.signIn', noLayout: true }
   },
   {
     path: '/register',
     name: 'register',
     component: RegisterView,
-    meta: { title: 'Registrieren', noLayout: true }
+    meta: { titleKey: 'views.register.title', noLayout: true }
   },
   {
     path: '/',
     name: 'dashboard',
     component: Dashboard,
-    meta: { title: 'Dashboard', requiresAuth: true }
+    meta: { titleKey: 'common.navigation.dashboard', requiresAuth: true }
   },
   {
     path: '/create',
     name: 'create',
     component: CreateMaterial,
     props: route => ({ templateId: route.query.template, type: route.query.type }),
-    meta: { title: 'Neues Material erstellen', requiresAuth: true }
+    meta: { titleKey: 'views.create.title', requiresAuth: true }
   },
   {
     path: '/edit/:id',
     name: 'edit',
     component: EditMaterial,
     props: route => ({ id: route.params.id }),
-    meta: { title: 'Material bearbeiten', requiresAuth: true }
+    meta: { titleKey: 'views.edit.title', requiresAuth: true }
   },
   {
     path: '/materials',
     component: MaterialsList,
-    meta: { title: 'Meine Materialien', requiresAuth: true },
+    meta: { titleKey: 'views.materials.title', requiresAuth: true },
     children: [
       {
         path: '',
@@ -72,44 +72,44 @@ const routes = [
     path: '/documents',
     name: 'documents',
     component: DocumentsView,
-    meta: { title: 'Dokumente', requiresAuth: true }
+    meta: { titleKey: 'views.documents.title', requiresAuth: true }
   },
   {
     path: '/query',
     name: 'query',
     component: QueryView,
-    meta: { title: 'RAG-Abfrage', requiresAuth: true }
+    meta: { titleKey: 'views.query.title', requiresAuth: true }
   },
   {
     path: '/templates',
     name: 'templates',
     component: TemplateLibrary,
-    meta: { title: 'Vorlagenbibliothek', requiresAuth: true }
+    meta: { titleKey: 'views.templates.title', requiresAuth: true }
   },
   {
     path: '/settings',
     name: 'settings',
     component: Settings,
-    meta: { title: 'Einstellungen', requiresAuth: true }
+    meta: { titleKey: 'common.labels.settings', requiresAuth: true }
   },
   {
     path: '/admin',
     name: 'admin',
     component: AdminView,
-    meta: { title: 'Administration', requiresAuth: true, requiresAdmin: true }
+    meta: { titleKey: 'common.navigation.admin', requiresAuth: true, requiresAdmin: true }
   },
   {
     path: '/materials/:id/history',
     name: 'conversation-history',
     component: ConversationHistoryView,
     props: true,
-    meta: { title: 'Änderungsverlauf', requiresAuth: true }
+    meta: { titleKey: 'views.history.title', requiresAuth: true }
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: NotFound,
-    meta: { title: '404 - Seite nicht gefunden' }
+    meta: { titleKey: 'views.notFound.title' }
   }
 ]
 
@@ -137,9 +137,6 @@ router.onError((error) => {
 // Navigation Guards mit Auth-Prüfung
 router.beforeEach(async (to, from, next) => {
   try {
-    // Dynamischen Titel setzen
-    document.title = to.meta.title ? `${to.meta.title} | Helikon` : 'Helikon'
-
     // Überprüfe ob die Route existiert
     if (!to.matched.length) {
       console.warn('No matching route found for:', to.path)

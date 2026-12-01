@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import authService from '@/services/authService'
+import { translate } from '@/locales'
 
 export const useAuthStore = defineStore('auth', () => {
   // State
@@ -61,9 +62,9 @@ export const useAuthStore = defineStore('auth', () => {
       return true
     } catch (err) {
       if (err.response?.status === 403) {
-        error.value = err.response?.data?.message || 'Ihr Konto wurde noch nicht freigegeben. Bitte warten Sie auf die Freigabe durch einen Administrator.'
+        error.value = err.response?.data?.message || translate('views.login.accountPending')
       } else {
-        error.value = err.response?.data?.message || 'Anmeldung fehlgeschlagen'
+        error.value = err.response?.data?.message || translate('views.login.failed')
       }
       return false
     } finally {
@@ -79,7 +80,7 @@ export const useAuthStore = defineStore('auth', () => {
       // Registration no longer returns tokens — user must be approved first
       return { success: true, message: response.message }
     } catch (err) {
-      error.value = err.response?.data?.message || 'Registrierung fehlgeschlagen'
+      error.value = err.response?.data?.message || translate('views.register.failed')
       return { success: false }
     } finally {
       loading.value = false

@@ -1,4 +1,5 @@
 import { Node, mergeAttributes } from '@tiptap/core';
+import { translate } from '@/locales';
 
 export default Node.create({
   name: 'languageHelp',
@@ -10,7 +11,7 @@ export default Node.create({
   addAttributes() {
     return {
       title: {
-        default: 'Sprachliche Hilfe',
+        default: null,
       },
     };
   },
@@ -20,14 +21,14 @@ export default Node.create({
       {
         tag: 'div.language-help-box',
         getAttrs: dom => ({
-          title: dom.querySelector('h4')?.innerText || 'Sprachliche Hilfe',
+          title: dom.querySelector('h4')?.innerText || translate('views.editor.languageHelpTitle'),
         }),
       },
     ];
   },
 
   renderHTML({ HTMLAttributes, node }) {
-    const title = node.attrs.title || 'Sprachliche Hilfe';
+    const title = node.attrs.title || translate('views.editor.languageHelpTitle');
     // Erzeuge die DOM-Struktur für die Box
     const dom = document.createElement('div');
     dom.className = 'language-help-box';
@@ -60,7 +61,7 @@ export default Node.create({
               content: [
                 {
                   type: 'text',
-                  text: attrs.content || 'Hier Inhalt einfügen...',
+                  text: attrs.content || translate('views.editor.defaultHelpContent'),
                 },
               ],
             },

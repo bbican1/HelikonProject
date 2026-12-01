@@ -1,4 +1,5 @@
 import apiClient from './deepinfra-api'
+import { translate } from '@/locales'
 
 /**
  * MaterialsService - Service-Schicht für Material-Management
@@ -15,14 +16,14 @@ class MaterialsService {
       const response = await apiClient.getAllMaterials()
       
       if (!response.success) {
-        throw new Error(response.error || 'Fehler beim Laden der Materialien')
+        throw new Error(response.error || translate('common.errors.materialsLoadFailed', { error: translate('common.errors.unknown') }))
       }
       
       // Transform API response to frontend format
       return response.data.map(this.transformMaterialFromAPI)
     } catch (error) {
       console.error('MaterialsService.getAllMaterials:', error)
-      throw new Error(`Fehler beim Laden der Materialien: ${error.message}`)
+      throw new Error(translate('common.errors.materialsLoadFailed', { error: error.message }))
     }
   }
 
@@ -34,7 +35,7 @@ class MaterialsService {
       const response = await apiClient.getMaterial(id);
       
       if (!response) {
-        throw new Error('Material nicht gefunden');
+        throw new Error(translate('common.errors.materialNotFound'));
       }
 
       // Transformiere die API-Antwort in das erwartete Format
@@ -55,7 +56,7 @@ class MaterialsService {
       return material;
     } catch (error) {
       console.error('MaterialsService.getMaterialById: Error:', error);
-      throw new Error('Fehler beim Laden des Materials: ' + error.message);
+      throw new Error(translate('common.errors.materialLoadFailed', { error: error.message }));
     }
   }
 
@@ -72,7 +73,7 @@ class MaterialsService {
       const response = await apiClient.createMaterial(apiData);
       
       if (!response.success) {
-        throw new Error(response.error || 'Fehler beim Erstellen des Materials im Service');
+        throw new Error(response.error || translate('common.errors.materialCreateFailed', { error: translate('common.errors.unknown') }));
       }
       
       // Transformiere die Antwort des Backends zurück, falls nötig
@@ -81,7 +82,7 @@ class MaterialsService {
     } catch (error) {
       console.error('[materialsService] Error in createMaterial:', error);
       console.error('[materialsService] Error details:', error.response?.data || error.message);
-      throw new Error(`Fehler beim Erstellen des Materials: ${error.response?.data?.message || error.message}`);
+      throw new Error(translate('common.errors.materialCreateFailed', { error: error.response?.data?.message || error.message }));
     }
   }
 
@@ -99,13 +100,13 @@ class MaterialsService {
       const response = await apiClient.updateMaterial(materialData.id, apiData)
       
       if (!response.success) {
-        throw new Error(response.error || 'Fehler beim Aktualisieren des Materials')
+        throw new Error(response.error || translate('common.errors.materialUpdateFailed', { error: translate('common.errors.unknown') }))
       }
       
       return this.transformMaterialFromAPI(response.data)
     } catch (error) {
       console.error('MaterialsService.updateMaterial:', error)
-      throw new Error(`Fehler beim Aktualisieren des Materials: ${error.message}`)
+      throw new Error(translate('common.errors.materialUpdateFailed', { error: error.message }))
     }
   }
 
@@ -115,19 +116,19 @@ class MaterialsService {
   async deleteMaterial(id) {
     try {
       if (!id) {
-        throw new Error('Material-ID ist erforderlich')
+        throw new Error(translate('common.validation.materialIdRequired'))
       }
       
       const response = await apiClient.deleteMaterial(id)
       
       if (!response.success) {
-        throw new Error(response.error || 'Fehler beim Löschen des Materials')
+        throw new Error(response.error || translate('common.errors.materialDeleteFailed', { error: translate('common.errors.unknown') }))
       }
       
       return true
     } catch (error) {
       console.error('MaterialsService.deleteMaterial:', error)
-      throw new Error(`Fehler beim Löschen des Materials: ${error.message}`)
+      throw new Error(translate('common.errors.materialDeleteFailed', { error: error.message }))
     }
   }
 
@@ -140,7 +141,7 @@ class MaterialsService {
       const response = await apiClient.generateMaterial(materialType, params)
       
       if (!response.success) {
-        throw new Error(response.error || 'Fehler beim Generieren des Materials')
+        throw new Error(response.error || translate('common.errors.materialGenerateFailed', { error: translate('common.errors.unknown') }))
       }
       
       return {
@@ -152,7 +153,7 @@ class MaterialsService {
       }
     } catch (error) {
       console.error('MaterialsService.generateMaterial:', error)
-      throw new Error(`Fehler beim Generieren des Materials: ${error.message}`)
+      throw new Error(translate('common.errors.materialGenerateFailed', { error: error.message }))
     }
   }
 
@@ -216,29 +217,29 @@ class MaterialsService {
    */
   validateMaterialData(materialData) {
     if (!materialData) {
-      throw new Error('Material-Daten sind erforderlich')
+      throw new Error(translate('common.validation.materialDataRequired'))
     }
     
     // Bei Updates nur die vorhandenen Felder validieren
     if (materialData.type !== undefined && (!materialData.type || materialData.type.trim() === '')) {
-      throw new Error('Material-Typ ist erforderlich')
+      throw new Error(translate('common.validation.materialTypeRequired'))
     }
     
     if (materialData.title !== undefined && (!materialData.title || materialData.title.trim() === '')) {
-      throw new Error('Titel ist erforderlich')
+      throw new Error(translate('common.validation.materialTitleRequired'))
     }
     
     if (materialData.content !== undefined && (!materialData.content || materialData.content.trim() === '')) {
-      throw new Error('Inhalt ist erforderlich')
+      throw new Error(translate('common.validation.materialContentRequired'))
     }
     
     // Additional validation only if the fields are present
     if (materialData.title && materialData.title.length > 200) {
-      throw new Error('Titel ist zu lang (max. 200 Zeichen)')
+      throw new Error(translate('common.validation.materialTitleMaxLength'))
     }
     
     if (materialData.type && materialData.type.length > 50) {
-      throw new Error('Material-Typ ist zu lang (max. 50 Zeichen)')
+      throw new Error(translate('common.validation.materialTypeMaxLength'))
     }
   }
 

@@ -65,7 +65,7 @@
                     ></v-skeleton-loader>
                     <template v-else-if="materialsStore.error">
                       <v-icon color="error">mdi-alert-circle</v-icon>
-                      Fehler
+                      {{ translate('common.errors.error') }}
                     </template>
                     <template v-else>{{ stat.value || 0 }}</template>
                   </div>
@@ -87,7 +87,7 @@
                 <v-icon size="small" :color="stat.trend >= 0 ? 'success' : 'error'">
                   {{ stat.trend >= 0 ? 'mdi-arrow-up' : 'mdi-arrow-down' }}
                 </v-icon>
-                <span class="ml-1">{{ Math.abs(stat.trend) }}% vs. Vormonat</span>
+                <span class="ml-1">{{ translate('views.dashboard.trendVsPreviousMonth', { count: Math.abs(stat.trend) }) }}</span>
               </div>
             </v-card-text>
           </v-card>
@@ -142,7 +142,7 @@
               :key="`recent-${material.id}`"
               :to="`/edit/${material.id}`"
               :title="material.title"
-              :subtitle="`Typ: ${getMaterialTypeTitle(material.type)} | Geändert: ${material.modified}`"
+              :subtitle="$t('views.shared.materialType', { type: getMaterialTypeTitle(material.type), date: material.modified })"
             >
               <template v-slot:prepend>
                  <v-icon :color="getIconColor(material.type)">{{ getIconForType(material.type) }}</v-icon>
@@ -192,6 +192,7 @@ import { useRouter } from 'vue-router';
 import { useMaterialsStore } from '@/stores/materials';
 import { useTemplatesStore } from '@/stores/templates';
 import { useUIStore } from '@/stores/ui';
+import { useAuthStore } from '@/stores/auth';
 import { translate } from '@/locales';
 import {
   getIconForType,
@@ -206,8 +207,8 @@ const router = useRouter();
 const materialsStore = useMaterialsStore();
 const templatesStore = useTemplatesStore();
 const uiStore = useUIStore();
-// Dummy-Profil (kann später aus Auth-Store kommen)
-const profile = { name: 'Max Mustermann' };
+const authStore = useAuthStore();
+const profile = computed(() => ({ name: authStore.user?.username || '' }));
 
 // Ladezustände
 const loading = computed(() => materialsStore.loading || templatesStore.loading);
@@ -217,20 +218,20 @@ const materialStats = computed(() => {
   const stats = calculateMaterialStats(materialsStore.materials);
   return [
     {
-      label: 'Materialien Gesamt',
+      label: translate('views.dashboard.totalMaterials'),
       value: stats.total,
       trend: 5,
       color: 'primary',
       icon: 'mdi-folder-text-outline'
     },
-    ...Object.entries(MATERIAL_TYPES).map(([type, config]) => ({
-      label: config.title,
+    ...Object.entries(MATERIAL_TYPES).map(([type]) => ({
+      label: getMaterialTypeTitle(type),
       value: stats.byType[type] || 0,
       color: config.color,
       icon: config.icon
     })),
     {
-      label: 'Favoriten',
+      label: translate('views.dashboard.favorites'),
       value: stats.favorites,
       trend: -2,
       color: 'warning',

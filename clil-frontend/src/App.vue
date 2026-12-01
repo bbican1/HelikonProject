@@ -6,11 +6,20 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
 import AppLayout from '@/components/Layout/AppLayout.vue'
 import { useAuthStore } from '@/stores/auth'
+import { translate } from '@/locales'
 
+const route = useRoute()
 const authStore = useAuthStore()
+
+watchEffect(() => {
+  const title = route.meta.titleKey ? translate(route.meta.titleKey) : 'Helikon'
+  document.title = title === 'Helikon' ? title : `${title} | Helikon`
+})
+
 onMounted(() => {
   authStore.initialize()
 })

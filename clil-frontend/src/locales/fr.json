@@ -64,6 +64,43 @@
       "ar": "العربية",
       "ru": "Русский",
       "fa": "فارسی"
+    },
+    "errors": {
+      "backendUnavailable": "Le service backend est indisponible.",
+      "cannotConnect": "Impossible de se connecter au serveur backend.",
+      "checkConnection": "Vérifiez votre connexion et réessayez.",
+      "error": "Erreur",
+      "generationFailed": "Échec de la génération du contenu",
+      "generationServer": "Erreur du serveur lors de la génération du contenu.",
+      "materialCreateFailed": "Impossible de créer le matériel : {error}",
+      "materialDeleteFailed": "Impossible de supprimer le matériel : {error}",
+      "materialGenerateFailed": "Impossible de générer le matériel : {error}",
+      "materialLoadFailed": "Impossible de charger le matériel : {error}",
+      "materialNotFound": "Matériel introuvable.",
+      "materialUpdateFailed": "Impossible de modifier le matériel : {error}",
+      "materialsLoadFailed": "Impossible de charger les matériels : {error}",
+      "network": "Une erreur réseau est survenue. Veuillez réessayer.",
+      "noGeneratedContent": "Aucun contenu n’a été généré.",
+      "rateLimitExceeded": "La limite de requêtes est atteinte. Réessayez plus tard.",
+      "reloadPage": "Recharger la page",
+      "requestTimeout": "La requête a expiré, car la génération a pris trop de temps.",
+      "simulatedApiError": "Une erreur API simulée est survenue.",
+      "unexpected": "Une erreur inattendue est survenue.",
+      "unknown": "Une erreur inconnue est survenue."
+    },
+    "validation": {
+      "invalidEmail": "Saisissez une adresse e-mail valide.",
+      "materialContentRequired": "Le contenu est obligatoire.",
+      "materialDataRequired": "Les données du matériel sont obligatoires.",
+      "materialIdRequired": "L’identifiant du matériel est obligatoire.",
+      "materialTitleMaxLength": "Le titre ne doit pas dépasser 200 caractères.",
+      "materialTitleRequired": "Le titre est obligatoire.",
+      "materialTypeMaxLength": "Le type de matériel ne doit pas dépasser 50 caractères.",
+      "materialTypeRequired": "Le type de matériel est obligatoire.",
+      "maxLength": "La longueur maximale est de {count} caractères.",
+      "minLength": "La longueur minimale est de {count} caractères.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "required": "Ce champ est obligatoire."
     }
   },
   "views": {
@@ -155,7 +192,11 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "copySuffix": "Copie",
+      "materialId": "ID du matériel",
+      "pdfView": "Voir le PDF",
+      "moreFilters": "Filtres avancés"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "Impossible de modifier le matériel avec l’IA.",
+      "aiUpdated": "Matériel modifié avec l’IA.",
+      "chatFailed": "Impossible d’obtenir une réponse de l’assistant.",
+      "deleteError": "Impossible de supprimer le matériel.",
+      "notFound": "Matériel introuvable.",
+      "notificationUpdated": "Matériel modifié",
+      "notificationUpdatedMessage": "« {title} » a été modifié.",
+      "saveError": "Impossible d’enregistrer le matériel.",
+      "saved": "Matériel enregistré.",
+      "statusSaved": "Toutes les modifications sont enregistrées",
+      "statusSaving": "Enregistrement des modifications…",
+      "statusUnsaved": "Modifications non enregistrées"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "Impossible d’ajouter la matière.",
+      "deleteSubjectFailed": "Impossible de supprimer la matière.",
+      "unknownUser": "Utilisateur inconnu"
     },
     "admin": {
       "userManagement": "Gestion des utilisateurs",
@@ -239,7 +295,11 @@
       "userTable": "Gestion des utilisateurs",
       "id": "ID",
       "deletePrompt": "Voulez-vous vraiment supprimer {username} ?",
-      "deleteWarning": "Tous les supports associés perdront leur propriétaire."
+      "deleteWarning": "Tous les supports associés perdront leur propriétaire.",
+      "approveFailed": "Impossible d’approuver l’inscription.",
+      "deleteUserFailed": "Impossible de supprimer l’utilisateur.",
+      "loadUsersFailed": "Impossible de charger les utilisateurs.",
+      "updateRolesFailed": "Impossible de modifier les rôles de l’utilisateur."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "Le service de matériel a renvoyé une erreur : {error}",
+      "cannotSaveAfterFailure": "Le matériel n’a pas pu être enregistré, car la génération a échoué.",
+      "checkPreviousSteps": "Vérifiez les étapes précédentes avant de continuer.",
+      "documentContextTitle": "Contexte du document",
+      "languageSummary": "Langue : {language} · Niveau : {level}",
+      "nothingToExport": "Aucun matériel généré à exporter.",
+      "notificationGenerated": "Matériel généré",
+      "notificationGeneratedMessage": "Le matériel sur « {topic} » est prêt.",
+      "notificationSaved": "Matériel enregistré",
+      "notificationSavedMessage": "Le matériel sur « {topic} » a été enregistré.",
+      "promptRequired": "Saisissez une consigne avant de générer le matériel.",
+      "saved": "Le matériel a bien été enregistré.",
+      "templateLoadFailed": "Impossible de charger le modèle.",
+      "twoPhaseTitle": "Génération en deux phases",
+      "unknownGenerationError": "Une erreur inconnue est survenue pendant la génération.",
+      "unknownType": "Type de matériel inconnu"
     },
     "dashboard": {
       "welcome": "Bon retour",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "Favoris",
+      "totalMaterials": "Total des matériels",
+      "trendVsPreviousMonth": "{count}% par rapport au mois précédent"
     },
     "documents": {
       "title": "Documents",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "Tous",
+      "deleteSuccess": "Le document « {filename} » a été supprimé.",
+      "notificationDeleted": "Document supprimé",
+      "notificationUploaded": "Document importé",
+      "uploadFailed": "Impossible d’importer le document.",
+      "uploadSuccess": "Le document « {filename} » a été importé."
     },
     "query": {
       "title": "Questions sur les documents",
@@ -391,14 +476,17 @@
       "sources": "Sources",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "Impossible d’envoyer la question."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "Votre compte est en attente d’approbation par un administrateur.",
+      "failed": "Échec de la connexion. Vérifiez votre nom d’utilisateur et votre mot de passe."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "Votre compte a été créé et attend l’approbation d’un administrateur.",
+      "failed": "Échec de l’inscription. Veuillez réessayer."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,21 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "Assistant IA",
+      "exportFailed": "Échec de l’exportation : {error}",
+      "exportSuccess": "Exportation terminée avec succès.",
+      "exportTitle": "Historique de la conversation : {title}",
+      "exported": "Exporté",
+      "filenameBase": "historique_chat",
+      "loadFailed": "Impossible de charger l’historique de la conversation.",
+      "material": "Matériel",
+      "messageCount": "Nombre de messages",
+      "notAvailable": "Indisponible",
+      "subject": "Matière",
+      "type": "Type",
+      "untitled": "Sans titre",
+      "you": "Vous"
     },
     "shared": {
       "pageNumber": "Page {number}",
@@ -453,6 +557,71 @@
       "tokens": "Tokens: {count}",
       "model": "Model: {name}",
       "sourcesUsed": "Sources used ({count})"
+    },
+    "editor": {
+      "addColumnAfter": "Ajouter une colonne après",
+      "addColumnBefore": "Ajouter une colonne avant",
+      "addRowAfter": "Ajouter une ligne après",
+      "addRowBefore": "Ajouter une ligne avant",
+      "alignCenter": "Centrer",
+      "alignLeft": "Aligner à gauche",
+      "alignRight": "Aligner à droite",
+      "bold": "Gras",
+      "bulletList": "Liste à puces",
+      "content": "Contenu",
+      "defaultHelpContent": "Ajoutez du contenu ici…",
+      "deleteColumn": "Supprimer la colonne",
+      "deleteRow": "Supprimer la ligne",
+      "deleteTable": "Supprimer le tableau",
+      "editLink": "Modifier le lien",
+      "editTable": "Modifier le tableau",
+      "heading": "Titre {level}",
+      "helpContentPlaceholder": "Saisissez le texte d’aide linguistique",
+      "helpTitlePlaceholder": "Saisissez un titre (facultatif)",
+      "highlightVocabulary": "Surligner le vocabulaire",
+      "insert": "Insérer",
+      "insertLanguageHelp": "Insérer une aide linguistique",
+      "insertTable": "Insérer un tableau",
+      "italic": "Italique",
+      "languageHelpTitle": "Aide linguistique",
+      "normalText": "Texte normal",
+      "numberedList": "Liste numérotée",
+      "optionalTitle": "Titre (facultatif)",
+      "placeholder": "Commencez à rédiger votre matériel…",
+      "removeLink": "Supprimer le lien",
+      "strike": "Barré",
+      "text": "Texte",
+      "toggleHeaderRow": "Afficher/masquer la ligne d’en-tête",
+      "url": "URL"
+    },
+    "export": {
+      "colorDefault": "Par défaut (bleu)",
+      "colorMonochrome": "Monochrome",
+      "colorNeutral": "Neutre (gris)",
+      "colorScheme": "Palette de couleurs",
+      "createdOn": "Créé le {date}",
+      "customization": "Personnalisation",
+      "defaultFilename": "export",
+      "dialogTitle": "Exporter le matériel",
+      "failure": "Échec de l’exportation : {error}",
+      "fileOptions": "Options du fichier",
+      "filename": "Nom du fichier",
+      "fontFamily": "Police de caractères",
+      "format": "Format",
+      "headerFooterPlaceholder": "ex. : nom de l’établissement, date",
+      "headerFooterText": "Texte de l’en-tête ou du pied de page",
+      "includeFooter": "Inclure le pied de page",
+      "includeHeader": "Inclure l’en-tête",
+      "includeTitleBlock": "Inclure le bloc de titre",
+      "materialNotFound": "Matériel introuvable.",
+      "preview": "Aperçu",
+      "previewNotFound": "Élément d’aperçu introuvable.",
+      "start": "Lancer l’exportation",
+      "subject": "Matière",
+      "success": "Exportation terminée avec succès.",
+      "textFile": "Texte",
+      "title": "Exporter : {title}",
+      "type": "Type"
     }
   }
 }

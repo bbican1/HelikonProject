@@ -64,6 +64,43 @@
       "ar": "العربية",
       "ru": "Русский",
       "fa": "فارسی"
+    },
+    "errors": {
+      "backendUnavailable": "سرویس پشتیبان در دسترس نیست.",
+      "cannotConnect": "اتصال به سرور پشتیبان ممکن نیست.",
+      "checkConnection": "اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "error": "خطا",
+      "generationFailed": "تولید محتوا ناموفق بود",
+      "generationServer": "هنگام تولید محتوا خطای سرور رخ داد.",
+      "materialCreateFailed": "ایجاد محتوا ناموفق بود: {error}",
+      "materialDeleteFailed": "حذف محتوا ناموفق بود: {error}",
+      "materialGenerateFailed": "تولید محتوا ناموفق بود: {error}",
+      "materialLoadFailed": "بارگیری محتوا ناموفق بود: {error}",
+      "materialNotFound": "محتوا پیدا نشد.",
+      "materialUpdateFailed": "به‌روزرسانی محتوا ناموفق بود: {error}",
+      "materialsLoadFailed": "بارگیری محتواها ناموفق بود: {error}",
+      "network": "خطای شبکه رخ داد. لطفاً دوباره تلاش کنید.",
+      "noGeneratedContent": "محتوایی تولید نشد.",
+      "rateLimitExceeded": "محدودیت درخواست‌ها پر شده است. بعداً دوباره تلاش کنید.",
+      "reloadPage": "بارگذاری دوباره صفحه",
+      "requestTimeout": "مهلت درخواست به دلیل طولانی شدن تولید محتوا به پایان رسید.",
+      "simulatedApiError": "خطای شبیه‌سازی‌شدهٔ API رخ داد.",
+      "unexpected": "خطای غیرمنتظره‌ای رخ داد.",
+      "unknown": "خطای ناشناخته‌ای رخ داد."
+    },
+    "validation": {
+      "invalidEmail": "یک نشانی ایمیل معتبر وارد کنید.",
+      "materialContentRequired": "وارد کردن محتوا الزامی است.",
+      "materialDataRequired": "وارد کردن داده‌های محتوا الزامی است.",
+      "materialIdRequired": "شناسهٔ محتوا الزامی است.",
+      "materialTitleMaxLength": "عنوان نباید بیشتر از ۲۰۰ نویسه باشد.",
+      "materialTitleRequired": "وارد کردن عنوان الزامی است.",
+      "materialTypeMaxLength": "نوع محتوا نباید بیشتر از ۵۰ نویسه باشد.",
+      "materialTypeRequired": "وارد کردن نوع محتوا الزامی است.",
+      "maxLength": "حداکثر باید {count} نویسه باشد.",
+      "minLength": "حداقل باید {count} نویسه باشد.",
+      "passwordMismatch": "گذرواژه‌ها مطابقت ندارند.",
+      "required": "این فیلد الزامی است."
     }
   },
   "views": {
@@ -155,7 +192,11 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "copySuffix": "نسخه",
+      "materialId": "شناسهٔ محتوا",
+      "pdfView": "مشاهدهٔ PDF",
+      "moreFilters": "فیلترهای پیشرفته"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "به‌روزرسانی محتوا با هوش مصنوعی ناموفق بود.",
+      "aiUpdated": "محتوا با هوش مصنوعی به‌روزرسانی شد.",
+      "chatFailed": "دریافت پاسخ از دستیار ناموفق بود.",
+      "deleteError": "حذف محتوا ناموفق بود.",
+      "notFound": "محتوا پیدا نشد.",
+      "notificationUpdated": "محتوا به‌روزرسانی شد",
+      "notificationUpdatedMessage": "«{title}» به‌روزرسانی شد.",
+      "saveError": "ذخیرهٔ محتوا ناموفق بود.",
+      "saved": "محتوا ذخیره شد.",
+      "statusSaved": "همهٔ تغییرات ذخیره شد",
+      "statusSaving": "در حال ذخیرهٔ تغییرات…",
+      "statusUnsaved": "تغییرات ذخیره‌نشده"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "افزودن درس ناموفق بود.",
+      "deleteSubjectFailed": "حذف درس ناموفق بود.",
+      "unknownUser": "کاربر ناشناس"
     },
     "admin": {
       "userManagement": "User management",
@@ -239,7 +295,11 @@
       "userTable": "User management",
       "id": "ID",
       "deletePrompt": "Do you really want to delete {username}?",
-      "deleteWarning": "All associated materials will lose their owner."
+      "deleteWarning": "All associated materials will lose their owner.",
+      "approveFailed": "تأیید ثبت‌نام ناموفق بود.",
+      "deleteUserFailed": "حذف کاربر ناموفق بود.",
+      "loadUsersFailed": "بارگیری کاربران ناموفق بود.",
+      "updateRolesFailed": "به‌روزرسانی نقش‌های کاربر ناموفق بود."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "سرویس محتوا خطا برگرداند: {error}",
+      "cannotSaveAfterFailure": "محتوا به دلیل ناموفق بودن تولید ذخیره نشد.",
+      "checkPreviousSteps": "پیش از ادامه، مراحل قبلی را بررسی کنید.",
+      "documentContextTitle": "زمینهٔ سند",
+      "languageSummary": "زبان: {language} · سطح: {level}",
+      "nothingToExport": "محتوای تولیدشده‌ای برای خروجی گرفتن وجود ندارد.",
+      "notificationGenerated": "محتوا تولید شد",
+      "notificationGeneratedMessage": "محتوای «{topic}» آماده است.",
+      "notificationSaved": "محتوا ذخیره شد",
+      "notificationSavedMessage": "محتوای «{topic}» ذخیره شد.",
+      "promptRequired": "پیش از تولید محتوا، یک درخواست وارد کنید.",
+      "saved": "محتوا با موفقیت ذخیره شد.",
+      "templateLoadFailed": "بارگیری الگو ناموفق بود.",
+      "twoPhaseTitle": "تولید دومرحله‌ای",
+      "unknownGenerationError": "خطای ناشناخته‌ای هنگام تولید محتوا رخ داد.",
+      "unknownType": "نوع محتوای ناشناخته"
     },
     "dashboard": {
       "welcome": "خوش آمدید",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "موارد دلخواه",
+      "totalMaterials": "مجموع محتواها",
+      "trendVsPreviousMonth": "{count}% نسبت به ماه قبل"
     },
     "documents": {
       "title": "اسناد",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "همه",
+      "deleteSuccess": "سند «{filename}» حذف شد.",
+      "notificationDeleted": "سند حذف شد",
+      "notificationUploaded": "سند بارگذاری شد",
+      "uploadFailed": "بارگذاری سند ناموفق بود.",
+      "uploadSuccess": "سند «{filename}» بارگذاری شد."
     },
     "query": {
       "title": "پرس‌وجو اسناد",
@@ -391,14 +476,17 @@
       "sources": "منابع",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "ارسال پرسش ناموفق بود."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "حساب شما در انتظار تأیید مدیر است.",
+      "failed": "ورود ناموفق بود. نام کاربری و گذرواژه را بررسی کنید."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "حساب شما ایجاد شد و در انتظار تأیید مدیر است.",
+      "failed": "ثبت‌نام ناموفق بود. لطفاً دوباره تلاش کنید."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,21 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "دستیار هوش مصنوعی",
+      "exportFailed": "خروجی گرفتن ناموفق بود: {error}",
+      "exportSuccess": "خروجی با موفقیت انجام شد.",
+      "exportTitle": "تاریخچهٔ گفتگو: {title}",
+      "exported": "خروجی گرفته شد",
+      "filenameBase": "tarikhche_goftogu",
+      "loadFailed": "بارگیری تاریخچهٔ گفتگو ناموفق بود.",
+      "material": "محتوا",
+      "messageCount": "تعداد پیام‌ها",
+      "notAvailable": "در دسترس نیست",
+      "subject": "درس",
+      "type": "نوع",
+      "untitled": "بدون عنوان",
+      "you": "شما"
     },
     "shared": {
       "pageNumber": "Page {number}",
@@ -453,6 +557,71 @@
       "tokens": "Tokens: {count}",
       "model": "Model: {name}",
       "sourcesUsed": "Sources used ({count})"
+    },
+    "editor": {
+      "addColumnAfter": "افزودن ستون بعد از آن",
+      "addColumnBefore": "افزودن ستون پیش از آن",
+      "addRowAfter": "افزودن ردیف بعد از آن",
+      "addRowBefore": "افزودن ردیف پیش از آن",
+      "alignCenter": "تراز وسط",
+      "alignLeft": "تراز چپ",
+      "alignRight": "تراز راست",
+      "bold": "ضخیم",
+      "bulletList": "فهرست نشانه‌دار",
+      "content": "محتوا",
+      "defaultHelpContent": "محتوا را اینجا اضافه کنید…",
+      "deleteColumn": "حذف ستون",
+      "deleteRow": "حذف ردیف",
+      "deleteTable": "حذف جدول",
+      "editLink": "ویرایش پیوند",
+      "editTable": "ویرایش جدول",
+      "heading": "عنوان {level}",
+      "helpContentPlaceholder": "متن راهنمای زبانی را وارد کنید",
+      "helpTitlePlaceholder": "عنوانی وارد کنید (اختیاری)",
+      "highlightVocabulary": "برجسته کردن واژگان",
+      "insert": "درج",
+      "insertLanguageHelp": "درج راهنمای زبانی",
+      "insertTable": "درج جدول",
+      "italic": "مورب",
+      "languageHelpTitle": "راهنمای زبانی",
+      "normalText": "متن عادی",
+      "numberedList": "فهرست شماره‌دار",
+      "optionalTitle": "عنوان (اختیاری)",
+      "placeholder": "نوشتن محتوای خود را آغاز کنید…",
+      "removeLink": "حذف پیوند",
+      "strike": "خط‌خورده",
+      "text": "متن",
+      "toggleHeaderRow": "تغییر وضعیت ردیف سرعنوان",
+      "url": "نشانی اینترنتی"
+    },
+    "export": {
+      "colorDefault": "پیش‌فرض (آبی)",
+      "colorMonochrome": "تک‌رنگ",
+      "colorNeutral": "خنثی (خاکستری)",
+      "colorScheme": "طرح رنگ",
+      "createdOn": "ایجادشده در {date}",
+      "customization": "سفارشی‌سازی",
+      "defaultFilename": "export",
+      "dialogTitle": "خروجی گرفتن از محتوا",
+      "failure": "خروجی گرفتن ناموفق بود: {error}",
+      "fileOptions": "گزینه‌های پرونده",
+      "filename": "نام پرونده",
+      "fontFamily": "نوع قلم",
+      "format": "قالب",
+      "headerFooterPlaceholder": "مثلاً نام مدرسه، تاریخ",
+      "headerFooterText": "متن سربرگ/پابرگ",
+      "includeFooter": "افزودن پابرگ",
+      "includeHeader": "افزودن سربرگ",
+      "includeTitleBlock": "افزودن بلوک عنوان",
+      "materialNotFound": "محتوا پیدا نشد.",
+      "preview": "پیش‌نمایش",
+      "previewNotFound": "عنصر پیش‌نمایش پیدا نشد.",
+      "start": "شروع خروجی",
+      "subject": "درس",
+      "success": "خروجی با موفقیت انجام شد.",
+      "textFile": "متن",
+      "title": "خروجی: {title}",
+      "type": "نوع"
     }
   }
 }

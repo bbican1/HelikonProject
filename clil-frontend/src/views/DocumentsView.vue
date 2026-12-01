@@ -89,7 +89,7 @@
             selected-class="text-primary"
             class="mb-4"
           >
-            <v-chip :value="''" variant="outlined" filter>Alle</v-chip>
+            <v-chip :value="''" variant="outlined" filter>{{ $t('views.documents.all') }}</v-chip>
             <v-chip
               v-for="subj in availableSubjects"
               :key="subj"
@@ -150,7 +150,7 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn variant="text" @click="deleteDialog = false">Abbrechen</v-btn>
+          <v-btn variant="text" @click="deleteDialog = false">{{ $t('views.materials.cancel') }}</v-btn>
           <v-btn color="error" variant="flat" @click="handleDelete">{{ $t('views.documents.delete') }}</v-btn>
         </v-card-actions>
       </v-card>
@@ -164,6 +164,7 @@ import api from '@/services/deepinfra-api'
 import { useSubjectStore } from '@/stores/subjects'
 import { useNotificationStore } from '@/stores/notifications'
 import { translate } from '@/locales'
+import { formatDate as formatLocalizedDate } from '@/utils/materialUtils'
 
 const subjectStore = useSubjectStore()
 const subjects = computed(() => subjectStore.subjectNames())
@@ -225,14 +226,25 @@ async function handleUpload() {
 
   if (result.success && !result.data.error) {
     uploadSuccess.value = true
-    uploadMessage.value = `"${result.data.filename}" erfolgreich hochgeladen (${result.data.chunk_count} Chunks).`
-    notificationStore.add({ title: 'Dokument hochgeladen', message: `"${result.data.filename}" (${result.data.chunk_count} Chunks)`, type: 'success', icon: 'mdi-file-upload' })
+    uploadMessage.value = translate('views.documents.uploadSuccess', {
+      filename: result.data.filename,
+      count: result.data.chunk_count
+    })
+    notificationStore.add({
+      title: translate('views.documents.notificationUploaded'),
+      message: translate('views.documents.uploadSuccess', {
+        filename: result.data.filename,
+        count: result.data.chunk_count
+      }),
+      type: 'success',
+      icon: 'mdi-file-upload'
+    })
     selectedFile.value = null
     selectedSubject.value = ''
     await fetchDocuments()
   } else {
     uploadSuccess.value = false
-    uploadMessage.value = result.data?.error || result.error || 'Upload fehlgeschlagen.'
+    uploadMessage.value = result.data?.error || result.error || translate('views.documents.uploadFailed')
   }
 
   uploading.value = false
@@ -254,7 +266,12 @@ async function handleDelete() {
   const result = await api.deleteDocuments([docId])
 
   if (result.success) {
-    notificationStore.add({ title: 'Dokument gelöscht', message: `"${deletedFilename}" wurde entfernt`, type: 'info', icon: 'mdi-delete' })
+    notificationStore.add({
+      title: translate('views.documents.notificationDeleted'),
+      message: translate('views.documents.deleteSuccess', { filename: deletedFilename }),
+      type: 'info',
+      icon: 'mdi-delete'
+    })
     await fetchDocuments()
   }
 
@@ -274,6 +291,6 @@ function getFileIcon(filename) {
 function formatDate(dateStr) {
   if (!dateStr) return '—'
   const d = new Date(dateStr)
-  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return formatLocalizedDate(d, 'dd.MM.yyyy HH:mm')
 }
 </script>

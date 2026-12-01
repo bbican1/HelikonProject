@@ -64,6 +64,43 @@
       "ar": "العربية",
       "ru": "Русский",
       "fa": "فارسی"
+    },
+    "errors": {
+      "backendUnavailable": "خدمة الواجهة الخلفية غير متاحة.",
+      "cannotConnect": "تعذر الاتصال بخادم الواجهة الخلفية.",
+      "checkConnection": "تحقق من اتصالك وحاول مرة أخرى.",
+      "error": "خطأ",
+      "generationFailed": "فشل إنشاء المحتوى",
+      "generationServer": "حدث خطأ في الخادم أثناء إنشاء المحتوى.",
+      "materialCreateFailed": "تعذر إنشاء المادة: {error}",
+      "materialDeleteFailed": "تعذر حذف المادة: {error}",
+      "materialGenerateFailed": "تعذر إنشاء المادة: {error}",
+      "materialLoadFailed": "تعذر تحميل المادة: {error}",
+      "materialNotFound": "المادة غير موجودة.",
+      "materialUpdateFailed": "تعذر تحديث المادة: {error}",
+      "materialsLoadFailed": "تعذر تحميل المواد: {error}",
+      "network": "حدث خطأ في الشبكة. يرجى المحاولة مرة أخرى.",
+      "noGeneratedContent": "لم يتم إنشاء أي محتوى.",
+      "rateLimitExceeded": "تم بلوغ حد الطلبات. حاول مرة أخرى لاحقًا.",
+      "reloadPage": "إعادة تحميل الصفحة",
+      "requestTimeout": "انتهت مهلة الطلب لأن إنشاء المحتوى استغرق وقتًا طويلًا.",
+      "simulatedApiError": "حدث خطأ محاكى في واجهة API.",
+      "unexpected": "حدث خطأ غير متوقع.",
+      "unknown": "حدث خطأ غير معروف."
+    },
+    "validation": {
+      "invalidEmail": "يرجى إدخال عنوان بريد إلكتروني صالح.",
+      "materialContentRequired": "المحتوى مطلوب.",
+      "materialDataRequired": "بيانات المادة مطلوبة.",
+      "materialIdRequired": "معرّف المادة مطلوب.",
+      "materialTitleMaxLength": "يجب ألا يتجاوز العنوان 200 حرف.",
+      "materialTitleRequired": "العنوان مطلوب.",
+      "materialTypeMaxLength": "يجب ألا يتجاوز نوع المادة 50 حرفًا.",
+      "materialTypeRequired": "نوع المادة مطلوب.",
+      "maxLength": "يجب ألا يزيد الطول عن {count} أحرف.",
+      "minLength": "يجب ألا يقل الطول عن {count} أحرف.",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين.",
+      "required": "هذا الحقل مطلوب."
     }
   },
   "views": {
@@ -155,7 +192,11 @@
       "feedbackDuplicateSuccess": "{title} was duplicated.",
       "feedbackDuplicateError": "Could not duplicate material.",
       "feedbackDeleteOneSuccess": "{title} was deleted.",
-      "feedbackDeleteOneError": "Could not delete material."
+      "feedbackDeleteOneError": "Could not delete material.",
+      "copySuffix": "نسخة",
+      "materialId": "معرّف المادة",
+      "pdfView": "عرض PDF",
+      "moreFilters": "عوامل التصفية المتقدمة"
     },
     "edit": {
       "title": "Edit material",
@@ -188,7 +229,19 @@
       "saveLeave": "Save & leave",
       "back": "Back to editing",
       "deletePrompt": "Are you sure you want to permanently delete this material?",
-      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?"
+      "unsavedPrompt": "You have unsaved changes. Do you want to save before leaving?",
+      "aiUpdateError": "تعذر تحديث المادة باستخدام الذكاء الاصطناعي.",
+      "aiUpdated": "تم تحديث المادة باستخدام الذكاء الاصطناعي.",
+      "chatFailed": "تعذر الحصول على رد من المساعد.",
+      "deleteError": "تعذر حذف المادة.",
+      "notFound": "المادة غير موجودة.",
+      "notificationUpdated": "تم تحديث المادة",
+      "notificationUpdatedMessage": "تم تحديث «{title}».",
+      "saveError": "تعذر حفظ المادة.",
+      "saved": "تم حفظ المادة.",
+      "statusSaved": "تم حفظ جميع التغييرات",
+      "statusSaving": "جارٍ حفظ التغييرات…",
+      "statusUnsaved": "تغييرات غير محفوظة"
     },
     "details": {
       "title": "Material details",
@@ -212,7 +265,10 @@
       "citationNone": "No inline citations",
       "layoutStandard": "Standard",
       "layoutCompact": "Compact",
-      "layoutPresentation": "Presentation"
+      "layoutPresentation": "Presentation",
+      "addSubjectFailed": "تعذرت إضافة المادة الدراسية.",
+      "deleteSubjectFailed": "تعذر حذف المادة الدراسية.",
+      "unknownUser": "مستخدم غير معروف"
     },
     "admin": {
       "userManagement": "إدارة المستخدمين",
@@ -239,7 +295,11 @@
       "userTable": "إدارة المستخدمين",
       "id": "المعرّف",
       "deletePrompt": "هل تريد بالتأكيد حذف {username}؟",
-      "deleteWarning": "ستفقد جميع المواد المرتبطة مالكها."
+      "deleteWarning": "ستفقد جميع المواد المرتبطة مالكها.",
+      "approveFailed": "تعذرت الموافقة على التسجيل.",
+      "deleteUserFailed": "تعذر حذف المستخدم.",
+      "loadUsersFailed": "تعذر تحميل المستخدمين.",
+      "updateRolesFailed": "تعذر تحديث أدوار المستخدم."
     },
     "create": {
       "title": "Create new material",
@@ -343,7 +403,23 @@
           "title": "Video script",
           "description": "Script for teaching videos"
         }
-      }
+      },
+      "apiError": "أعادت خدمة المواد خطأً: {error}",
+      "cannotSaveAfterFailure": "تعذر حفظ المادة بسبب فشل الإنشاء.",
+      "checkPreviousSteps": "يرجى مراجعة الخطوات السابقة قبل المتابعة.",
+      "documentContextTitle": "سياق المستند",
+      "languageSummary": "اللغة: {language} · المستوى: {level}",
+      "nothingToExport": "لا توجد مادة منشأة لتصديرها.",
+      "notificationGenerated": "تم إنشاء المادة",
+      "notificationGeneratedMessage": "المادة حول «{topic}» جاهزة.",
+      "notificationSaved": "تم حفظ المادة",
+      "notificationSavedMessage": "تم حفظ المادة حول «{topic}».",
+      "promptRequired": "أدخل مطالبة قبل إنشاء المادة.",
+      "saved": "تم حفظ المادة بنجاح.",
+      "templateLoadFailed": "تعذر تحميل القالب.",
+      "twoPhaseTitle": "إنشاء على مرحلتين",
+      "unknownGenerationError": "حدث خطأ غير معروف أثناء الإنشاء.",
+      "unknownType": "نوع مادة غير معروف"
     },
     "dashboard": {
       "welcome": "مرحبًا بعودتك",
@@ -360,7 +436,10 @@
       "emptyWorksheet": "Blank worksheet",
       "emptyQuiz": "Blank quiz",
       "createGlossary": "Create glossary",
-      "template": "Template: {title}"
+      "template": "Template: {title}",
+      "favorites": "المفضلة",
+      "totalMaterials": "إجمالي المواد",
+      "trendVsPreviousMonth": "{count}% مقارنة بالشهر السابق"
     },
     "documents": {
       "title": "المستندات",
@@ -378,7 +457,13 @@
       "perPage": "Documents per page",
       "filename": "Filename",
       "chunks": "Text chunks",
-      "actions": "Actions"
+      "actions": "Actions",
+      "all": "الكل",
+      "deleteSuccess": "تم حذف المستند «{filename}».",
+      "notificationDeleted": "تم حذف المستند",
+      "notificationUploaded": "تم تحميل المستند",
+      "uploadFailed": "تعذر تحميل المستند.",
+      "uploadSuccess": "تم تحميل المستند «{filename}»."
     },
     "query": {
       "title": "استعلام المستندات",
@@ -391,14 +476,17 @@
       "sources": "المصادر",
       "noAnswer": "No answer received. Have you uploaded documents yet?",
       "intro": "Ask a question about your uploaded documents.",
-      "description": "Document Q&A searches your documents and generates a context-based answer."
+      "description": "Document Q&A searches your documents and generates a context-based answer.",
+      "failed": "تعذر إرسال السؤال."
     },
     "login": {
       "signIn": "Sign in",
       "username": "Username",
       "password": "Password",
       "noAccount": "Don't have an account?",
-      "register": "Register"
+      "register": "Register",
+      "accountPending": "حسابك بانتظار موافقة المسؤول.",
+      "failed": "تعذر تسجيل الدخول. تحقق من اسم المستخدم وكلمة المرور."
     },
     "register": {
       "title": "Create account",
@@ -408,7 +496,9 @@
       "confirm": "Confirm password",
       "register": "Register",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "approvalMessage": "تم إنشاء حسابك وهو بانتظار موافقة المسؤول.",
+      "failed": "تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى."
     },
     "notFound": {
       "title": "404 - Page not found",
@@ -439,7 +529,21 @@
       "close": "Close",
       "model": "Model:",
       "word": "Word (DOCX)",
-      "copied": "Text copied to clipboard!"
+      "copied": "Text copied to clipboard!",
+      "aiAssistant": "مساعد الذكاء الاصطناعي",
+      "exportFailed": "فشل التصدير: {error}",
+      "exportSuccess": "اكتمل التصدير بنجاح.",
+      "exportTitle": "سجل المحادثة: {title}",
+      "exported": "تم التصدير",
+      "filenameBase": "chat_history",
+      "loadFailed": "تعذر تحميل سجل المحادثة.",
+      "material": "المادة",
+      "messageCount": "عدد الرسائل",
+      "notAvailable": "غير متاح",
+      "subject": "المادة الدراسية",
+      "type": "النوع",
+      "untitled": "بلا عنوان",
+      "you": "أنت"
     },
     "shared": {
       "pageNumber": "Page {number}",
@@ -453,6 +557,71 @@
       "tokens": "Tokens: {count}",
       "model": "Model: {name}",
       "sourcesUsed": "Sources used ({count})"
+    },
+    "editor": {
+      "addColumnAfter": "إضافة عمود بعد",
+      "addColumnBefore": "إضافة عمود قبل",
+      "addRowAfter": "إضافة صف بعد",
+      "addRowBefore": "إضافة صف قبل",
+      "alignCenter": "محاذاة إلى الوسط",
+      "alignLeft": "محاذاة إلى اليسار",
+      "alignRight": "محاذاة إلى اليمين",
+      "bold": "عريض",
+      "bulletList": "قائمة نقطية",
+      "content": "المحتوى",
+      "defaultHelpContent": "أضف المحتوى هنا…",
+      "deleteColumn": "حذف العمود",
+      "deleteRow": "حذف الصف",
+      "deleteTable": "حذف الجدول",
+      "editLink": "تعديل الرابط",
+      "editTable": "تعديل الجدول",
+      "heading": "عنوان {level}",
+      "helpContentPlaceholder": "أدخل نص المساعدة اللغوية",
+      "helpTitlePlaceholder": "أدخل عنوانًا (اختياري)",
+      "highlightVocabulary": "تمييز المفردات",
+      "insert": "إدراج",
+      "insertLanguageHelp": "إدراج مساعدة لغوية",
+      "insertTable": "إدراج جدول",
+      "italic": "مائل",
+      "languageHelpTitle": "مساعدة لغوية",
+      "normalText": "نص عادي",
+      "numberedList": "قائمة مرقمة",
+      "optionalTitle": "العنوان (اختياري)",
+      "placeholder": "ابدأ بكتابة مادتك…",
+      "removeLink": "إزالة الرابط",
+      "strike": "يتوسطه خط",
+      "text": "نص",
+      "toggleHeaderRow": "تبديل صف العنوان",
+      "url": "رابط URL"
+    },
+    "export": {
+      "colorDefault": "افتراضي (أزرق)",
+      "colorMonochrome": "أحادي اللون",
+      "colorNeutral": "محايد (رمادي)",
+      "colorScheme": "نظام الألوان",
+      "createdOn": "أُنشئ في {date}",
+      "customization": "التخصيص",
+      "defaultFilename": "export",
+      "dialogTitle": "تصدير المادة",
+      "failure": "فشل التصدير: {error}",
+      "fileOptions": "خيارات الملف",
+      "filename": "اسم الملف",
+      "fontFamily": "نوع الخط",
+      "format": "التنسيق",
+      "headerFooterPlaceholder": "مثال: اسم المدرسة، التاريخ",
+      "headerFooterText": "نص الرأس أو التذييل",
+      "includeFooter": "تضمين التذييل",
+      "includeHeader": "تضمين الرأس",
+      "includeTitleBlock": "تضمين كتلة العنوان",
+      "materialNotFound": "المادة غير موجودة.",
+      "preview": "معاينة",
+      "previewNotFound": "لم يتم العثور على عنصر المعاينة.",
+      "start": "بدء التصدير",
+      "subject": "المادة الدراسية",
+      "success": "اكتمل التصدير بنجاح.",
+      "textFile": "نص",
+      "title": "تصدير: {title}",
+      "type": "النوع"
     }
   }
 }

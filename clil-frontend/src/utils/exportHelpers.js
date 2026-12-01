@@ -1,5 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { convertMarkdownToDocx } from '@mohtasham/md-to-docx';
+import { translate } from '@/locales';
+import { formatDate } from '@/utils/materialUtils';
 
 /**
  * Download a blob as a file
@@ -177,7 +179,7 @@ export async function exportHtmlToPDF(htmlElement, filename) {
  */
 export async function exportChatToPDF(messages, filename, options = {}) {
   const {
-    title = 'Chatverlauf',
+    title = translate('views.history.title'),
     metadata = {},
   } = options;
 
@@ -232,7 +234,7 @@ export async function exportChatToPDF(messages, filename, options = {}) {
   // Process each message
   messages.forEach((msg, index) => {
     const isUser = msg.role === 'user';
-    const roleLabel = isUser ? 'Sie' : 'AI Assistant';
+    const roleLabel = isUser ? translate('views.history.you') : translate('views.history.aiAssistant');
     const color = isUser ? userColor : assistantColor;
     const bgColor = isUser ? bgLightBlue : bgLightGreen;
 
@@ -251,13 +253,7 @@ export async function exportChatToPDF(messages, filename, options = {}) {
 
     // Timestamp
     if (msg.timestamp) {
-      const timestamp = new Date(msg.timestamp).toLocaleString('de-DE', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const timestamp = formatDate(msg.timestamp, 'dd.MM.yyyy HH:mm');
       pdf.setFontSize(7);
       pdf.setFont(undefined, 'normal');
       pdf.setTextColor(120, 120, 120);
@@ -271,7 +267,7 @@ export async function exportChatToPDF(messages, filename, options = {}) {
       pdf.setFontSize(7);
       pdf.setFont(undefined, 'italic');
       pdf.setTextColor(100, 100, 100);
-      pdf.text(`Modell: ${msg.modelUsed}`, margin + 2, yPosition);
+      pdf.text(`${translate('views.history.model')}: ${msg.modelUsed}`, margin + 2, yPosition);
       yPosition += 5;
     }
 

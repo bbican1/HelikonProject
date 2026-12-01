@@ -1,43 +1,47 @@
 import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
+import { ar, de, enUS, es, faIR, fr, ru, tr } from 'date-fns/locale';
+import { useUIStore } from '@/stores/ui';
+import { translate } from '@/locales';
+
+const dateLocales = { ar, de, en: enUS, es, fa: faIR, fr, ru, tr };
 
 // Materialtypen-Konfiguration
 export const MATERIAL_TYPES = {
   Arbeitsblatt: {
-    title: 'Arbeitsblatt',
+    titleKey: 'views.create.types.worksheet.title',
     icon: 'mdi-file-document-outline',
     color: 'success',
-    description: 'Übungsblatt mit Aufgaben & Lösungen'
+    descriptionKey: 'views.create.types.worksheet.description'
   },
   Quiz: {
-    title: 'Quiz',
+    titleKey: 'views.create.types.quiz.title',
     icon: 'mdi-help-circle-outline',
     color: 'info',
-    description: 'Multiple-Choice oder Lückentext'
+    descriptionKey: 'views.create.types.quiz.description'
   },
   Glossar: {
-    title: 'Glossar',
+    titleKey: 'views.create.types.glossary.title',
     icon: 'mdi-book-open-variant',
     color: 'warning',
-    description: 'Fachwörterbuch mit Definitionen'
+    descriptionKey: 'views.create.types.glossary.description'
   },
   Präsentation: {
-    title: 'Präsentation',
+    titleKey: 'views.create.types.presentation.title',
     icon: 'mdi-presentation',
     color: 'purple',
-    description: 'Folien für den Unterricht'
+    descriptionKey: 'views.create.types.presentation.description'
   },
   Grafik: {
-    title: 'Grafik',
+    titleKey: 'views.create.types.graphic.title',
     icon: 'mdi-chart-bar',
     color: 'red',
-    description: 'Diagramme und Visualisierungen'
+    descriptionKey: 'views.create.types.graphic.description'
   },
   'Video-Skript': {
-    title: 'Video-Skript',
+    titleKey: 'views.create.types.video.title',
     icon: 'mdi-video',
     color: 'grey',
-    description: 'Drehbuch für Lehrvideos'
+    descriptionKey: 'views.create.types.video.description'
   }
 };
 
@@ -53,11 +57,19 @@ export function getMaterialTypeConfig(type) {
   };
 
   const normalizedType = englishToGerman[type] || type;
-  return MATERIAL_TYPES[normalizedType] || {
-    title: type,
-    icon: 'mdi-file-outline',
-    color: 'grey',
-    description: 'Unbekannter Materialtyp'
+  const config = MATERIAL_TYPES[normalizedType];
+  if (!config) {
+    return {
+      title: type,
+      icon: 'mdi-file-outline',
+      color: 'grey',
+      description: translate('views.create.unknownType')
+    };
+  }
+  return {
+    ...config,
+    title: translate(config.titleKey),
+    description: translate(config.descriptionKey)
   };
 }
 
@@ -76,7 +88,8 @@ export function getMaterialTypeTitle(type) {
 // Datumsformatierung
 export function formatDate(date, formatString = 'dd.MM.yyyy HH:mm') {
   if (!date) return '';
-  return format(new Date(date), formatString, { locale: de });
+  const language = useUIStore().language;
+  return format(new Date(date), formatString, { locale: dateLocales[language] || de });
 }
 
 // Statistik-Berechnung
