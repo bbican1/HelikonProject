@@ -1,7 +1,10 @@
-def chunk(text: str, size: int = 1000, overlap: int = 150) -> list[str]:
-    """Naives Zeichen-Chunking. TODO: satz-/absatzbasiert."""
-    out, i = [], 0
-    while i < len(text):
-        out.append(text[i : i + size])
-        i += size - overlap
-    return out
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+def chunk(text: str, size: int = 1000, overlap: int = 100) -> list[str]:
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", " ", ""]
+    )
+    return splitter.split_text(text)
